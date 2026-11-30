@@ -3,6 +3,8 @@
 #include "bl_debug.h"
 #include "bl_func.h"
 #include "jni.h"
+#include "../../game/bloo/bl_iapmanager.h"
+#include "../../game/zamf_utilities.h"
 
 #include <cstdlib>
 
@@ -12,45 +14,6 @@ extern jobject s_BlJNI_jobj;
 // game side, object not known yet: set when a purchase comes in or one was started.
 int iapIncoming;
 int iapJustMade;
-
-// copies of the file statics from jni/src/zamf_utilities.h that this object holds.
-
-// 00403d60
-static u32 s_damageNormal = BlHash("normal");
-// 00403d64
-static u32 s_damageFire = BlHash("fire");
-// 00403d68
-static u32 s_damageFrost = BlHash("frost");
-// 00403d6c
-static u32 s_damageElectric = BlHash("electric");
-// 00403d70
-static u32 s_damagePoison = BlHash("poison");
-// 00403d74
-static u32 s_actionRepair = BlHash("action_repair_UNSAFE");
-// 00403d78
-static u32 s_actionEnergy = BlHash("action_energy_UNSAFE");
-// 00403d7c
-static u32 s_actionAmmo = BlHash("action_ammo_UNSAFE");
-// 00403d80
-static u32 s_actionReload = BlHash("action_reload_UNSAFE");
-// 00403d84: colours, names unknown.
-static u32 s_colours[30] = {
-    BlColour_FromRGBA(0x47, 0x97, 0x12, 0xff), BlColour_FromRGBA(0x0d, 0x86, 0xa1, 0xff),
-    BlColour_FromRGBA(0xc7, 0xc7, 0x12, 0xff), BlColour_FromRGBA(0xf7, 0xbc, 0x00, 0xff),
-    BlColour_FromRGBA(0x97, 0x47, 0x12, 0xff), BlColour_FromRGBA(0x66, 0x66, 0x66, 0xff),
-    BlColour_FromRGBA(0xa8, 0xa8, 0xa8, 0xff), BlColour_FromRGBA(0x00, 0x00, 0x00, 0xff),
-    BlColour_FromRGBA(0x6f, 0x1e, 0x7b, 0xff), BlColour_FromRGBA(0xc7, 0x37, 0x96, 0xff),
-    BlColour_FromRGBA(0x25, 0xa1, 0xbb, 0xff), BlColour_FromRGBA(0x25, 0xa1, 0xbb, 0xff),
-    BlColour_FromRGBA(0x47, 0xde, 0xee, 0xff), BlColour_FromRGBA(0x47, 0xde, 0xee, 0xff),
-    BlColour_FromRGBA(0x62, 0x30, 0x72, 0xff), BlColour_FromRGBA(0x62, 0x30, 0x72, 0xff),
-    BlColour_FromRGBA(0xe6, 0x34, 0xa0, 0xff), BlColour_FromRGBA(0xe6, 0x34, 0xa0, 0xff),
-    BlColour_FromRGBA(0x0a, 0x89, 0xa6, 0xff), BlColour_FromRGBA(0x0a, 0x89, 0xa6, 0xff),
-    BlColour_FromRGBA(0x0e, 0xd3, 0xe5, 0xff), BlColour_FromRGBA(0x0e, 0xd3, 0xe5, 0xff),
-    BlColour_FromRGBA(0xa3, 0x0a, 0x1f, 0xff), BlColour_FromRGBA(0xa3, 0x0a, 0x1f, 0xff),
-    BlColour_FromRGBA(0xda, 0x11, 0x43, 0xff), BlColour_FromRGBA(0xda, 0x11, 0x43, 0xff),
-    BlColour_FromRGBA(0x33, 0x33, 0x33, 0xff), BlColour_FromRGBA(0x33, 0x33, 0x33, 0xff),
-    BlColour_FromRGBA(0x33, 0x33, 0x33, 0xff), BlColour_FromRGBA(0x33, 0x33, 0x33, 0xff),
-};
 
 struct SIapProduct {
     int available; // 0x0
@@ -422,8 +385,8 @@ extern "C" JNIEXPORT void JNICALL Java_com_glu_blammo_Blammo_dismissPleaseWait(J
 // 0011baf4
 extern "C" JNIEXPORT void JNICALL Java_com_glu_blammo_Blammo_refreshIAP(JNIEnv* env, jobject obj)
 {
-    // blSingleton<blIapManager>::Exists() then Instance()->RefreshIAP(); the singleton header is game side.
-    NOT_DECOMPILED(0x0011baf4);
+    if (blSingleton<blIapManager>::Exists())
+        blSingleton<blIapManager>::Instance()->RefreshIAP();
 }
 
 // 0011bb14: a string whose product is unknown is not released, as in the original.

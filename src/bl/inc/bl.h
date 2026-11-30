@@ -6,6 +6,7 @@
 
 #include "Decomp.h"
 
+#include <cmath>
 #include <cstring>
 
 // engine error codes. the binary has only their descriptions (BlGetErrorDesc); the names follow those.
@@ -393,6 +394,36 @@ inline void BlColour_SetA(u32& colour, u32 a)
     colour = (colour & 0xffffff) | a << 24;
 }
 
+// 000c075c
+inline f32 BlVec2_DistanceBetweenPoints(const blVec2& a, const blVec2& b)
+{
+    return sqrtf((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+}
+
+// 000ed5d8: min and max swapped where they are the wrong way round.
+inline blRect BlRect_MakeValid(const blRect& rect)
+{
+    blRect valid = rect;
+    if (rect.min.x > rect.max.x) {
+        valid.min.x = rect.max.x;
+        valid.max.x = rect.min.x;
+    }
+    if (rect.min.y > rect.max.y) {
+        valid.min.y = rect.max.y;
+        valid.max.y = rect.min.y;
+    }
+    return valid;
+}
+
+// 000e5f2c
+inline blRect BlRect_Move(const blRect& rect, const blVec2& offset)
+{
+    blRect moved;
+    moved.min = rect.min + offset;
+    moved.max = rect.max + offset;
+    return moved;
+}
+
 // run2 additions
 
 // 000d84b4: the size is not used.
@@ -428,6 +459,32 @@ inline f32 BlLerp(f32 a, f32 b, f32 t)
 }
 
 // end run4 additions
+
+// 000f4778
+inline bool BlFloatEqu(f32 a, f32 b, f32 epsilon)
+{
+    return BlAbs(a - b) <= epsilon;
+}
+
+// 000e5f7c: the four transformed corners.
+inline blRect blRect_CalcBoundingRect(const blRect& rect, const blMat2x3& m)
+{
+    const blVec2 corners[4] = {{rect.min.x, rect.min.y}, {rect.min.x, rect.max.y}, {rect.max.x, rect.min.y},
+        {rect.max.x, rect.max.y}};
+    blRect bounds;
+    for (int i = 0; i < 4; i++) {
+        blVec2 p = m * corners[i];
+        if (i == 0) {
+            bounds.min = p;
+            bounds.max = p;
+        }
+        bounds.min.x = BlMin(bounds.min.x, p.x);
+        bounds.max.x = BlMax(bounds.max.x, p.x);
+        bounds.min.y = BlMin(bounds.min.y, p.y);
+        bounds.max.y = BlMax(bounds.max.y, p.y);
+    }
+    return bounds;
+}
 
 // run5 additions
 

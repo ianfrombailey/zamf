@@ -60,3 +60,14 @@ inline u32 BlColour_Fade(u32 colour, f32 amount)
     BlColour_SetB(result, static_cast<u32>(static_cast<f32>(BlColour_GetB(colour)) * (1.0f - amount)));
     return result;
 }
+
+// 000c771c: adds amount (0..1) to every channel, alpha too, capped at 255.
+inline u32 BlColour_Lighten(u32 colour, f32 amount)
+{
+    f32 add = amount * 255.0f;
+    f32 r = BlMin(static_cast<f32>(BlColour_GetR(colour)) + add, 255.0f);
+    f32 g = BlMin(static_cast<f32>(BlColour_GetG(colour)) + add, 255.0f);
+    f32 b = BlMin(static_cast<f32>(BlColour_GetB(colour)) + add, 255.0f);
+    f32 a = BlMin(static_cast<f32>(BlColour_GetA(colour)) + add, 255.0f);
+    return BlColour_FromRGBA(static_cast<u32>(r), static_cast<u32>(g), static_cast<u32>(b), static_cast<u32>(a));
+}

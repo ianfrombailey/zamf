@@ -16,6 +16,22 @@ public:
         m_pData = nullptr;
     }
 
+    // 001c50bc (zamf::SEpisode)
+    void Free()
+    {
+        if (m_pData != nullptr)
+            free(m_pData);
+        m_pData = nullptr;
+        m_capacity = 0;
+        m_count = 0;
+    }
+
+    // 001c6718 (zamf::SEpisode)
+    void Sort(int (*compare)(const void*, const void*)) { BlQSort(m_pData, m_count, sizeof(T), compare); }
+
+    // 000d40ec (blIAPProduct): keeps the memory.
+    void RemoveAllItems() { m_count = 0; }
+
     ~blMutableArray()
     {
         if (m_pData != nullptr && m_pData != nullptr)

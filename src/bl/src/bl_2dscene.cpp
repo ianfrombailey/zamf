@@ -85,7 +85,7 @@ static bool L_Bl2DScene_DoesAnimationAffectSprite(const bl2DScene* scene, const 
 // 000fe4b4
 f32 Bl2DScene_CalcParallaxPos(const bl2DScene* scene, f32 x, f32 factor)
 {
-    return (((scene->offsetX - 512.0f) / scene->scale + 512.0f) - static_cast<f32>(scene->unknown14) * 0.5f) *
+    return (((scene->offsetX - 512.0f) / scene->scale + 512.0f) - static_cast<f32>(scene->width) * 0.5f) *
             factor * scene->scale +
         x;
 }
@@ -258,19 +258,19 @@ void Bl2DScene_Resize(bl2DScene* scene, const blVec2& size)
                 continue;
             const blSprite* sprite = L_NodeSprite(scene, atlas, node);
             if ((node->flags & 0x20) != 0)
-                node->transform.tx = node->transform.tx + (width - static_cast<f32>(scene->unknown14));
+                node->transform.tx = node->transform.tx + (width - static_cast<f32>(scene->width));
             else if ((node->flags & 8) != 0)
-                node->transform.a = ((width - static_cast<f32>(scene->unknown14)) + sprite->size.x * node->transform.a) /
+                node->transform.a = ((width - static_cast<f32>(scene->width)) + sprite->size.x * node->transform.a) /
                     sprite->size.x;
             else if ((node->flags & 0x10) != 0)
-                node->transform.tx = node->transform.tx + (width - static_cast<f32>(scene->unknown14)) * 0.5f;
+                node->transform.tx = node->transform.tx + (width - static_cast<f32>(scene->width)) * 0.5f;
             if ((node->flags & 0x100) != 0)
-                node->transform.ty = node->transform.ty - (height - static_cast<f32>(scene->unknown18));
+                node->transform.ty = node->transform.ty - (height - static_cast<f32>(scene->height));
             else if ((node->flags & 0x40) != 0)
-                node->transform.d = ((static_cast<f32>(scene->unknown18) - height) + sprite->size.y * node->transform.d) /
+                node->transform.d = ((static_cast<f32>(scene->height) - height) + sprite->size.y * node->transform.d) /
                     sprite->size.y;
             else if ((node->flags & 0x80) != 0)
-                node->transform.ty = node->transform.ty - (height - static_cast<f32>(scene->unknown18)) * 0.5f;
+                node->transform.ty = node->transform.ty - (height - static_cast<f32>(scene->height)) * 0.5f;
         }
     }
 }

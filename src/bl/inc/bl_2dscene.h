@@ -58,8 +58,8 @@ public:
     u32 unknown8;                  // 0x08: file word 10
     f32 offsetX;                   // 0x0c: the last animation transform's x + 512
     f32 scale;                     // 0x10: 1
-    u32 unknown14;                 // 0x14: file word 1
-    u32 unknown18;                 // 0x18: file word 2
+    u32 width;                     // 0x14: file word 1
+    u32 height;                    // 0x18: file word 2
     u32 spriteBase;                // 0x1c: the atlas sprite count before an Ex load added this scene's
     blTextureAtlas* pAtlases[4];   // 0x20: blGuardedArray<blTextureAtlas*, 4>
     u32 unknown30;                 // 0x30: file word 3

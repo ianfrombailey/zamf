@@ -35,6 +35,9 @@ public:
     T& operator[](u32 index) { return m_data[index]; }
     const T& operator[](u32 index) const { return m_data[index]; }
 
+    // 001c5318 (zamf::SRankData, 5)
+    static u32 GetCapacity() { return N; }
+
     // shifts every later item down by one, to the end of the array.
     void RemoveAt(u32 index)
     {

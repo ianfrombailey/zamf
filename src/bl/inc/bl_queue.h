@@ -1,4 +1,4 @@
-// fixed ring queues of N items (N a power of two), from bl_queue.h.
+// fixed ring queues of N items, from bl_queue.h.
 #pragma once
 
 #include "bl.h"
@@ -30,20 +30,20 @@ public:
     // does not check for a full queue.
     void Push(T item)
     {
-        BlMemCpy(&m_items[(m_head + m_count) & (N - 1)], &item, sizeof(T));
+        BlMemCpy(&m_items[(m_head + m_count) % N], &item, sizeof(T));
         m_count++;
     }
 
     void Pop()
     {
-        m_head = (m_head + 1) & (N - 1);
+        m_head = (m_head + 1) % N;
         m_count--;
     }
 
     void Pop(T& item)
     {
         BlMemCpy(&item, &m_items[m_head], sizeof(T));
-        m_head = (m_head + 1) & (N - 1);
+        m_head = (m_head + 1) % N;
         m_count--;
     }
 

@@ -944,8 +944,8 @@ static bl2DScene* L_BlResourceMgr_Read2DScene(const char* path, u32 version, blS
     }
     const u32* header = reinterpret_cast<const u32*>(BlMutableBuffer_GetData(buffer));
     const u8* data = reinterpret_cast<const u8*>(header + 12);
-    scene->unknown14 = header[1];
-    scene->unknown18 = header[2];
+    scene->width = header[1];
+    scene->height = header[2];
     scene->unknown30 = header[3];
     scene->nodeCount = header[5];
     scene->unknown44 = header[6];
@@ -1289,8 +1289,8 @@ static bl2DScene* L_BlResourceMgr_Read2DSceneEx(const char* path, u32 version, b
     }
     const u32* header = reinterpret_cast<const u32*>(BlMutableBuffer_GetData(buffer));
     const u8* data = reinterpret_cast<const u8*>(header + 12);
-    scene->unknown14 = header[1];
-    scene->unknown18 = header[2];
+    scene->width = header[1];
+    scene->height = header[2];
     scene->unknown30 = header[3];
     scene->nodeCount = header[5];
     scene->unknown44 = header[6];
