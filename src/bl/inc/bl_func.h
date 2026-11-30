@@ -99,3 +99,11 @@ void BlCopyStringToClipboard(const char* text);
 const char* BlGetOpenUDID();
 const char* BlGetOSVersion();
 void BlGetCountryCode(char* text, u32 size);
+
+// bl_rect.cpp
+void BlClampRect(blRect& rect);
+void BlFixRectangle(const blRect& rect, blRect& out);
+bool BlIntersect(const blRect& a, const blRect& b, blRect& out);
+void BlGetAnchorPointInRect(const blRect& rect, bl2DAnchor anchor, blVec2& point);
+void BlLayoutRectToAnchor(const blVec2& position, const blVec2& size, bl2DAnchor anchor, blRect& rect);
+void BlGetRectCentreForAnchor(const blVec2& position, const blVec2& size, bl2DAnchor anchor, blVec2& centre);

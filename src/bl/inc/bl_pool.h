@@ -39,6 +39,8 @@ public:
 
     bool CanReserve() { return m_pFree != nullptr; }
 
+    u32 GetNumItems() { return m_count; }
+
     // no check for an empty free list (callers use CanReserve).
     T* Reserve()
     {

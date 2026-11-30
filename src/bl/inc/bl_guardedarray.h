@@ -1,0 +1,46 @@
+// arrays that know their element count. blDynamicGuardedArray wraps memory it does not own; the original's index
+// checks are compiled out, so operator[] does no bounds check.
+#pragma once
+
+#include "bl.h"
+
+// ARM size 8.
+template <class T> class blDynamicGuardedArray {
+public:
+    T* m_pData;  // 0x00
+    u32 m_count; // 0x04
+
+    blDynamicGuardedArray()
+    {
+        m_pData = nullptr;
+        m_count = 0;
+    }
+
+    blDynamicGuardedArray(void* data, u32 count)
+    {
+        m_pData = static_cast<T*>(data);
+        m_count = count;
+    }
+
+    T* GetData() { return m_pData; }
+    T& operator[](u32 index) { return m_pData[index]; }
+    const T& operator[](u32 index) const { return m_pData[index]; }
+};
+
+// a fixed array of N items (run4). the original's index checks are compiled out.
+template <class T, u32 N> class blGuardedArray {
+public:
+    T m_data[N]; // 0x00
+
+    T& operator[](u32 index) { return m_data[index]; }
+    const T& operator[](u32 index) const { return m_data[index]; }
+
+    // shifts every later item down by one, to the end of the array.
+    void RemoveAt(u32 index)
+    {
+        for (u32 next = index + 1; next < N; next++) {
+            m_data[index] = m_data[next];
+            index = next;
+        }
+    }
+};

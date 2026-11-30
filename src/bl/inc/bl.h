@@ -2,6 +2,8 @@
 // them in the first object, bl_app.cpp).
 #pragma once
 
+#include <cstdlib>
+
 #include "Decomp.h"
 
 #include <cstring>
@@ -51,6 +53,38 @@ struct blVec2 {
     f32 y;
 };
 
+struct blVec3 {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+
+struct blVec4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+};
+
+// column major matrices as gl takes them.
+struct blMat2x2 {
+    f32 m[4];
+};
+
+struct blMat3x3 {
+    f32 m[9];
+};
+
+// a 3d affine transform: three columns of rotation and scale, then the translation.
+struct blMat3x4 {
+    f32 m[12];
+};
+
+struct blUIntPoint2 {
+    u32 x;
+    u32 y;
+};
+
 struct blRect {
     blVec2 min;
     blVec2 max;
@@ -68,6 +102,9 @@ enum blAnchor {
     kBlAnchorBottom = 7,
     kBlAnchorBottomRight = 8,
 };
+
+// the sprite functions name the same nine anchors bl2DAnchor.
+typedef blAnchor bl2DAnchor;
 
 // 000d3470
 inline int BlStrCmp(const char* a, const char* b)
@@ -174,6 +211,12 @@ inline void* BlMemCpy(void* dst, const void* src, u32 size)
 }
 
 // 000c7684
+// 000dcc10
+inline int BlStrnCmp(const char* a, const char* b, u32 count)
+{
+    return strncmp(a, b, count);
+}
+
 inline u32 BlStrLen(const char* text)
 {
     return static_cast<u32>(strlen(text));
@@ -218,6 +261,90 @@ inline blVec2 operator*(const blVec2& a, f32 b)
     return result;
 }
 
+// 000c06ac: clears the sign bit.
+inline f32 BlAbs(f32 value)
+{
+    return value < 0.0f ? -value : value;
+}
+
+// 000e5b98
+inline int BlAbs(int value)
+{
+    return value < 0 ? -value : value;
+}
+
+// a 2d affine transform, column major: x' = a x + c y + tx, y' = b x + d y + ty.
+struct blMat2x3 {
+    f32 a;  // 0x00
+    f32 b;  // 0x04
+    f32 c;  // 0x08
+    f32 d;  // 0x0c
+    f32 tx; // 0x10
+    f32 ty; // 0x14
+};
+
+// 000e5d14: m applied after n.
+inline blMat2x3 operator*(const blMat2x3& m, const blMat2x3& n)
+{
+    blMat2x3 result;
+    result.a = m.a * n.a + m.c * n.b;
+    result.b = m.b * n.a + m.d * n.b;
+    result.c = m.a * n.c + m.c * n.d;
+    result.d = m.b * n.c + m.d * n.d;
+    result.tx = m.a * n.tx + m.c * n.ty + m.tx;
+    result.ty = m.b * n.tx + m.d * n.ty + m.ty;
+    return result;
+}
+
+// 000e5e8c
+inline blVec2 operator*(const blMat2x3& m, const blVec2& v)
+{
+    blVec2 result;
+    result.x = m.a * v.x + m.c * v.y + m.tx;
+    result.y = m.b * v.x + m.d * v.y + m.ty;
+    return result;
+}
+
+// 0010d23c: both corners (the result is not normalised).
+inline blRect operator*(const blMat2x3& m, const blRect& r)
+{
+    blRect result;
+    result.min = m * r.min;
+    result.max = m * r.max;
+    return result;
+}
+
+// 000fe00c
+inline int BlClamp(int value, int low, int high)
+{
+    return BlMin(BlMax(value, low), high);
+}
+
+// 000fe038
+inline void BlQSort(void* base, u32 count, u32 size, int (*compare)(const void*, const void*))
+{
+    qsort(base, count, size, compare);
+}
+
+// 000c06bc: equal within 0.0001 on each axis.
+inline bool operator==(const blVec2& a, const blVec2& b)
+{
+    return BlAbs(a.x - b.x) <= 0.0001f && BlAbs(a.y - b.y) <= 0.0001f;
+}
+
+// 000c073c
+inline bool operator!=(const blVec2& a, const blVec2& b)
+{
+    return !(a == b);
+}
+
+// 0010d200
+inline bool operator!=(const blRect& a, const blRect& b)
+{
+    return a.min != b.min || a.max != b.max;
+}
+
+
 // 0010d1dc
 inline blVec2 BlRectDims(const blRect& rect)
 {
@@ -260,6 +387,12 @@ inline u32 BlColour_GetA(u32 colour)
     return colour >> 24;
 }
 
+// 000c3cb0
+inline void BlColour_SetA(u32& colour, u32 a)
+{
+    colour = (colour & 0xffffff) | a << 24;
+}
+
 // run2 additions
 
 // 000d84b4: the size is not used.
@@ -269,3 +402,104 @@ inline u32 BlStrnLen(const char* text, u32 size)
 }
 
 // end run2 additions
+
+// run3 additions
+
+// 000c76e8
+inline u32 BlColour_FromRGBA(u32 r, u32 g, u32 b, u32 a)
+{
+    return r | a << 24 | b << 16 | g << 8;
+}
+
+// end run3 additions
+
+// run4 additions
+
+// 000e5bdc
+inline f32 BlMax(f32 a, f32 b)
+{
+    return a > b ? a : b;
+}
+
+// 00102ddc
+inline f32 BlLerp(f32 a, f32 b, f32 t)
+{
+    return (b - a) * t + a;
+}
+
+// end run4 additions
+
+// run5 additions
+
+#include <cmath>
+
+// 000e5bb0: through double sqrt.
+inline f32 BlSqrt(f32 value)
+{
+    return static_cast<f32>(sqrt(static_cast<f64>(value)));
+}
+
+// 000e5c74: the dot product.
+inline f32 operator*(const blVec2& a, const blVec2& b)
+{
+    return a.x * b.x + a.y * b.y;
+}
+
+// 000e5cf0
+inline f32 BlVec2_Length(const blVec2& v)
+{
+    return BlSqrt(v * v);
+}
+
+// 000f47ac
+inline f32 BlClamp(f32 value, f32 low, f32 high)
+{
+    return BlMin(BlMax(value, low), high);
+}
+
+// 00120138
+inline f32 BlCos(f32 radians)
+{
+    return cosf(radians);
+}
+
+// 00120150
+inline f32 BlSin(f32 radians)
+{
+    return sinf(radians);
+}
+
+// 00120168
+inline f32 BlDegToRads(f32 degrees)
+{
+    return degrees * 0.017453289f;
+}
+
+// 00120184
+inline blVec2 operator/(const blVec2& v, f32 divisor)
+{
+    blVec2 result;
+    result.x = v.x / divisor;
+    result.y = v.y / divisor;
+    return result;
+}
+
+// 001201c0: no zero length check.
+inline blVec2 BlVec2_Unit(const blVec2& v)
+{
+    return v / BlVec2_Length(v);
+}
+
+// end run5 additions
+
+// run6 additions
+
+// 000cb560: the edges count as inside.
+inline int BlRect_ContainsPoint(const blRect& rect, const blVec2& point)
+{
+    if (point.x >= rect.min.x && point.x <= rect.max.x && point.y >= rect.min.y && point.y <= rect.max.y)
+        return 1;
+    return 0;
+}
+
+// end run6 additions

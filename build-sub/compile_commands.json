@@ -19,6 +19,12 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/Android/Inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/Android/CMakeFiles/Android.dir/Src/OpenSLES.cpp.o -c /Users/ian/Documents/Code/zamf/src/Android/Src/OpenSLES.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/Android/Src/OpenSLES.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/Android/CMakeFiles/Android.dir/Src/OpenSLES.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/Android/Inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/Android/CMakeFiles/Android.dir/Src/OpenSSL.cpp.o -c /Users/ian/Documents/Code/zamf/src/Android/Src/OpenSSL.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/Android/Src/OpenSSL.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/Android/CMakeFiles/Android.dir/Src/OpenSSL.cpp.o"
@@ -115,15 +121,81 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_2dscene.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_2dscene.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_applogger.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_applogger.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_applogger.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_applogger.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_batch2dloader.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_batch2dloader.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_batch2dloader.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_batch2dloader.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_bspline.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_bspline.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_bspline.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_bspline.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_chartboost.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_chartboost.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_chartboost.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_chartboost.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_commandbuffer.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_commandbuffer.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_commandbuffer.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_commandbuffer.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_compress.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_compress.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_compress.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_compress.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_cooldownmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_cooldownmanager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_cooldownmanager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_cooldownmanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_csvparser.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_csvparser.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_csvparser.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_csvparser.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_dailyreward.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_dailyreward.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_dailyreward.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_dailyreward.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_date.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_date.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_date.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_date.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_debug.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_debug.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_debug.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_debug.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_directory.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_directory.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_directory.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_directory.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
@@ -139,9 +211,33 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_file_dl.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_file_dl.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_file_dl.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_file_dl.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_filemgr.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_filemgr.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_filemgr.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_filemgr.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_flurry.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_flurry.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_flurry.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_flurry.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_fontrenderer.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_fontrenderer.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_fontrenderer.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_fontrenderer.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_friend_manager.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_friend_manager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_friend_manager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_friend_manager.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
@@ -169,6 +265,48 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_imageutil.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_imageutil.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_imageutil.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_imageutil.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_inapppurchase.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_inapppurchase.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_inapppurchase.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_inapppurchase.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_jsonprocessor.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_jsonprocessor.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_jsonprocessor.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_jsonprocessor.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_keyboardinput.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_keyboardinput.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_keyboardinput.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_keyboardinput.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_listmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_listmanager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_listmanager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_listmanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_localizationmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_localizationmanager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_localizationmanager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_localizationmanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_material.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_material.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_material.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_material.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_math_unplaced.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_math_unplaced.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_math_unplaced.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_math_unplaced.cpp.o"
@@ -181,9 +319,45 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_mobileapptracking.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_mobileapptracking.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_mobileapptracking.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_mobileapptracking.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_msg.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_msg.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_msg.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_msg.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_mutablebuffer.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_mutablebuffer.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_mutablebuffer.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_mutablebuffer.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_mutex.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_mutex.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_mutex.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_mutex.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_networkstatus.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_networkstatus.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_networkstatus.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_networkstatus.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_notifications.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_notifications.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_notifications.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_notifications.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_particleemitter.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_particleemitter.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_particleemitter.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_particleemitter.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
@@ -193,9 +367,33 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_platform_unplaced.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_platform_unplaced.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_platform_unplaced.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_platform_unplaced.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_playhaven.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_playhaven.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_playhaven.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_playhaven.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_quests.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_quests.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_quests.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_quests.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_random.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_random.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_random.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_random.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_rect.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_rect.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_rect.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_rect.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
@@ -205,9 +403,33 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_scrollarea.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_scrollarea.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_scrollarea.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_scrollarea.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_serializer.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_serializer.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_serializer.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_serializer.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_sessionm.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_sessionm.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_sessionm.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_sessionm.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_socket.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_socket.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_socket.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_socket.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_sound.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_sound.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
@@ -235,6 +457,30 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_text_manager.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_text_manager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_text_manager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_text_manager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_texture.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_texture.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_texture.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_texture.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_textureatlas.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_textureatlas.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_textureatlas.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_textureatlas.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_uniformgrid.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_uniformgrid.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_updater.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_updater.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o"
@@ -253,15 +499,69 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_buffermanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_buffermanager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_buffermanager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_buffermanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_gameobject.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_gameobject.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_gameobject.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_gameobject.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_graph.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_graph.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_graph.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_graph.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_keyboardmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_keyboardmanager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_keyboardmanager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_keyboardmanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_networkmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_networkmanager.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_networkmanager.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_networkmanager.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_objectmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_objectmanager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_objectmanager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_objectmanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_popup.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_popup.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_popup.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_popup.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_rendermanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_rendermanager.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_rendermanager.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_rendermanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_scenenode.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_scenenode.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_scenenode.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_scenenode.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_sceneobject.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_sceneobject.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_sceneobject.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_sceneobject.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_sceneobjectmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_sceneobjectmanager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_sceneobjectmanager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_sceneobjectmanager.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
@@ -274,6 +574,12 @@
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/bloo/bl_stringmanager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/bloo/bl_stringmanager.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/game/bloo/bl_stringmanager.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/bloo/bl_stringmanager.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/episode_manager.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/episode_manager.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/episode_manager.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/episode_manager.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",

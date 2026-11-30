@@ -72,6 +72,14 @@ public:
         return &unit->value;
     }
 
+    // reserves a unit and copies value into it (no check, like Reserve()). 001267c0 (bl_quests' instance).
+    T* Reserve(const T& value)
+    {
+        T* unit = Reserve();
+        *unit = value;
+        return unit;
+    }
+
     void Release(T* value)
     {
         blPoolUnit* unit = GetPoolUnitFromValue(value);

@@ -93,7 +93,11 @@ def describe(b, syms, got, a):
 def main():
     b, syms, sizes, got = load()
     for arg in sys.argv[1:]:
-        if re.fullmatch(r"[0-9a-fA-F]+", arg):
+        if re.fullmatch(r"[0-9a-fA-F]+-[0-9a-fA-F]+", arg):
+            # an address range lo-hi
+            lo, hi = (int(x, 16) for x in arg.split("-"))
+            name, size = syms.get(lo, arg), hi - lo
+        elif re.fullmatch(r"[0-9a-fA-F]+", arg):
             lo = int(arg, 16)
             name, size = syms.get(lo, arg), next((s for a, s in sizes.values() if a == lo), 0x200)
         else:
