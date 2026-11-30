@@ -1,0 +1,24 @@
+# game files (never commit)
+game
+*.apk
+*.blpk
+
+# ghidra databases
+*.gpr
+*.rep/
+*.lock
+*.lock~
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# macos
+.DS_Store
+
+# build output
+build/
+
+# clangd index
+.cache/
