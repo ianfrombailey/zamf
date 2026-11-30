@@ -321,6 +321,12 @@ inline int BlClamp(int value, int low, int high)
     return BlMin(BlMax(value, low), high);
 }
 
+// 00143eb4
+inline u32 BlClamp(u32 value, u32 low, u32 high)
+{
+    return BlMin(BlMax(value, low), high);
+}
+
 // 000fe038
 inline void BlQSort(void* base, u32 count, u32 size, int (*compare)(const void*, const void*))
 {
@@ -560,3 +566,26 @@ inline int BlRect_ContainsPoint(const blRect& rect, const blVec2& point)
 }
 
 // end run6 additions
+
+// run13 additions
+// 000bdd60 (bl_app.cpp)
+const char* BlGetDeviceLanguage();
+// end run13 additions
+
+// run14 additions
+// 001aaa5c (inline instance in episode_manager)
+inline f32 BlVec2_DistanceBetweenPointsSq(const blVec2& a, const blVec2& b)
+{
+    f32 x = a.x - b.x;
+    f32 y = a.y - b.y;
+    return x * x + y * y;
+}
+// end run14 additions
+
+// run15 additions
+// 00143e94
+inline u32 BlFloatCeiling(f32 value)
+{
+    return static_cast<u32>(ceilf(value));
+}
+// end run15 additions

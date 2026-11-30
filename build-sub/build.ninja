@@ -960,6 +960,15 @@ build src/bl/CMakeFiles/Bl.dir/src/bl_textureatlas.cpp.o: CXX_COMPILER__Bl_unsca
   OBJECT_FILE_DIR = src/bl/CMakeFiles/Bl.dir/src
   TARGET_SUPPORT_DIR = src/bl/CMakeFiles/Bl.dir
 
+build src/bl/CMakeFiles/Bl.dir/src/bl_tweaker.cpp.o: CXX_COMPILER__Bl_unscanned_Debug /Users/ian/Documents/Code/zamf/src/bl/src/bl_tweaker.cpp || cmake_object_order_depends_target_Bl
+  CONFIG = Debug
+  DEP_FILE = src/bl/CMakeFiles/Bl.dir/src/bl_tweaker.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/bl/CMakeFiles/Bl.dir
+  OBJECT_FILE_DIR = src/bl/CMakeFiles/Bl.dir/src
+  TARGET_SUPPORT_DIR = src/bl/CMakeFiles/Bl.dir
+
 build src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o: CXX_COMPILER__Bl_unscanned_Debug /Users/ian/Documents/Code/zamf/src/bl/src/bl_uniformgrid.cpp || cmake_object_order_depends_target_Bl
   CONFIG = Debug
   DEP_FILE = src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o.d
@@ -995,7 +1004,7 @@ build src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o: CXX_COMPILER__Bl_unscanned_Debu
 #############################################
 # Link the static library src/bl/libBl.a
 
-build src/bl/libBl.a: CXX_STATIC_LIBRARY_LINKER__Bl_Debug src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_applogger.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_batch2dloader.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_bspline.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_chartboost.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_commandbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_compress.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_cooldownmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_csvparser.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_dailyreward.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_date.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_debug.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_directory.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_facebook.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file_dl.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_filemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_flurry.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_fontrenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_friend_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_func.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_gamecenter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_graphics.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_http.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_imageutil.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_inapppurchase.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_jsonprocessor.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_keyboardinput.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_listmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_localizationmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_material.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_math_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_memcheck.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mobileapptracking.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_msg.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutablebuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutex.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_networkstatus.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_notifications.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_particleemitter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_permdata.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_platform_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_playhaven.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_quests.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_random.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_rect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_resourcemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_scrollarea.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_serializer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sessionm.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_socket.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_spriterenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_staticbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_stringtable.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_tapjoyconnect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_text_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_texture.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_textureatlas.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o || src/Android/libAndroid.a src/Common/libCommon.a src/libjson/libLibjson.a
+build src/bl/libBl.a: CXX_STATIC_LIBRARY_LINKER__Bl_Debug src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_applogger.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_batch2dloader.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_bspline.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_chartboost.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_commandbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_compress.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_cooldownmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_csvparser.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_dailyreward.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_date.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_debug.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_directory.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_facebook.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file_dl.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_filemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_flurry.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_fontrenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_friend_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_func.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_gamecenter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_graphics.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_http.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_imageutil.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_inapppurchase.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_jsonprocessor.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_keyboardinput.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_listmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_localizationmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_material.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_math_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_memcheck.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mobileapptracking.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_msg.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutablebuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutex.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_networkstatus.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_notifications.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_particleemitter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_permdata.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_platform_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_playhaven.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_quests.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_random.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_rect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_resourcemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_scrollarea.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_serializer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sessionm.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_socket.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_spriterenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_staticbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_stringtable.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_tapjoyconnect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_text_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_texture.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_textureatlas.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_tweaker.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o || src/Android/libAndroid.a src/Common/libCommon.a src/libjson/libLibjson.a
   ARCH_FLAGS = -arch arm64
   CONFIG = Debug
   LANGUAGE_COMPILE_FLAGS = -g
@@ -1053,6 +1062,15 @@ build src/game/CMakeFiles/Game.dir/achievement_manager.cpp.o: CXX_COMPILER__Game
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/bl_teammanager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/bl_teammanager.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/bl_teammanager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/bloo/bl_app.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/bloo/bl_app.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/bloo/bl_app.cpp.o.d
@@ -1065,6 +1083,15 @@ build src/game/CMakeFiles/Game.dir/bloo/bl_app.cpp.o: CXX_COMPILER__Game_unscann
 build src/game/CMakeFiles/Game.dir/bloo/bl_buffermanager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/bloo/bl_buffermanager.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/bloo/bl_buffermanager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir/bloo
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/bloo/bl_carousel.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/bloo/bl_carousel.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/bloo/bl_carousel.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1314,9 +1341,45 @@ build src/game/CMakeFiles/Game.dir/bloo/text_halo.cpp.o: CXX_COMPILER__Game_unsc
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir/bloo
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/card_factory.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/card_factory.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/card_factory.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/character_base.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/character_base.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/character_base.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/customization_manager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/customization_manager.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/customization_manager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/decorator_enemy.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/decorator_enemy.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/decorator_enemy.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/decorator_merchant.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/decorator_merchant.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/decorator_merchant.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1341,9 +1404,36 @@ build src/game/CMakeFiles/Game.dir/default_hud.cpp.o: CXX_COMPILER__Game_unscann
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/enemy_hud.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/enemy_hud.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/enemy_hud.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/episode_manager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/episode_manager.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/episode_manager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/event_hud.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/event_hud.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/event_hud.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/generic_script.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/generic_script.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/generic_script.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1377,6 +1467,24 @@ build src/game/CMakeFiles/Game.dir/inventory.cpp.o: CXX_COMPILER__Game_unscanned
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/item_components.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/item_components.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/item_components.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/location_manager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/location_manager.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/location_manager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/loot_manager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/loot_manager.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/loot_manager.cpp.o.d
@@ -1404,6 +1512,33 @@ build src/game/CMakeFiles/Game.dir/pet.cpp.o: CXX_COMPILER__Game_unscanned_Debug
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/pet_manager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/pet_manager.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/pet_manager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/promo_hud.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/promo_hud.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/promo_hud.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/repair_hud.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/repair_hud.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/repair_hud.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/safehouse.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/safehouse.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/safehouse.cpp.o.d
@@ -1422,9 +1557,45 @@ build src/game/CMakeFiles/Game.dir/script_manager.cpp.o: CXX_COMPILER__Game_unsc
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/state_customization.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_customization.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_customization.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/state_cutscene.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_cutscene.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_cutscene.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/state_event.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_event.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_event.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/state_gameplay.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_gameplay.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/state_gameplay.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/state_help.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_help.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_help.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1440,9 +1611,36 @@ build src/game/CMakeFiles/Game.dir/state_iap_new.cpp.o: CXX_COMPILER__Game_unsca
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/state_inventory.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_inventory.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_inventory.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/state_mainmenu.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_mainmenu.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/state_mainmenu.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/state_map.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_map.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_map.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/state_player_stats.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_player_stats.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_player_stats.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1458,9 +1656,27 @@ build src/game/CMakeFiles/Game.dir/state_settings.cpp.o: CXX_COMPILER__Game_unsc
   OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
   TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
 
+build src/game/CMakeFiles/Game.dir/state_summary_event.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_summary_event.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_summary_event.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
 build src/game/CMakeFiles/Game.dir/state_summary_new.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_summary_new.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/state_summary_new.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/state_workshop.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/state_workshop.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/state_workshop.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1479,6 +1695,33 @@ build src/game/CMakeFiles/Game.dir/task_ui_manager.cpp.o: CXX_COMPILER__Game_uns
 build src/game/CMakeFiles/Game.dir/todo_hud.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/todo_hud.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/todo_hud.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/tutorial_arrow_component.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/tutorial_arrow_component.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/tutorial_arrow_component.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/zamf_adcolony.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/zamf_adcolony.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/zamf_adcolony.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/zamf_dialogs.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/zamf_dialogs.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/zamf_dialogs.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1506,6 +1749,42 @@ build src/game/CMakeFiles/Game.dir/zf_chatcontroller.cpp.o: CXX_COMPILER__Game_u
 build src/game/CMakeFiles/Game.dir/zf_combatcontroller.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/zf_combatcontroller.cpp || cmake_object_order_depends_target_Game
   CONFIG = Debug
   DEP_FILE = src/game/CMakeFiles/Game.dir/zf_combatcontroller.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/zf_enviromentmanager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/zf_enviromentmanager.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/zf_enviromentmanager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/zf_eventmanager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/zf_eventmanager.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/zf_eventmanager.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/zf_multiplayer.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/zf_multiplayer.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/zf_multiplayer.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/game/CMakeFiles/Game.dir
+  OBJECT_FILE_DIR = src/game/CMakeFiles/Game.dir
+  TARGET_SUPPORT_DIR = src/game/CMakeFiles/Game.dir
+
+build src/game/CMakeFiles/Game.dir/zf_promo_manager.cpp.o: CXX_COMPILER__Game_unscanned_Debug /Users/ian/Documents/Code/zamf/src/game/zf_promo_manager.cpp || cmake_object_order_depends_target_Game
+  CONFIG = Debug
+  DEP_FILE = src/game/CMakeFiles/Game.dir/zf_promo_manager.cpp.o.d
   FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
   INCLUDES = -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
   OBJECT_DIR = src/game/CMakeFiles/Game.dir
@@ -1547,7 +1826,7 @@ build src/game/CMakeFiles/Game.dir/zombie_game.cpp.o: CXX_COMPILER__Game_unscann
 #############################################
 # Link the static library src/game/libGame.a
 
-build src/game/libGame.a: CXX_STATIC_LIBRARY_LINKER__Game_Debug src/game/CMakeFiles/Game.dir/achievement_manager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_app.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_buffermanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_effectmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_emittermanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_eventmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_gameobject.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_graph.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_hud.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_hudelements.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_hudmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_iapmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_keyboardmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_levelobject.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_metatype.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_networkmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_objcomponent.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_objectmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_popup.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_rendermanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_scenenode.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_sceneobject.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_sceneobjectmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_serializationmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_soundmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_statemanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_stringmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_tweener.cpp.o src/game/CMakeFiles/Game.dir/bloo/bloo_dailyreward_controller.cpp.o src/game/CMakeFiles/Game.dir/bloo/text_halo.cpp.o src/game/CMakeFiles/Game.dir/decorator_enemy.cpp.o src/game/CMakeFiles/Game.dir/decorator_player.cpp.o src/game/CMakeFiles/Game.dir/default_hud.cpp.o src/game/CMakeFiles/Game.dir/episode_manager.cpp.o src/game/CMakeFiles/Game.dir/global.cpp.o src/game/CMakeFiles/Game.dir/icharacter.cpp.o src/game/CMakeFiles/Game.dir/inventory.cpp.o src/game/CMakeFiles/Game.dir/loot_manager.cpp.o src/game/CMakeFiles/Game.dir/object_factory.cpp.o src/game/CMakeFiles/Game.dir/pet.cpp.o src/game/CMakeFiles/Game.dir/safehouse.cpp.o src/game/CMakeFiles/Game.dir/script_manager.cpp.o src/game/CMakeFiles/Game.dir/state_gameplay.cpp.o src/game/CMakeFiles/Game.dir/state_iap_new.cpp.o src/game/CMakeFiles/Game.dir/state_mainmenu.cpp.o src/game/CMakeFiles/Game.dir/state_settings.cpp.o src/game/CMakeFiles/Game.dir/state_summary_new.cpp.o src/game/CMakeFiles/Game.dir/task_ui_manager.cpp.o src/game/CMakeFiles/Game.dir/todo_hud.cpp.o src/game/CMakeFiles/Game.dir/zamf_quests.cpp.o src/game/CMakeFiles/Game.dir/zf_chatcontroller.cpp.o src/game/CMakeFiles/Game.dir/zf_combatcontroller.cpp.o src/game/CMakeFiles/Game.dir/zf_rarespawns.cpp.o src/game/CMakeFiles/Game.dir/zf_taskmanager.cpp.o src/game/CMakeFiles/Game.dir/zombie_game.cpp.o || src/Android/libAndroid.a src/Common/libCommon.a src/bl/libBl.a src/libjson/libLibjson.a
+build src/game/libGame.a: CXX_STATIC_LIBRARY_LINKER__Game_Debug src/game/CMakeFiles/Game.dir/achievement_manager.cpp.o src/game/CMakeFiles/Game.dir/bl_teammanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_app.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_buffermanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_carousel.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_effectmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_emittermanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_eventmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_gameobject.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_graph.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_hud.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_hudelements.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_hudmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_iapmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_keyboardmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_levelobject.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_metatype.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_networkmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_objcomponent.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_objectmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_popup.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_rendermanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_scenenode.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_sceneobject.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_sceneobjectmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_serializationmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_soundmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_statemanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_stringmanager.cpp.o src/game/CMakeFiles/Game.dir/bloo/bl_tweener.cpp.o src/game/CMakeFiles/Game.dir/bloo/bloo_dailyreward_controller.cpp.o src/game/CMakeFiles/Game.dir/bloo/text_halo.cpp.o src/game/CMakeFiles/Game.dir/card_factory.cpp.o src/game/CMakeFiles/Game.dir/character_base.cpp.o src/game/CMakeFiles/Game.dir/customization_manager.cpp.o src/game/CMakeFiles/Game.dir/decorator_enemy.cpp.o src/game/CMakeFiles/Game.dir/decorator_merchant.cpp.o src/game/CMakeFiles/Game.dir/decorator_player.cpp.o src/game/CMakeFiles/Game.dir/default_hud.cpp.o src/game/CMakeFiles/Game.dir/enemy_hud.cpp.o src/game/CMakeFiles/Game.dir/episode_manager.cpp.o src/game/CMakeFiles/Game.dir/event_hud.cpp.o src/game/CMakeFiles/Game.dir/generic_script.cpp.o src/game/CMakeFiles/Game.dir/global.cpp.o src/game/CMakeFiles/Game.dir/icharacter.cpp.o src/game/CMakeFiles/Game.dir/inventory.cpp.o src/game/CMakeFiles/Game.dir/item_components.cpp.o src/game/CMakeFiles/Game.dir/location_manager.cpp.o src/game/CMakeFiles/Game.dir/loot_manager.cpp.o src/game/CMakeFiles/Game.dir/object_factory.cpp.o src/game/CMakeFiles/Game.dir/pet.cpp.o src/game/CMakeFiles/Game.dir/pet_manager.cpp.o src/game/CMakeFiles/Game.dir/promo_hud.cpp.o src/game/CMakeFiles/Game.dir/repair_hud.cpp.o src/game/CMakeFiles/Game.dir/safehouse.cpp.o src/game/CMakeFiles/Game.dir/script_manager.cpp.o src/game/CMakeFiles/Game.dir/state_customization.cpp.o src/game/CMakeFiles/Game.dir/state_cutscene.cpp.o src/game/CMakeFiles/Game.dir/state_event.cpp.o src/game/CMakeFiles/Game.dir/state_gameplay.cpp.o src/game/CMakeFiles/Game.dir/state_help.cpp.o src/game/CMakeFiles/Game.dir/state_iap_new.cpp.o src/game/CMakeFiles/Game.dir/state_inventory.cpp.o src/game/CMakeFiles/Game.dir/state_mainmenu.cpp.o src/game/CMakeFiles/Game.dir/state_map.cpp.o src/game/CMakeFiles/Game.dir/state_player_stats.cpp.o src/game/CMakeFiles/Game.dir/state_settings.cpp.o src/game/CMakeFiles/Game.dir/state_summary_event.cpp.o src/game/CMakeFiles/Game.dir/state_summary_new.cpp.o src/game/CMakeFiles/Game.dir/state_workshop.cpp.o src/game/CMakeFiles/Game.dir/task_ui_manager.cpp.o src/game/CMakeFiles/Game.dir/todo_hud.cpp.o src/game/CMakeFiles/Game.dir/tutorial_arrow_component.cpp.o src/game/CMakeFiles/Game.dir/zamf_adcolony.cpp.o src/game/CMakeFiles/Game.dir/zamf_dialogs.cpp.o src/game/CMakeFiles/Game.dir/zamf_quests.cpp.o src/game/CMakeFiles/Game.dir/zf_chatcontroller.cpp.o src/game/CMakeFiles/Game.dir/zf_combatcontroller.cpp.o src/game/CMakeFiles/Game.dir/zf_enviromentmanager.cpp.o src/game/CMakeFiles/Game.dir/zf_eventmanager.cpp.o src/game/CMakeFiles/Game.dir/zf_multiplayer.cpp.o src/game/CMakeFiles/Game.dir/zf_promo_manager.cpp.o src/game/CMakeFiles/Game.dir/zf_rarespawns.cpp.o src/game/CMakeFiles/Game.dir/zf_taskmanager.cpp.o src/game/CMakeFiles/Game.dir/zombie_game.cpp.o || src/Android/libAndroid.a src/Common/libCommon.a src/bl/libBl.a src/libjson/libLibjson.a
   ARCH_FLAGS = -arch arm64
   CONFIG = Debug
   LANGUAGE_COMPILE_FLAGS = -g

@@ -11,3 +11,18 @@ void* BlPlatform_CreateAutoReleasePool()
 void BlPlatform_DeleteAutoReleasePool(void* pool)
 {
 }
+
+// 0011fc14: nothing on android.
+void BlNanigans_TrackTutorial(const char* user)
+{
+}
+
+// 0011fc0c: nothing on android.
+void BlNanigans_TrackInstall(const char* user)
+{
+}
+
+// 0011fc1c: nothing on android.
+void BlNanigans_TrackAppOpen(const char* user)
+{
+}
