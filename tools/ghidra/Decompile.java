@@ -7,6 +7,10 @@ public class Decompile extends GhidraScript {
     @Override
     public void run() throws Exception {
         DecompInterface ifc = new DecompInterface();
+        // the program's options make the decompiler read constants from read-only memory (arm literal pools)
+        DecompileOptions options = new DecompileOptions();
+        options.grabFromProgram(currentProgram);
+        ifc.setOptions(options);
         ifc.openProgram(currentProgram);
         try {
             for (String arg : getScriptArgs()) {

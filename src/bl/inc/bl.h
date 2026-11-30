@@ -35,6 +35,17 @@ enum blErrorCode {
     kBlErrorCount = 24,
 };
 
+// pixel formats, in the order of the name and bits-per-pixel tables.
+enum blPixelFormat {
+    kBlPixelFormatA8 = 0,
+    kBlPixelFormatRGB888 = 1,
+    kBlPixelFormatRGBA8888 = 2,
+    kBlPixelFormatRGB565 = 3,
+    kBlPixelFormatRGBA5551 = 4,
+    kBlPixelFormatRGBA4444 = 5,
+    kBlPixelFormatUnknown = 7,
+};
+
 struct blVec2 {
     f32 x;
     f32 y;
@@ -45,10 +56,69 @@ struct blRect {
     blVec2 max;
 };
 
+// the nine anchor points of a rect, in the order of the anchor name table. only the names are in the binary.
+enum blAnchor {
+    kBlAnchorTopLeft = 0,
+    kBlAnchorTop = 1,
+    kBlAnchorTopRight = 2,
+    kBlAnchorLeft = 3,
+    kBlAnchorCenter = 4,
+    kBlAnchorRight = 5,
+    kBlAnchorBottomLeft = 6,
+    kBlAnchorBottom = 7,
+    kBlAnchorBottomRight = 8,
+};
+
+// 000d3470
+inline int BlStrCmp(const char* a, const char* b)
+{
+    return strcmp(a, b);
+}
+
 // 000bd6ac
 inline f32 BlMin(f32 a, f32 b)
 {
     return a < b ? a : b;
+}
+
+// 00102dc0
+inline u32 BlMin(u32 a, u32 b)
+{
+    return a < b ? a : b;
+}
+
+// 000fdfd4
+inline int BlMin(int a, int b)
+{
+    return a < b ? a : b;
+}
+
+// 000cb544
+inline u32 BlMax(u32 a, u32 b)
+{
+    return a > b ? a : b;
+}
+
+// 000fdff0
+inline int BlMax(int a, int b)
+{
+    return a > b ? a : b;
+}
+
+// 0010aa30: djb2 over data.
+inline u32 BlHash(const u8* data, u32 size)
+{
+    u32 hash = 5381;
+    for (u32 i = 0; i < size; i++)
+        hash = hash * 33 + data[i];
+    return hash;
+}
+
+// 0010a9ec: continues a djb2 hash.
+inline void BlHash(const u8* data, u32 size, u32* hash)
+{
+    for (u32 i = 0; i < size; i++)
+        *hash = *hash * 32 + *hash + data[i];
 }
 
 // 000bd6dc: djb2
@@ -97,6 +167,30 @@ inline u32 L_BlStrCpy(char* dst, const char* src, u32 size, const char* file, u3
 
 #define BlStrCpy(dst, src, size) L_BlStrCpy(dst, src, size, __FILE__, __LINE__)
 
+// 000c7660
+inline void* BlMemCpy(void* dst, const void* src, u32 size)
+{
+    return memcpy(dst, src, size);
+}
+
+// 000c7684
+inline u32 BlStrLen(const char* text)
+{
+    return static_cast<u32>(strlen(text));
+}
+
+// 000c769c
+inline u32 BlStrCat(char* dst, const char* src, u32 size)
+{
+    return static_cast<u32>(strlcat(dst, src, size));
+}
+
+// 00102e0c
+inline void* BlMemMove(void* dst, const void* src, u32 size)
+{
+    return memmove(dst, src, size);
+}
+
 // 000bd7cc
 inline blVec2 operator-(const blVec2& a, const blVec2& b)
 {
@@ -104,6 +198,36 @@ inline blVec2 operator-(const blVec2& a, const blVec2& b)
     result.x = a.x - b.x;
     result.y = a.y - b.y;
     return result;
+}
+
+// 000e5c30
+inline blVec2 operator+(const blVec2& a, const blVec2& b)
+{
+    blVec2 result;
+    result.x = a.x + b.x;
+    result.y = a.y + b.y;
+    return result;
+}
+
+// 000e5cb4
+inline blVec2 operator*(const blVec2& a, f32 b)
+{
+    blVec2 result;
+    result.x = a.x * b;
+    result.y = a.y * b;
+    return result;
+}
+
+// 0010d1dc
+inline blVec2 BlRectDims(const blRect& rect)
+{
+    return rect.max - rect.min;
+}
+
+// 000f5de8
+inline blVec2 BlRect_GetCenter(const blRect& rect)
+{
+    return rect.min + (rect.max - rect.min) * 0.5f;
 }
 
 // 000bd810
@@ -129,3 +253,19 @@ inline u32 BlColour_GetB(u32 colour)
 {
     return (colour >> 16) & 0xff;
 }
+
+// 000c770c
+inline u32 BlColour_GetA(u32 colour)
+{
+    return colour >> 24;
+}
+
+// run2 additions
+
+// 000d84b4: the size is not used.
+inline u32 BlStrnLen(const char* text, u32 size)
+{
+    return static_cast<u32>(strlen(text));
+}
+
+// end run2 additions

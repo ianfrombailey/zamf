@@ -1,6 +1,6 @@
 # ZAMF
 
-![decompiled](https://img.shields.io/badge/decompiled-0.12%25-blue)
+![decompiled](https://img.shields.io/badge/decompiled-3.93%25-blue)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 ![Java](https://img.shields.io/badge/Java-dex-B07219)
 ![CMake](https://img.shields.io/badge/build-CMake-064F8C?logo=cmake)
@@ -18,11 +18,11 @@ This decompilation is non-matching.
 ## Status
 
 <!-- progress -->
-Total **0.12%** (5,562 / 4,492,082 bytes, 79 / 49,951 functions and methods)
+Total **3.93%** (176,240 / 4,489,678 bytes, 1,421 / 49,907 functions and methods)
 
 | Part | Progress |
 |---|---|
-| Native library | **0.21%** (5,562 / 2,651,454 bytes, 79 / 13,437 functions) |
+| Native library | **6.65%** (176,240 / 2,649,050 bytes, 1,421 / 13,393 functions) |
 | Java (classes.dex) | **0.00%** (0 / 1,840,628 bytes, 0 / 36,514 methods) |
 <!-- /progress -->
 

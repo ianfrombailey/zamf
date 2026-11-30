@@ -15,6 +15,9 @@ public class DecompileTree extends GhidraScript {
         String[] args = getScriptArgs();
         int depth = Integer.parseInt(args[1]);
         DecompInterface ifc = new DecompInterface();
+        DecompileOptions decompileOptions = new DecompileOptions();
+        decompileOptions.grabFromProgram(currentProgram);
+        ifc.setOptions(decompileOptions);
         ifc.openProgram(currentProgram);
         try {
             Set<Function> seen = new HashSet<>();

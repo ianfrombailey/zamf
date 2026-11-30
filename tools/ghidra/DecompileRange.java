@@ -11,6 +11,9 @@ public class DecompileRange extends GhidraScript {
         String[] a = getScriptArgs();
         long lo = Long.parseLong(a[1], 16), hi = Long.parseLong(a[2], 16);
         DecompInterface ifc = new DecompInterface();
+        DecompileOptions decompileOptions = new DecompileOptions();
+        decompileOptions.grabFromProgram(currentProgram);
+        ifc.setOptions(decompileOptions);
         ifc.openProgram(currentProgram);
         try {
             PrintWriter out = null; long blk = -1;
