@@ -48,4 +48,16 @@ public:
             index = next;
         }
     }
+
+    // 000c3364 (blCarousel*, 6): removes the first item equal to item; 0 when there is none.
+    int Remove(const T& item)
+    {
+        for (u32 i = 0; i < N; i++) {
+            if (m_data[i] == item) {
+                RemoveAt(i);
+                return 1;
+            }
+        }
+        return 0;
+    }
 };

@@ -4,5 +4,5 @@
 // 000e5c0c
 int BlRound(f32 value)
 {
-    NOT_DECOMPILED(0x000e5c0c);
+    return (int)(value + 0.5f);
 }

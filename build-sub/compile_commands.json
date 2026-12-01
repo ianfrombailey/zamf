@@ -121,6 +121,12 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/adcolony.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/adcolony.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/adcolony.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/adcolony.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_2dscene.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_2dscene.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o"
@@ -430,6 +436,12 @@
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_sound.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_sound.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_sprite.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_sprite.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_sprite.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_sprite.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
@@ -793,6 +805,12 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/helicopter_script.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/helicopter_script.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/helicopter_script.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/helicopter_script.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/icharacter.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/icharacter.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/game/icharacter.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/icharacter.cpp.o"
@@ -973,9 +991,21 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/tut_flee_script.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/tut_flee_script.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/tut_flee_script.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/tut_flee_script.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/tutorial_arrow_component.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/tutorial_arrow_component.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/game/tutorial_arrow_component.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/tutorial_arrow_component.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/ui_utilities.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/ui_utilities.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/ui_utilities.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/ui_utilities.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",

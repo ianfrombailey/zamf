@@ -253,6 +253,13 @@ inline blVec2 operator+(const blVec2& a, const blVec2& b)
     return result;
 }
 
+// 0010d170 (emitted in bl_fontrenderer.cpp)
+inline blVec2& operator+=(blVec2& a, const blVec2& b)
+{
+    a = a + b;
+    return a;
+}
+
 // 000e5cb4
 inline blVec2 operator*(const blVec2& a, f32 b)
 {
@@ -514,6 +521,18 @@ inline f32 operator*(const blVec2& a, const blVec2& b)
     return a.x * b.x + a.y * b.y;
 }
 
+// 00143e68
+inline f32 BlSq(f32 value)
+{
+    return value * value;
+}
+
+// 00143ee0
+inline f32 BlVec2_LengthSq(const blVec2& v)
+{
+    return v * v;
+}
+
 // 000e5cf0
 inline f32 BlVec2_Length(const blVec2& v)
 {
@@ -605,3 +624,24 @@ inline u32 BlFloatCeiling(f32 value)
     return static_cast<u32>(ceilf(value));
 }
 // end run15 additions
+// run34 additions
+const char* BlGetDeviceID(); // 000bdd00
+// 002fa730 (the instance is in zf_eventmanager's object)
+inline void BlStrReplaceChar(char* text, char from, char to)
+{
+    for (char* c = text; *c != '\0'; c++) {
+        if (from == *c)
+            *c = to;
+    }
+}
+// end run34 additions
+// run35 additions
+// 002fa7a4: the android build has no push token.
+inline const u8* BlPushNotifications_GetTokenData() { return nullptr; }
+// end run35 additions
+// run36 additions
+// 0014a7a8: empty on android.
+inline void BlGameCenter_ShowAchievements() {}
+// 00265494: no issue reporter on android. the callback's first parameter is blIssueReporterExitCondition.
+inline void BlIssueReporter_Present(void (*callback)(int, const char*, const char*, const char*, void*), void* data) {}
+// end run36 additions

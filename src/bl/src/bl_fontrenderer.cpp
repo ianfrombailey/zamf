@@ -51,13 +51,6 @@ const blGlyph* BlFontUtil_FindGlyphByID(const blTTFont* font, u32 id)
     return BlFontUtil_FindGlyphByID(font, 0x20);
 }
 
-// 0010d170
-inline blVec2& operator+=(blVec2& a, const blVec2& b)
-{
-    a = a + b;
-    return a;
-}
-
 // 0010d198: the product of each axis (not a cross product).
 blVec2 BlVec2_Cross(const blVec2& a, const blVec2& b)
 {

@@ -16,6 +16,8 @@ struct blSprite {
 };
 static_assert(sizeof(blSprite) == 0x54, "blSprite size");
 
+void BlSprite_CreateTextureRectangle(blSprite* sprite, const blVec2& size);
+
 // a sprite as stored in 'BL2D' and 'BLSP' files; pixels may follow. ARM size 0x4c.
 struct blSpriteRecord {
     u32 id;           // 0x00

@@ -33,6 +33,7 @@ endif()
 # BL_SOURCES at src/bl/CMakeLists.txt:1 (file)
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/Users/ian/Documents/Code/zamf/src/bl/src/*.cpp")
 set(OLD_GLOB
+  "/Users/ian/Documents/Code/zamf/src/bl/src/adcolony.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_2dscene.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_applogger.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_batch2dloader.cpp"
@@ -85,6 +86,7 @@ set(OLD_GLOB
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_sessionm.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_socket.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_sound.cpp"
+  "/Users/ian/Documents/Code/zamf/src/bl/src/bl_sprite.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_spriterenderer.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_staticbuffer.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_stringtable.cpp"
@@ -140,6 +142,7 @@ set(OLD_GLOB
   "/Users/ian/Documents/Code/zamf/src/game/event_hud.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/generic_script.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/global.cpp"
+  "/Users/ian/Documents/Code/zamf/src/game/helicopter_script.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/icharacter.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/inventory.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/item_components.cpp"
@@ -170,7 +173,9 @@ set(OLD_GLOB
   "/Users/ian/Documents/Code/zamf/src/game/task_storage.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/task_ui_manager.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/todo_hud.cpp"
+  "/Users/ian/Documents/Code/zamf/src/game/tut_flee_script.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/tutorial_arrow_component.cpp"
+  "/Users/ian/Documents/Code/zamf/src/game/ui_utilities.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/zamf_adcolony.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/zamf_dialogs.cpp"
   "/Users/ian/Documents/Code/zamf/src/game/zamf_quests.cpp"

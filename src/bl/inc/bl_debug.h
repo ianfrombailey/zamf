@@ -9,3 +9,7 @@ inline void BlAckBox_Record(const char* text)
 }
 
 blErrorCode BlDebug_PushError(blErrorCode error, const char* file, u32 line, bool fatal);
+
+void BlDebug_Watch(void* address, const void* desired, u32 size);
+void BlDebug_FuncBody(const char* function, const char* file, u32 line);
+void BlDebug_BreakOnFunctionNumber(u32 number, bool enable);

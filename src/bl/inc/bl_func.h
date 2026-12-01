@@ -12,6 +12,11 @@ int BlStrCaseCmp(const char* a, const char* b);
 blAnchor BlAnchorFromName(const char* name);
 blAnchor BlAnchorFromNameHash(u32 hash);
 char* BlStrGetExtension(char* path);
+// 0030bc08
+inline const char* BlStrGetExtension(const char* path)
+{
+    return BlStrGetExtension(const_cast<char*>(path));
+}
 void BlSetMainThread();
 int BlIsInMainThread();
 int BlGetThreadId();
