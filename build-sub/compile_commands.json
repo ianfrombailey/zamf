@@ -739,9 +739,21 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/decorator_npc.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/decorator_npc.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/decorator_npc.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/decorator_npc.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/decorator_player.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/decorator_player.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/game/decorator_player.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/decorator_player.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/game/. -I/Users/ian/Documents/Code/zamf/src/game/bloo -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/game/CMakeFiles/Game.dir/decorator_zombie.cpp.o -c /Users/ian/Documents/Code/zamf/src/game/decorator_zombie.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/game/decorator_zombie.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/game/CMakeFiles/Game.dir/decorator_zombie.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",

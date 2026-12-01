@@ -10,3 +10,8 @@ int BlTapjoyConnect_Destroy(void* tapjoy);
 void BlTapjoyConnect_ShowBannerAd(int show);
 void BlTapjoyConnect_TriggerFeaturedInstall();
 void BlTapjoyConnect_ShowFeaturedInstallAd();
+// 00235078: the android build has no offer wall to show.
+inline int BlTapjoyConnect_IsVisible(void* tapjoy)
+{
+    return 0;
+}

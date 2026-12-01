@@ -339,6 +339,12 @@ inline bool operator==(const blVec2& a, const blVec2& b)
     return BlAbs(a.x - b.x) <= 0.0001f && BlAbs(a.y - b.y) <= 0.0001f;
 }
 
+// 00195204: equal within epsilon on each axis.
+inline bool BlVec2_Equ(const blVec2& a, const blVec2& b, f32 epsilon)
+{
+    return BlAbs(a.x - b.x) <= epsilon && BlAbs(a.y - b.y) <= epsilon;
+}
+
 // 000c073c
 inline bool operator!=(const blVec2& a, const blVec2& b)
 {
