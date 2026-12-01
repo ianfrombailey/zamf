@@ -121,6 +121,198 @@
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/basic_file.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/basic_file.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/basic_file.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/basic_file.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/basic_ios.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/basic_ios.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/basic_ios.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/basic_ios.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/c_locale.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/c_locale.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/c_locale.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/c_locale.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/crt.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/crt.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/crt.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/crt.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/ctype.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/ctype.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/ctype.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/ctype.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/demangle_parse.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/demangle_parse.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/demangle_parse.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/demangle_parse.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/demangle_print.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/demangle_print.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/demangle_print.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/demangle_print.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/eh.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/eh.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/eh.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/eh.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/exceptions.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/exceptions.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/exceptions.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/exceptions.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/facets.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/facets.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/facets.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/facets.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/facets_io.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/facets_io.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/facets_io.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/facets_io.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/filebuf.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/filebuf.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/filebuf.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/filebuf.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/fstream.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/fstream.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/fstream.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/fstream.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/ios.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/ios.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/ios.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/ios.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/ios_init.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/ios_init.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/ios_init.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/ios_init.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/istream.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/istream.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/istream.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/istream.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/istream_spec.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/istream_spec.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/istream_spec.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/istream_spec.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/libm_stubs.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/libm_stubs.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/libm_stubs.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/libm_stubs.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/linux_atomic.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/linux_atomic.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/linux_atomic.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/linux_atomic.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/locale.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/locale.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/locale.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/locale.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/locale_members.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/locale_members.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/locale_members.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/locale_members.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/ostream.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/ostream.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/ostream.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/ostream.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/personality.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/personality.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/personality.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/personality.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/soft_float.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/soft_float.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/soft_float.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/soft_float.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/stdio_sync_filebuf.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/stdio_sync_filebuf.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/stdio_sync_filebuf.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/stdio_sync_filebuf.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/streambuf.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/streambuf.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/streambuf.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/streambuf.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/string.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/string.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/string.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/string.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/supc.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/supc.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/supc.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/supc.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/tinfo.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/tinfo.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/tinfo.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/tinfo.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/tree.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/tree.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/tree.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/tree.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/unwind_c.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/unwind_c.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/unwind_c.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/unwind_c.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/runtime/CMakeFiles/Runtime.dir/vterminate.cpp.o -c /Users/ian/Documents/Code/zamf/src/runtime/vterminate.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/runtime/vterminate.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/runtime/CMakeFiles/Runtime.dir/vterminate.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/adcolony.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/adcolony.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/adcolony.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/adcolony.cpp.o"
@@ -502,6 +694,12 @@
   "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_updater.cpp",
   "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_updater.cpp",
   "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o"
+},
+{
+  "directory": "/Users/ian/Documents/Code/zamf/build-sub",
+  "command": "/usr/bin/c++ -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char -o src/bl/CMakeFiles/Bl.dir/src/bl_viewcone.cpp.o -c /Users/ian/Documents/Code/zamf/src/bl/src/bl_viewcone.cpp",
+  "file": "/Users/ian/Documents/Code/zamf/src/bl/src/bl_viewcone.cpp",
+  "output": "/Users/ian/Documents/Code/zamf/build-sub/src/bl/CMakeFiles/Bl.dir/src/bl_viewcone.cpp.o"
 },
 {
   "directory": "/Users/ian/Documents/Code/zamf/build-sub",

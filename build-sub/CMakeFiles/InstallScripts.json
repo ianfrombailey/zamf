@@ -5,6 +5,7 @@
 		"/Users/ian/Documents/Code/zamf/build-sub/src/Common/cmake_install.cmake",
 		"/Users/ian/Documents/Code/zamf/build-sub/src/Android/cmake_install.cmake",
 		"/Users/ian/Documents/Code/zamf/build-sub/src/libjson/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-sub/src/runtime/cmake_install.cmake",
 		"/Users/ian/Documents/Code/zamf/build-sub/src/bl/cmake_install.cmake",
 		"/Users/ian/Documents/Code/zamf/build-sub/src/game/cmake_install.cmake",
 		"/Users/ian/Documents/Code/zamf/build-sub/src/Launcher/cmake_install.cmake"

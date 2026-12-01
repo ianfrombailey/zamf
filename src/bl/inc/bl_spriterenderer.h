@@ -27,6 +27,8 @@ blErrorCode BlSpriteRenderer_EnableGlobalMatrix(void* renderer, const blMat2x3& 
 blErrorCode BlSpriteRenderer_DisableGlobalMatrix(void* renderer);
 void BlSpriteRenderer_AddSprite(void* renderer, const blSprite& sprite, const blMat2x3& transform, u32 colour,
     const u8* pixels, blBlendMode blend);
+void BlSpriteRenderer_AddRadiusProgressBarSprite(void* renderer, const blSprite& sprite, const blMat2x3& transform,
+    u32 colour, const u8* pixels, blBlendMode blend, f32 progress);
 void BlSpriteRenderer_AddSprite(void* renderer, const blSprite& sprite, const blMat2x3& transform,
     const u32* colours, const u8* pixels, blBlendMode blend);
 void BlSpriteRenderer_AddSpriteWithCustomBlendFactors(void* renderer, const blSprite& sprite,

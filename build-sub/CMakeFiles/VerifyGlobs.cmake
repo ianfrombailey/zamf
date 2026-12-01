@@ -97,6 +97,7 @@ set(OLD_GLOB
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_tweaker.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_uniformgrid.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_updater.cpp"
+  "/Users/ian/Documents/Code/zamf/src/bl/src/bl_viewcone.cpp"
   "/Users/ian/Documents/Code/zamf/src/bl/src/bl_web.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
@@ -283,6 +284,63 @@ set(OLD_GLOB
   "/Users/ian/Documents/Code/zamf/src/libjson/JSON_Base64.cpp"
   "/Users/ian/Documents/Code/zamf/src/libjson/internalJSONNode.cpp"
   "/Users/ian/Documents/Code/zamf/src/libjson/libjson.cpp"
+  )
+if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
+  message("-- GLOB mismatch!")
+  set(NEW_ONLY ${NEW_GLOB})
+  set(OLD_ONLY ${OLD_GLOB})
+  list(REMOVE_ITEM NEW_ONLY ${OLD_GLOB})
+  list(REMOVE_ITEM OLD_ONLY ${NEW_GLOB})
+  if(NEW_ONLY)
+    message("The following files were added:")
+    foreach(VAR_FILE IN LISTS NEW_ONLY)
+      message("  +${VAR_FILE}")
+    endforeach()
+  endif()
+  if(OLD_ONLY)
+    message("The following files were removed:")
+    foreach(VAR_FILE IN LISTS OLD_ONLY)
+      message("  -${VAR_FILE}")
+    endforeach()
+  endif()
+  file(TOUCH_NOCREATE "/Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/cmake.verify_globs")
+endif()
+
+# RUNTIME_SOURCES at src/runtime/CMakeLists.txt:2 (file)
+file(GLOB NEW_GLOB LIST_DIRECTORIES true "/Users/ian/Documents/Code/zamf/src/runtime/*.cpp")
+set(OLD_GLOB
+  "/Users/ian/Documents/Code/zamf/src/runtime/basic_file.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/basic_ios.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/c_locale.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/crt.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/ctype.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/demangle_parse.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/demangle_print.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/eh.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/exceptions.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/facets.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/facets_io.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/filebuf.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/fstream.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/ios.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/ios_init.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/istream.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/istream_spec.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/libm_stubs.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/linux_atomic.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/locale.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/locale_members.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/ostream.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/personality.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/soft_float.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/stdio_sync_filebuf.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/streambuf.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/string.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/supc.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/tinfo.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/tree.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/unwind_c.cpp"
+  "/Users/ian/Documents/Code/zamf/src/runtime/vterminate.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")

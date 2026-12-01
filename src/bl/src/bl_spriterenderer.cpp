@@ -480,6 +480,231 @@ void BlSpriteRenderer_AddSprite(void* rendererIn, const blSprite& sprite, const 
         L_AddRadialGradientSprite(renderer, positions, uvs, colours, extra, stride, sprite, transform, colour);
 }
 
+// a quarter of the radius progress bar: its positions and texture coordinates as rects.
+struct SRadiusQuarter {
+    blRect position;
+    blRect uv;
+};
+
+// writes one piece of the radius progress bar at vertex index (the four corners in the order given), colours it,
+// moves it by the global matrix and counts it. after a flush the pointers start again at the batch start but the
+// vertex index keeps counting, as in the original.
+static void L_AddRadiusPiece(SSpriteRenderer* renderer, u8*& positions, u8*& uvs, u8*& colours, u32 stride,
+    u32& index, u32 colour, const blVec2* corners, const blVec2* uvCorners)
+{
+    for (u32 i = 0; i < 4; i++) {
+        L_SetVec2(positions + stride * (index + i), corners[i].x, corners[i].y);
+        L_SetVec2(uvs + stride * (index + i), uvCorners[i].x, uvCorners[i].y);
+    }
+    for (u32 i = 0; i < 4; i++)
+        *reinterpret_cast<u32*>(colours + stride * (index + i)) = colour;
+    if (renderer->globalMatrix != 0) {
+        for (u32 i = 0; i < 4; i++) {
+            f32* position = reinterpret_cast<f32*>(positions + stride * (index + i));
+            blVec2 point = {position[0], position[1]};
+            blVec2 moved = renderer->matrix * point;
+            position[0] = moved.x;
+            position[1] = moved.y;
+        }
+    }
+    index += 4;
+    renderer->count++;
+    if (renderer->count >= renderer->capacity) {
+        BlSpriteRenderer_Flush(renderer);
+        positions = renderer->pVertices + stride * renderer->count * 4;
+        uvs = positions + kUVOffset;
+        colours = positions + kColourOffset;
+    }
+}
+
+// tan of a share of a full turn.
+static f32 L_TanTurn(f32 share)
+{
+    return static_cast<f32>(tan(static_cast<double>(share * 360.0f * 3.14159f / 180.0f)));
+}
+
+// 0013a92c: the sprite drawn as a clockwise wipe of progress (0 to 1), a quarter at a time (top right, bottom
+// right, bottom left, top left in the sprite's own corner order), each in two triangles and then whole. the pixels
+// are not used.
+void BlSpriteRenderer_AddRadiusProgressBarSprite(void* rendererIn, const blSprite& sprite, const blMat2x3& transform,
+    u32 colour, const u8* pixels, blBlendMode blend, f32 progress)
+{
+    blBlendFactor src = static_cast<blBlendFactor>(1);
+    blBlendFactor dst = static_cast<blBlendFactor>(0);
+    BlGraphics_GetBlendModeFactors(blend, &src, &dst);
+    SSpriteRenderer* renderer = static_cast<SSpriteRenderer*>(rendererIn);
+    if (BlGraphics_GetSrcBlendFactor() != src || BlGraphics_GetDstBlendFactor() != dst) {
+        BlSpriteRenderer_Flush(renderer);
+        BlGraphics_SetBlendFactors(src, dst);
+    }
+    if (renderer->count >= renderer->capacity)
+        BlSpriteRenderer_Flush(renderer);
+    u32 stride = renderer->pMaterial->vertexSize;
+    u8* positions = renderer->pVertices + stride * renderer->count * 4;
+    u8* uvs = positions + kUVOffset;
+    u8* colours = positions + kColourOffset;
+    for (u32 i = 0; i < 4; i++) {
+        blVec2 corner = {sprite.verts[i * 2], sprite.verts[i * 2 + 1]};
+        blVec2 point = transform * corner;
+        L_SetVec2(positions + stride * i, point.x, point.y);
+    }
+    for (u32 i = 0; i < 4; i++)
+        L_SetVec2(uvs + stride * i, sprite.uvs[i * 2], sprite.uvs[i * 2 + 1]);
+
+    // the box from vertex 2 to vertex 1; its size is taken before any clipping.
+    const f32* v2 = reinterpret_cast<const f32*>(positions + stride * 2);
+    const f32* v1 = reinterpret_cast<const f32*>(positions + stride);
+    const f32* t2 = reinterpret_cast<const f32*>(uvs + stride * 2);
+    const f32* t1 = reinterpret_cast<const f32*>(uvs + stride);
+    blRect box = {{v2[0], v2[1]}, {v1[0], v1[1]}};
+    blRect uvBox = {{t2[0], t2[1]}, {t1[0], t1[1]}};
+    blVec2 size = {box.max.x - box.min.x, box.max.y - box.min.y};
+    blVec2 uvSize = {uvBox.max.x - uvBox.min.x, uvBox.max.y - uvBox.min.y};
+
+    if (renderer->clipping != 0) {
+        blRect quad = {{sprite.verts[4], sprite.verts[5]}, {sprite.verts[2], sprite.verts[3]}};
+        quad = transform * quad;
+        blRect clipped;
+        if (!BlIntersect(quad, renderer->clipRect, clipped))
+            return;
+        L_SetVec2(positions + stride * 2, clipped.min.x, clipped.min.y);
+        L_SetVec2(positions + stride * 3, clipped.max.x, clipped.min.y);
+        L_SetVec2(positions, clipped.min.x, clipped.max.y);
+        L_SetVec2(positions + stride, clipped.max.x, clipped.max.y);
+        blRect uv = {{sprite.uvs[4], sprite.uvs[5]}, {sprite.uvs[2], sprite.uvs[3]}};
+        if (clipped != quad) {
+            blVec2 dims = BlRectDims(quad);
+            f32 left = (clipped.min.x - quad.min.x) / dims.x;
+            f32 right = (clipped.max.x - quad.min.x) / dims.x;
+            f32 top = (clipped.min.y - quad.min.y) / dims.y;
+            f32 bottom = (clipped.max.y - quad.min.y) / dims.y;
+            blVec2 uvDims = BlRectDims(uv);
+            blRect cut;
+            cut.min.x = uv.min.x + left * uvDims.x;
+            cut.min.y = uv.min.y + top * uvDims.y;
+            cut.max.x = uv.min.x + right * uvDims.x;
+            cut.max.y = uv.min.y + bottom * uvDims.y;
+            uv = cut;
+        }
+        L_SetVec2(uvs + stride * 2, uv.min.x, uv.min.y);
+        L_SetVec2(uvs + stride * 3, uv.max.x, uv.min.y);
+        L_SetVec2(uvs, uv.min.x, uv.max.y);
+        L_SetVec2(uvs + stride, uv.max.x, uv.max.y);
+        box = clipped;
+        uvBox = uv;
+    }
+
+    blVec2 centre = {BlMin(box.min.x + size.x / 2.0f, box.max.x), BlMin(box.min.y + size.y / 2.0f, box.max.y)};
+    blVec2 uvCentre = {BlMin(uvBox.min.x + uvSize.x / 2.0f, uvBox.max.x),
+        BlMin(uvBox.min.y + uvSize.y / 2.0f, uvBox.max.y)};
+    SRadiusQuarter quarters[4];
+    quarters[0].position = {{BlClamp(centre.x, box.min.x, box.max.x), BlClamp(centre.y, box.min.y, box.max.y)},
+        box.max};
+    quarters[0].uv = {uvCentre, uvBox.max};
+    quarters[1].position = {{centre.x, box.min.y}, {box.max.x, centre.y}};
+    quarters[1].uv = {{uvCentre.x, uvBox.min.y}, {uvBox.max.x, uvCentre.y}};
+    quarters[2].position = {{box.min.x, centre.y}, {centre.x, box.max.y}};
+    quarters[2].uv = {{uvBox.min.x, uvCentre.y}, {uvCentre.x, uvBox.max.y}};
+    quarters[3].position = {box.min, centre};
+    quarters[3].uv = {uvBox.min, uvCentre};
+
+    u32 index = 0;
+    blVec2 p[4];
+    blVec2 t[4];
+
+    // top right
+    const blRect& q0 = quarters[0].position;
+    const blRect& u0 = quarters[0].uv;
+    if (progress <= 0.125f && q0.max != q0.min) {
+        f32 x = BlMin(q0.max.x, q0.min.x + L_TanTurn(progress) * size.x * 0.5f);
+        f32 u = BlMin(u0.max.x, u0.min.x + L_TanTurn(progress) * uvSize.x * 0.5f);
+        p[2] = q0.min; p[3] = {x, box.max.y}; p[0] = {q0.min.x, q0.max.y}; p[1] = {x, box.max.y};
+        t[2] = u0.min; t[3] = {u, u0.max.y}; t[0] = {u0.min.x, u0.max.y}; t[1] = {u, u0.max.y};
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress < 0.25f && progress > 0.125f && q0.max != q0.min) {
+        f32 y = BlMin(q0.max.y, q0.min.y + L_TanTurn(0.25f - progress) * size.y * 0.5f);
+        f32 v = BlMin(u0.max.y, u0.min.y + L_TanTurn(0.25f - progress) * uvSize.y * 0.5f);
+        p[2] = q0.min; p[3] = {q0.max.x, y}; p[0] = {q0.min.x, q0.max.y}; p[1] = q0.max;
+        t[2] = u0.min; t[3] = {u0.max.x, v}; t[0] = {u0.min.x, u0.max.y}; t[1] = u0.max;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress >= 0.25f && q0.max != q0.min) {
+        p[2] = q0.min; p[3] = {q0.max.x, q0.min.y}; p[0] = {q0.min.x, q0.max.y}; p[1] = q0.max;
+        t[2] = u0.min; t[3] = {u0.max.x, u0.min.y}; t[0] = {u0.min.x, u0.max.y}; t[1] = u0.max;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+
+    // bottom right
+    const blRect& q1 = quarters[1].position;
+    const blRect& u1 = quarters[1].uv;
+    if (progress <= 0.375f && progress > 0.25f && q1.max != q1.min) {
+        f32 y = BlMin(q1.max.y, q1.min.y - L_TanTurn(progress - 0.25f) * size.y * 0.5f);
+        f32 v = BlMin(u1.max.y, u1.min.y - L_TanTurn(progress - 0.25f) * uvSize.y * 0.5f);
+        p[2] = centre; p[3] = q1.max; p[0] = centre; p[1] = {q1.max.x, y};
+        t[2] = uvCentre; t[3] = u1.max; t[0] = uvCentre; t[1] = {u1.max.x, v};
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress < 0.5f && progress > 0.375f && q1.max != q1.min) {
+        f32 x = BlMin(q1.max.x, q1.min.x + L_TanTurn(0.5f - progress) * size.x * 0.5f);
+        f32 u = BlMin(u1.max.x, u1.min.x + L_TanTurn(0.5f - progress) * uvSize.x * 0.5f);
+        p[2] = {x, q1.min.y}; p[3] = {q1.max.x, q1.min.y}; p[0] = centre; p[1] = q1.max;
+        t[2] = {u, u1.min.y}; t[3] = {u1.max.x, u1.min.y}; t[0] = uvCentre; t[1] = u1.max;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress >= 0.5f && q1.max != q1.min) {
+        p[2] = q1.min; p[3] = {q1.max.x, q1.min.y}; p[0] = {q1.min.x, q1.max.y}; p[1] = q1.max;
+        t[2] = u1.min; t[3] = {u1.max.x, u1.min.y}; t[0] = {u1.min.x, u1.max.y}; t[1] = u1.max;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+
+    // bottom left
+    const blRect& q3 = quarters[3].position;
+    const blRect& u3 = quarters[3].uv;
+    if (progress <= 0.625f && progress > 0.5f && q3.max != q3.min) {
+        f32 x = BlMin(q3.max.x, q3.min.x - L_TanTurn(progress - 0.5f) * size.x * 0.5f);
+        f32 u = BlMin(u3.max.x, u3.min.x - L_TanTurn(progress - 0.5f) * uvSize.x * 0.5f);
+        p[2] = {x, q3.min.y}; p[3] = {centre.x, q3.min.y}; p[0] = centre; p[1] = centre;
+        t[2] = {u, u3.min.y}; t[3] = {uvCentre.x, u3.min.y}; t[0] = uvCentre; t[1] = uvCentre;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress < 0.75f && progress > 0.625f && q3.max != q3.min) {
+        f32 y = BlMin(q3.max.y, q3.min.y - L_TanTurn(0.75f - progress) * size.y * 0.5f);
+        f32 v = BlMin(u3.max.y, u3.min.y - L_TanTurn(0.75f - progress) * uvSize.y * 0.5f);
+        p[2] = q3.min; p[3] = {q3.max.x, q3.min.y}; p[0] = {q3.min.x, y}; p[1] = q3.max;
+        t[2] = u3.min; t[3] = {u3.max.x, u3.min.y}; t[0] = {u3.min.x, v}; t[1] = u3.max;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress >= 0.75f && q3.max != q3.min) {
+        p[2] = q3.min; p[3] = {q3.max.x, q3.min.y}; p[0] = {q3.min.x, q3.max.y}; p[1] = q3.max;
+        t[2] = u3.min; t[3] = {u3.max.x, u3.min.y}; t[0] = {u3.min.x, u3.max.y}; t[1] = u3.max;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+
+    // top left
+    const blRect& q2 = quarters[2].position;
+    const blRect& u2 = quarters[2].uv;
+    if (progress <= 0.875f && progress > 0.75f && q2.max != q2.min) {
+        f32 y = BlMin(q2.max.y, q2.min.y + L_TanTurn(progress - 0.75f) * size.y * 0.5f);
+        f32 v = BlMin(u2.max.y, u2.min.y + L_TanTurn(progress - 0.75f) * uvSize.y * 0.5f);
+        p[2] = q2.min; p[3] = centre; p[0] = {q2.min.x, y}; p[1] = {q2.min.x, y};
+        t[2] = u2.min; t[3] = uvCentre; t[0] = {u2.min.x, v}; t[1] = {u2.min.x, v};
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress > 0.875f && progress < 1.0f && q2.max != q2.min) {
+        f32 x = BlMin(q2.max.x, q2.min.x - L_TanTurn(1.0f - progress) * size.x * 0.5f);
+        f32 u = BlMin(u2.max.x, u2.min.x - L_TanTurn(1.0f - progress) * uvSize.x * 0.5f);
+        p[2] = q2.min; p[3] = centre; p[0] = {q2.min.x, q2.max.y}; p[1] = {x, q2.max.y};
+        t[2] = u2.min; t[3] = uvCentre; t[0] = {u2.min.x, u2.max.y}; t[1] = {u, u2.max.y};
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+    if (progress == 1.0f) {
+        p[2] = q2.min; p[3] = centre; p[0] = {q2.min.x, q2.max.y}; p[1] = q2.max;
+        t[2] = u2.min; t[3] = uvCentre; t[0] = {u2.min.x, u2.max.y}; t[1] = u2.max;
+        L_AddRadiusPiece(renderer, positions, uvs, colours, stride, index, colour, p, t);
+    }
+}
+
 // the sprite's centre for a position at the given anchor of the sprite.
 static blMat2x3 L_AnchoredMatrix(const blSprite& sprite, const blVec2& position, bl2DAnchor anchor)
 {

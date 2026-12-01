@@ -421,6 +421,351 @@ build src/libjson/rebuild_cache: phony src/libjson/CMakeFiles/rebuild_cache.util
 # =============================================================================
 
 # =============================================================================
+# Object build statements for STATIC_LIBRARY target Runtime
+
+
+#############################################
+# Order-only phony target for Runtime
+
+build cmake_object_order_depends_target_Runtime: phony || cmake_object_order_depends_target_Common
+
+build src/runtime/CMakeFiles/Runtime.dir/basic_file.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/basic_file.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/basic_file.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/basic_ios.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/basic_ios.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/basic_ios.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/c_locale.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/c_locale.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/c_locale.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/crt.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/crt.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/crt.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/ctype.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/ctype.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/ctype.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/demangle_parse.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/demangle_parse.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/demangle_parse.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/demangle_print.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/demangle_print.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/demangle_print.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/eh.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/eh.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/eh.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/exceptions.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/exceptions.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/exceptions.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/facets.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/facets.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/facets.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/facets_io.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/facets_io.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/facets_io.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/filebuf.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/filebuf.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/filebuf.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/fstream.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/fstream.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/fstream.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/ios.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/ios.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/ios.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/ios_init.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/ios_init.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/ios_init.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/istream.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/istream.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/istream.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/istream_spec.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/istream_spec.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/istream_spec.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/libm_stubs.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/libm_stubs.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/libm_stubs.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/linux_atomic.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/linux_atomic.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/linux_atomic.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/locale.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/locale.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/locale.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/locale_members.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/locale_members.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/locale_members.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/ostream.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/ostream.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/ostream.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/personality.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/personality.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/personality.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/soft_float.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/soft_float.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/soft_float.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/stdio_sync_filebuf.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/stdio_sync_filebuf.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/stdio_sync_filebuf.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/streambuf.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/streambuf.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/streambuf.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/string.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/string.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/string.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/supc.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/supc.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/supc.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/tinfo.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/tinfo.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/tinfo.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/tree.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/tree.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/tree.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/unwind_c.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/unwind_c.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/unwind_c.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+build src/runtime/CMakeFiles/Runtime.dir/vterminate.cpp.o: CXX_COMPILER__Runtime_unscanned_Debug /Users/ian/Documents/Code/zamf/src/runtime/vterminate.cpp || cmake_object_order_depends_target_Runtime
+  CONFIG = Debug
+  DEP_FILE = src/runtime/CMakeFiles/Runtime.dir/vterminate.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/runtime/. -I/Users/ian/Documents/Code/zamf/src/Common/Inc
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  OBJECT_FILE_DIR = src/runtime/CMakeFiles/Runtime.dir
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target Runtime
+
+
+#############################################
+# Link the static library src/runtime/libRuntime.a
+
+build src/runtime/libRuntime.a: CXX_STATIC_LIBRARY_LINKER__Runtime_Debug src/runtime/CMakeFiles/Runtime.dir/basic_file.cpp.o src/runtime/CMakeFiles/Runtime.dir/basic_ios.cpp.o src/runtime/CMakeFiles/Runtime.dir/c_locale.cpp.o src/runtime/CMakeFiles/Runtime.dir/crt.cpp.o src/runtime/CMakeFiles/Runtime.dir/ctype.cpp.o src/runtime/CMakeFiles/Runtime.dir/demangle_parse.cpp.o src/runtime/CMakeFiles/Runtime.dir/demangle_print.cpp.o src/runtime/CMakeFiles/Runtime.dir/eh.cpp.o src/runtime/CMakeFiles/Runtime.dir/exceptions.cpp.o src/runtime/CMakeFiles/Runtime.dir/facets.cpp.o src/runtime/CMakeFiles/Runtime.dir/facets_io.cpp.o src/runtime/CMakeFiles/Runtime.dir/filebuf.cpp.o src/runtime/CMakeFiles/Runtime.dir/fstream.cpp.o src/runtime/CMakeFiles/Runtime.dir/ios.cpp.o src/runtime/CMakeFiles/Runtime.dir/ios_init.cpp.o src/runtime/CMakeFiles/Runtime.dir/istream.cpp.o src/runtime/CMakeFiles/Runtime.dir/istream_spec.cpp.o src/runtime/CMakeFiles/Runtime.dir/libm_stubs.cpp.o src/runtime/CMakeFiles/Runtime.dir/linux_atomic.cpp.o src/runtime/CMakeFiles/Runtime.dir/locale.cpp.o src/runtime/CMakeFiles/Runtime.dir/locale_members.cpp.o src/runtime/CMakeFiles/Runtime.dir/ostream.cpp.o src/runtime/CMakeFiles/Runtime.dir/personality.cpp.o src/runtime/CMakeFiles/Runtime.dir/soft_float.cpp.o src/runtime/CMakeFiles/Runtime.dir/stdio_sync_filebuf.cpp.o src/runtime/CMakeFiles/Runtime.dir/streambuf.cpp.o src/runtime/CMakeFiles/Runtime.dir/string.cpp.o src/runtime/CMakeFiles/Runtime.dir/supc.cpp.o src/runtime/CMakeFiles/Runtime.dir/tinfo.cpp.o src/runtime/CMakeFiles/Runtime.dir/tree.cpp.o src/runtime/CMakeFiles/Runtime.dir/unwind_c.cpp.o src/runtime/CMakeFiles/Runtime.dir/vterminate.cpp.o || src/Common/libCommon.a
+  ARCH_FLAGS = -arch arm64
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = src/runtime/CMakeFiles/Runtime.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = src/runtime/libRuntime.a
+  TARGET_PDB = Runtime.a.dbg
+  TARGET_SUPPORT_DIR = src/runtime/CMakeFiles/Runtime.dir
+
+
+#############################################
+# Utility command for edit_cache
+
+build src/runtime/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/ian/Documents/Code/zamf/build-sub/src/runtime && /opt/homebrew/bin/ccmake -S/Users/ian/Documents/Code/zamf -B/Users/ian/Documents/Code/zamf/build-sub
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build src/runtime/edit_cache: phony src/runtime/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build src/runtime/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /Users/ian/Documents/Code/zamf/build-sub/src/runtime && /opt/homebrew/bin/cmake --regenerate-during-build -S/Users/ian/Documents/Code/zamf -B/Users/ian/Documents/Code/zamf/build-sub
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build src/runtime/rebuild_cache: phony src/runtime/CMakeFiles/rebuild_cache.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /Users/ian/Documents/Code/zamf/CMakeLists.txt
+# =============================================================================
+
+# =============================================================================
 # Object build statements for STATIC_LIBRARY target Bl
 
 
@@ -1005,6 +1350,15 @@ build src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o: CXX_COMPILER__Bl_unscanned_
   OBJECT_FILE_DIR = src/bl/CMakeFiles/Bl.dir/src
   TARGET_SUPPORT_DIR = src/bl/CMakeFiles/Bl.dir
 
+build src/bl/CMakeFiles/Bl.dir/src/bl_viewcone.cpp.o: CXX_COMPILER__Bl_unscanned_Debug /Users/ian/Documents/Code/zamf/src/bl/src/bl_viewcone.cpp || cmake_object_order_depends_target_Bl
+  CONFIG = Debug
+  DEP_FILE = src/bl/CMakeFiles/Bl.dir/src/bl_viewcone.cpp.o.d
+  FLAGS = -g -std=c++17 -arch arm64 -Wall -Wextra -Wno-unused-parameter -Wno-invalid-offsetof -funsigned-char
+  INCLUDES = -I/Users/ian/Documents/Code/zamf/src/bl/inc -I/Users/ian/Documents/Code/zamf/src/Common/Inc -I/Users/ian/Documents/Code/zamf/src/libjson/. -I/Users/ian/Documents/Code/zamf/src/Android/Inc
+  OBJECT_DIR = src/bl/CMakeFiles/Bl.dir
+  OBJECT_FILE_DIR = src/bl/CMakeFiles/Bl.dir/src
+  TARGET_SUPPORT_DIR = src/bl/CMakeFiles/Bl.dir
+
 build src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o: CXX_COMPILER__Bl_unscanned_Debug /Users/ian/Documents/Code/zamf/src/bl/src/bl_web.cpp || cmake_object_order_depends_target_Bl
   CONFIG = Debug
   DEP_FILE = src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o.d
@@ -1022,7 +1376,7 @@ build src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o: CXX_COMPILER__Bl_unscanned_Debu
 #############################################
 # Link the static library src/bl/libBl.a
 
-build src/bl/libBl.a: CXX_STATIC_LIBRARY_LINKER__Bl_Debug src/bl/CMakeFiles/Bl.dir/src/adcolony.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_applogger.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_batch2dloader.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_bspline.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_chartboost.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_commandbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_compress.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_cooldownmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_csvparser.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_dailyreward.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_date.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_debug.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_directory.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_facebook.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file_dl.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_filemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_flurry.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_fontrenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_friend_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_func.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_gamecenter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_graphics.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_http.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_imageutil.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_inapppurchase.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_jsonprocessor.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_keyboardinput.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_listmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_localizationmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_material.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_math_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_memcheck.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mobileapptracking.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_msg.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutablebuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutex.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_networkstatus.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_notifications.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_particleemitter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_permdata.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_platform_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_playhaven.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_quests.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_random.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_rect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_resourcemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_scrollarea.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_serializer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sessionm.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_socket.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sprite.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_spriterenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_staticbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_stringtable.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_tapjoyconnect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_text_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_texture.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_textureatlas.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_tweaker.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o || src/Android/libAndroid.a src/Common/libCommon.a src/libjson/libLibjson.a
+build src/bl/libBl.a: CXX_STATIC_LIBRARY_LINKER__Bl_Debug src/bl/CMakeFiles/Bl.dir/src/adcolony.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_2dscene.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_applogger.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_batch2dloader.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_bspline.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_chartboost.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_commandbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_compress.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_cooldownmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_csvparser.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_dailyreward.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_date.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_debug.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_directory.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_facebook.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_file_dl.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_filemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_flurry.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_fontrenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_friend_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_func.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_gamecenter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_graphics.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_http.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_imageutil.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_inapppurchase.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_jsonprocessor.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_keyboardinput.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_listmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_localizationmanager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_material.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_math_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_memcheck.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mobileapptracking.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_msg.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutablebuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_mutex.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_networkstatus.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_notifications.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_particleemitter.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_permdata.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_platform_unplaced.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_playhaven.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_quests.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_random.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_rect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_resourcemgr.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_scrollarea.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_serializer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sessionm.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_socket.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sound.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_sprite.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_spriterenderer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_staticbuffer.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_stringtable.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_tapjoyconnect.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_text_manager.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_texture.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_textureatlas.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_tweaker.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_uniformgrid.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_updater.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_viewcone.cpp.o src/bl/CMakeFiles/Bl.dir/src/bl_web.cpp.o || src/Android/libAndroid.a src/Common/libCommon.a src/libjson/libLibjson.a
   ARCH_FLAGS = -arch arm64
   CONFIG = Debug
   LANGUAGE_COMPILE_FLAGS = -g
@@ -2049,6 +2403,8 @@ build Game: phony src/game/libGame.a
 
 build Libjson: phony src/libjson/libLibjson.a
 
+build Runtime: phony src/runtime/libRuntime.a
+
 build libAndroid.a: phony src/Android/libAndroid.a
 
 build libBl.a: phony src/bl/libBl.a
@@ -2058,6 +2414,8 @@ build libCommon.a: phony src/Common/libCommon.a
 build libGame.a: phony src/game/libGame.a
 
 build libLibjson.a: phony src/libjson/libLibjson.a
+
+build libRuntime.a: phony src/runtime/libRuntime.a
 
 build zamf: phony src/Launcher/zamf
 
@@ -2069,7 +2427,7 @@ build zamf: phony src/Launcher/zamf
 #############################################
 # Folder: /Users/ian/Documents/Code/zamf/build-sub
 
-build all: phony src/Common/all src/Android/all src/libjson/all src/bl/all src/game/all src/Launcher/all
+build all: phony src/Common/all src/Android/all src/libjson/all src/runtime/all src/bl/all src/game/all src/Launcher/all
 
 # =============================================================================
 
@@ -2114,6 +2472,13 @@ build src/game/all: phony src/game/libGame.a
 build src/libjson/all: phony src/libjson/libLibjson.a
 
 # =============================================================================
+
+#############################################
+# Folder: /Users/ian/Documents/Code/zamf/build-sub/src/runtime
+
+build src/runtime/all: phony src/runtime/libRuntime.a
+
+# =============================================================================
 # Built-in targets
 
 
@@ -2134,14 +2499,14 @@ build /Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/cmake.verify_globs: VE
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /Users/ian/Documents/Code/zamf/build-sub/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/Common/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/Android/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/libjson/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/bl/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/game/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/Launcher/cmake_install.cmake: RERUN_CMAKE /Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/cmake.verify_globs | /Users/ian/Documents/Code/zamf/CMakeLists.txt /Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/VerifyGlobs.cmake /Users/ian/Documents/Code/zamf/src/Android/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Common/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Launcher/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/bl/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/game/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/libjson/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCXXCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake
+build build.ninja /Users/ian/Documents/Code/zamf/build-sub/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/Common/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/Android/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/libjson/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/runtime/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/bl/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/game/cmake_install.cmake /Users/ian/Documents/Code/zamf/build-sub/src/Launcher/cmake_install.cmake: RERUN_CMAKE /Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/cmake.verify_globs | /Users/ian/Documents/Code/zamf/CMakeLists.txt /Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/VerifyGlobs.cmake /Users/ian/Documents/Code/zamf/src/Android/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Common/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Launcher/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/bl/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/game/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/libjson/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/runtime/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCXXCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Users/ian/Documents/Code/zamf/CMakeLists.txt /Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/VerifyGlobs.cmake /Users/ian/Documents/Code/zamf/src/Android/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Common/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Launcher/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/bl/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/game/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/libjson/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCXXCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake: phony
+build /Users/ian/Documents/Code/zamf/CMakeLists.txt /Users/ian/Documents/Code/zamf/build-sub/CMakeFiles/VerifyGlobs.cmake /Users/ian/Documents/Code/zamf/src/Android/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Common/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/Launcher/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/bl/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/game/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/libjson/CMakeLists.txt /Users/ian/Documents/Code/zamf/src/runtime/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindZLIB.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake /opt/homebrew/share/cmake/Modules/SelectLibraryConfigurations.cmake CMakeCache.txt CMakeFiles/4.4.4/CMakeCXXCompiler.cmake CMakeFiles/4.4.4/CMakeSystem.cmake: phony
 
 
 #############################################
