@@ -583,6 +583,16 @@ inline f32 BlVec2_DistanceBetweenPointsSq(const blVec2& a, const blVec2& b)
 // end run14 additions
 
 // run15 additions
+// 00155d80
+inline u32 BlFloatRound(f32 value)
+{
+    return static_cast<u32>(value + 0.5f);
+}
+// 00143e80
+inline u32 BlFloatFloor(f32 value)
+{
+    return static_cast<u32>(value);
+}
 // 00143e94
 inline u32 BlFloatCeiling(f32 value)
 {

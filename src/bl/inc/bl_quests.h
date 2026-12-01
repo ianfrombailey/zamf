@@ -144,29 +144,29 @@ struct blQuestActiveGroup {
 };
 CHECK_SIZE(blQuestActiveGroup, 0x14);
 
-// the game side of quests. slot offsets from the arm vtable.
+// the game side of quests (ZFQuests); names from the binary. slot offsets from the arm vtable.
 class blQuestsController {
 public:
-    virtual int GetVar(u32 var) = 0; // 0x00
-    virtual void SetVar(u32 var, int value, int unknown) = 0; // 0x04
-    virtual int CheckReqs(const blQuestReqs* reqs) = 0; // 0x08
-    virtual void ReqsFailed(const blQuestReqs* reqs) = 0; // 0x0c
-    virtual int AcceptReqs(const blQuestReqs* reqs) = 0; // 0x10
-    virtual void GiveRewards(u32 count, const blQuestReward* rewards, int unknown) = 0; // 0x14
-    virtual void DoAction(const blQuestAction* action, int unknown, u32 todoName) = 0; // 0x18
-    virtual void TodoActivated(const blQuestTodoGroup* todo) = 0; // 0x1c
-    virtual void TodoCollected(const blQuestTodoGroup* todo) = 0; // 0x20
-    virtual void TodoStarted(u32 name) = 0; // 0x24
-    virtual void Changed() = 0; // 0x28
-    virtual void GoalProgress(const blQuestTodoGoal* goal, const blQuestTodoGroup* todo, u32 done, u32 total) = 0; // 0x2c
-    virtual void ShowText(const char* text) = 0; // 0x30
-    virtual void ShowText2(const char* text) = 0; // 0x34
-    virtual void Unknown38() = 0; // 0x38
-    virtual void TodoExpired(const blQuestTodoGroup* todo) = 0; // 0x3c
-    virtual u32 MapId(u32 id) = 0; // 0x40
-    virtual u32 NpcProjection() = 0; // 0x44
-    virtual void GetNpcName(u32 projection, char* text, u32 size) = 0; // 0x48
-    virtual void Loaded() = 0; // 0x4c
+    virtual int GetVariableValue(u32 var) = 0; // 0x00
+    virtual void SetVariableValue(u32 var, int value, int unknown) = 0; // 0x04
+    virtual int CanSpendFunds(const blQuestReqs* reqs) = 0; // 0x08
+    virtual void HandleInsufficientFunds(const blQuestReqs* reqs) = 0; // 0x0c
+    virtual int Spend(const blQuestReqs* reqs) = 0; // 0x10
+    virtual void Reward(u32 count, const blQuestReward* rewards, f32 scale) = 0; // 0x14
+    virtual void TriggerEvent(const blQuestAction* action, int unknown, u32 todoName) = 0; // 0x18
+    virtual void TodoGroupCreated(const blQuestTodoGroup* todo) = 0; // 0x1c
+    virtual void TodoGroupCompleted(const blQuestTodoGroup* todo) = 0; // 0x20
+    virtual void TodoGoalCompleted(u32 name) = 0; // 0x24
+    virtual void SaveStateNeeded() = 0; // 0x28
+    virtual void GoalWasCompleted(const blQuestTodoGoal* goal, const blQuestTodoGroup* todo, u32 done, u32 total) = 0; // 0x2c
+    virtual void PostToFacebook(const char* text) = 0; // 0x30
+    virtual void PostToTwitter(const char* text) = 0; // 0x34
+    virtual void TodoGoalExpired(const blQuestTodoGroup* todo, const blQuestTodoGoal* goal) = 0; // 0x38
+    virtual void TodoGroupExpired(const blQuestTodoGroup* todo) = 0; // 0x3c
+    virtual u32 GetSpecialNpcName(u32 id) = 0; // 0x40
+    virtual u32 GetActiveNpcIndex() = 0; // 0x44
+    virtual void MakeNpcNameForIndex(u32 projection, char* text, u32 size) = 0; // 0x48
+    virtual void QuestsWereLoaded() = 0; // 0x4c
 };
 
 const blQuestTodoGroup* BlQuests_FindTodoForName(void* quests, u32 name);

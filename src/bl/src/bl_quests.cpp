@@ -485,7 +485,7 @@ static int L_CheckVarReqs(void* handle, blQuestReqs reqs)
         return 0;
     for (u32 i = 0; i < reqs.count; i++) {
         blQuestReq req = reqs.reqs[i];
-        int value = quests->controller->GetVar(req.var);
+        int value = quests->controller->GetVariableValue(req.var);
         if (req.min > value || req.max < value)
             return 0;
     }
@@ -511,7 +511,7 @@ const blQuestChatTree* BlQuests_CreateQuestForEntity(void* handle, u32 id14, u32
             break;
         if (tree->entityType != entityType || tree->isCall != 0 || (id14 != 0 && tree->id14 != id14))
             continue;
-        bool mismatch = !(id18 == 0 || tree->id18 == id18 || quests->controller->MapId(tree->id18) == id18);
+        bool mismatch = !(id18 == 0 || tree->id18 == id18 || quests->controller->GetSpecialNpcName(tree->id18) == id18);
         if (mismatch || (id10 != 0 && tree->id10 != id10) || L_CheckVarReqs(handle, tree->reqs) == 0 ||
             (groupId != 0 && group->id != groupId))
             continue;
@@ -546,7 +546,7 @@ const blQuestChatTree* BlQuests_CreateQuestForEntity(void* handle, u32 id14, u32
             quests->chats->Reserve(chat);
         }
     }
-    quests->controller->Changed();
+    quests->controller->SaveStateNeeded();
     return result;
 }
 
@@ -566,7 +566,7 @@ const blQuestChatTree* BlQuests_GetActiveQuestForEntity(void* handle, u32 id14, 
             (id14 != 0 && chat->tree->id14 != id14))
             continue;
         // the mapped id is the chat's copy, the plain one the tree's.
-        bool mismatch = !(id18 == 0 || chat->tree->id18 == id18 || quests->controller->MapId(chat->id18) == id18);
+        bool mismatch = !(id18 == 0 || chat->tree->id18 == id18 || quests->controller->GetSpecialNpcName(chat->id18) == id18);
         if (mismatch || (id10 != 0 && chat->tree->id10 != id10) || (entity != 0 && chat->entity != entity) ||
             L_CheckVarReqs(handle, chat->tree->reqs) == 0)
             continue;
@@ -591,7 +591,7 @@ const blQuestChatTree* BlQuests_FindQuestForEntity(void* handle, u32 id14, u32 i
             break;
         if (tree->entityType != entityType || tree->isCall != 0 || (id14 != 0 && tree->id14 != id14))
             continue;
-        bool mismatch = !(id18 == 0 || tree->id18 == id18 || quests->controller->MapId(tree->id18) == id18);
+        bool mismatch = !(id18 == 0 || tree->id18 == id18 || quests->controller->GetSpecialNpcName(tree->id18) == id18);
         if (!mismatch && (id10 == 0 || tree->id10 == id10) && L_CheckVarReqs(handle, tree->reqs) != 0)
             return tree;
     }
@@ -636,7 +636,7 @@ const blQuestChatTree* BlQuests_FindCall(void* handle, u32 entityType, u32 group
                 quests->chats->Reserve(value);
             }
         }
-        quests->controller->Changed();
+        quests->controller->SaveStateNeeded();
     }
     return nullptr;
 }
@@ -689,17 +689,17 @@ static void L_HandleOutcome(void* handle, blQuestOutcome outcome)
         u32 var = op->var;
         s32 value = op->value;
         if (op->op == 1) {
-            quests->controller->SetVar(var, value, 0);
+            quests->controller->SetVariableValue(var, value, 0);
         } else if (op->op == 2) {
-            int current = quests->controller->GetVar(var);
-            quests->controller->SetVar(var, current + value, 0);
+            int current = quests->controller->GetVariableValue(var);
+            quests->controller->SetVariableValue(var, current + value, 0);
         }
     }
     u32 lastTodo = 0;
     for (u32 i = 0; i < outcome.numActions; i++) {
         const blQuestAction* action = &outcome.actions[i];
         if (action->command->hash != BlHash("TODO")) {
-            quests->controller->DoAction(action, 0, lastTodo);
+            quests->controller->TriggerEvent(action, 0, lastTodo);
             continue;
         }
         blQuestTodoGroup* todo = L_FindTodoForName(handle, action->args[0]);
@@ -717,7 +717,7 @@ static void L_HandleOutcome(void* handle, blQuestOutcome outcome)
             const blQuestTodoGoal* goal = &todo->goals[j];
             state->hash = goal->command->hash;
             if (goal->command->hash == BlHash("npc_project"))
-                state->npcProjection = static_cast<s32>(quests->controller->NpcProjection());
+                state->npcProjection = static_cast<s32>(quests->controller->GetActiveNpcIndex());
             else
                 state->npcProjection = -1;
             state->numArgs = goal->command->numArgs;
@@ -729,13 +729,13 @@ static void L_HandleOutcome(void* handle, blQuestOutcome outcome)
             group->numGoals++;
         }
         quests->numActive++;
-        quests->controller->TodoActivated(todo);
-        quests->controller->Changed();
+        quests->controller->TodoGroupCreated(todo);
+        quests->controller->SaveStateNeeded();
     }
     if (outcome.text != nullptr && outcome.text[0] != '\0')
-        quests->controller->ShowText(outcome.text);
+        quests->controller->PostToFacebook(outcome.text);
     if (outcome.text2 != nullptr && outcome.text2[0] != '\0')
-        quests->controller->ShowText2(outcome.text2);
+        quests->controller->PostToTwitter(outcome.text2);
 }
 
 // 00124398: fills %npc_name% from the goal state's projection. the closing '%' is copied too, and the text is
@@ -794,7 +794,7 @@ void BlQuests_GetDescWithNpc(void* handle, const blQuestTodoGroup* todo, const b
                 key[k] = '\0';
                 j = k + j + 1;
                 if (strcmp(key, "npc_name") == 0) {
-                    quests->controller->GetNpcName(static_cast<u32>(state->npcProjection), name, 0x80);
+                    quests->controller->MakeNpcNameForIndex(static_cast<u32>(state->npcProjection), name, 0x80);
                     for (k = 0; name[k] != '\0'; k++)
                         *out++ = name[k];
                 }
@@ -830,7 +830,7 @@ const blQuestTodoGroup* BlQuests_ActivateQuest(void* handle, u32 name)
         group->numGoals++;
     }
     quests->numActive++;
-    quests->controller->Changed();
+    quests->controller->SaveStateNeeded();
     return todo;
 }
 
@@ -879,11 +879,11 @@ int BlQuests_ClickChatOption(void* handle, const blQuestChatOption* option)
     if (quests == nullptr)
         return 0;
     if (option->reqs.count != 0) {
-        if (quests->controller->CheckReqs(&option->reqs) == 0) {
-            quests->controller->ReqsFailed(&option->reqs);
+        if (quests->controller->CanSpendFunds(&option->reqs) == 0) {
+            quests->controller->HandleInsufficientFunds(&option->reqs);
             return 0;
         }
-        if (quests->controller->AcceptReqs(&option->reqs) == 0)
+        if (quests->controller->Spend(&option->reqs) == 0)
             return 0;
     }
     L_HandleOutcome(handle, option->outcome);
@@ -899,7 +899,7 @@ int BlQuests_ClickChatOption(void* handle, const blQuestChatOption* option)
             chat->chatIndex = option->linkIndex;
         break;
     }
-    quests->controller->Changed();
+    quests->controller->SaveStateNeeded();
     return 1;
 }
 
@@ -985,8 +985,8 @@ int BlQuests_GoalCompleted(void* handle, const blQuestTodoGroup* todo, const blQ
             done++;
     }
     L_HandleOutcome(handle, goal->outcome);
-    quests->controller->Changed();
-    quests->controller->GoalProgress(goal, todo, done, todo->numGoals);
+    quests->controller->SaveStateNeeded();
+    quests->controller->GoalWasCompleted(goal, todo, done, todo->numGoals);
     if (todo->numGoals == done) {
         BlQuests_CollectGroup(handle, todo);
         return 3;
@@ -1009,13 +1009,13 @@ int BlQuests_ProgressGoalCompleted(void* handle, const blQuestTodoGroup* todo, c
         if (!L_IsSameGoal(&group->goals[i], goal))
             continue;
         if (todo->flag == 0)
-            quests->controller->TodoStarted(group->name);
+            quests->controller->TodoGoalCompleted(group->name);
         group->goals[i].progress++;
         progress = static_cast<int>(group->goals[i].progress);
         if (target <= group->goals[i].progress)
             BlQuests_GoalCompleted(handle, todo, goal);
     }
-    quests->controller->Changed();
+    quests->controller->SaveStateNeeded();
     return progress;
 }
 
@@ -1086,7 +1086,7 @@ void BlQuests_CollectGroup(void* handle, const blQuestTodoGroup* todo)
         L_FreeGoals(group);
         u32 count = quests->numActive;
         quests->numActive--;
-        quests->controller->TodoCollected(group->todo);
+        quests->controller->TodoGroupCompleted(group->todo);
         for (u32 i = 0; i < count; i++) {
             if (group->name != quests->active[i].name)
                 continue;
@@ -1105,7 +1105,7 @@ void BlQuests_CollectGroup(void* handle, const blQuestTodoGroup* todo)
         }
         quests->numActive--;
     }
-    quests->controller->Changed();
+    quests->controller->SaveStateNeeded();
 }
 
 // 001262b4: the goal's completed flag, 0 if not active.
@@ -1171,14 +1171,14 @@ void BlQuests_CheckExpiries(void* handle)
         blQuestActiveGroup* group = &quests->active[i];
         if (BlQuests_SecondsUntilExpiry(handle, group->todo) != 0)
             continue;
-        quests->controller->TodoExpired(group->todo);
-        quests->controller->GiveRewards(group->todo->expire.numRewards, group->todo->expire.rewards, 0);
+        quests->controller->TodoGroupExpired(group->todo);
+        quests->controller->Reward(group->todo->expire.numRewards, group->todo->expire.rewards, 0);
         L_HandleOutcome(handle, group->todo->expire);
         L_FreeGoals(group);
         for (u32 j = i; j < quests->numActive - 1; j++)
             BlMemCpy(&quests->active[j], &quests->active[j + 1], sizeof(blQuestActiveGroup));
         quests->numActive--;
-        quests->controller->Changed();
+        quests->controller->SaveStateNeeded();
     }
 }
 
@@ -1334,7 +1334,7 @@ blErrorCode BlQuests_SerializeIn(void* handle, const blSerializeSection* section
             offset += 0x1c;
         }
     }
-    quests->controller->Loaded();
+    quests->controller->QuestsWereLoaded();
     return kBlErrorSuccess;
 }
 
@@ -1408,6 +1408,6 @@ blErrorCode BlQuests_SerializeIn(void* handle, blSerializeReader* reader, const 
         quests->chats->Reserve(chat);
         offset += 0x1c;
     }
-    quests->controller->Loaded();
+    quests->controller->QuestsWereLoaded();
     return kBlErrorSuccess;
 }

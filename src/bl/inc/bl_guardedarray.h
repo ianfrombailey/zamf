@@ -33,6 +33,8 @@ public:
     T m_data[N]; // 0x00
 
     T& operator[](u32 index) { return m_data[index]; }
+    // 0018f740 (float, 16), 0018f74c (int, 16)
+    T* GetData() { return m_data; }
     const T& operator[](u32 index) const { return m_data[index]; }
 
     // 001c5318 (zamf::SRankData, 5)
