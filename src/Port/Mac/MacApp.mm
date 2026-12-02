@@ -60,20 +60,33 @@ NSString* L_NS(const std::string& text)
     return NSMakePoint(point.x * scale, (bounds.size.height - point.y) * scale);
 }
 
+// dev aid: a scripted run (ZAMF_TAPS) ignores the real mouse.
+static bool L_ScriptedInput()
+{
+    static const bool s_scripted = getenv("ZAMF_TAPS") != nullptr;
+    return s_scripted;
+}
+
 - (void)mouseDown:(NSEvent*)event
 {
+    if (L_ScriptedInput())
+        return;
     NSPoint point = [self surfacePoint:event];
     port::game::TouchDown(static_cast<float>(point.x), static_cast<float>(point.y));
 }
 
 - (void)mouseDragged:(NSEvent*)event
 {
+    if (L_ScriptedInput())
+        return;
     NSPoint point = [self surfacePoint:event];
     port::game::TouchMove(static_cast<float>(point.x), static_cast<float>(point.y));
 }
 
 - (void)mouseUp:(NSEvent*)event
 {
+    if (L_ScriptedInput())
+        return;
     NSPoint point = [self surfacePoint:event];
     port::game::TouchUp(static_cast<float>(point.x), static_cast<float>(point.y));
 }

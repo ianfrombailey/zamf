@@ -1,0 +1,94 @@
+{
+    "event": {
+        "name": "Outbreak",
+        "description": "Clear Festerville Hospital of \"Sick\" zombies and collect green skulls!",
+        "top_reward_text": "Top ranking players will receive event weapons!",
+        "bounty_reward_text": "Collect green skulls to earn weapons and supplies!",
+        "team_reward_text": "Join or Create a team! Top ranking teams receive crowns to show your superiority!",
+        "hint_text": "You can return to your episode any time without losing progress!",
+        "event_id": "outbreak_port",
+        "playerlevel_min": 8,
+        "playerlevel_max": 30,
+        "small_icon": "green_skull_small",
+        "medium_icon": "green_skull_medium",
+        "large_icon": "green_skull_icon0",
+        "event_colour": "4a8c2a",
+        "start_date": "2013-08-25",
+        "end_date": "2013-09-01",
+        "promo": {
+            "image": "promo.blsp",
+            "leadup_time": 2880,
+            "active_reminder_period": 60,
+            "inactive_reminder_period": 720
+        },
+        "currency": {
+            "name": "Green Skulls",
+            "identifier": "green_skulls_currency",
+            "sprite_name": "green_skull_icon0",
+            "scavenge": [
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 2, "name_list": ["spawner_h_pills"]},
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 2, "name_list": ["spawner_mall_10"]},
+                {"percent_chance": 100, "min_amount": 2, "max_amount": 3, "name_list": ["spawner_mall_15"]},
+                {"percent_chance": 100, "min_amount": 3, "max_amount": 4, "name_list": ["spawner_mall_20"]},
+                {"percent_chance": 100, "min_amount": 5, "max_amount": 6, "name_list": ["spawner_boss_mall_10"]},
+                {"percent_chance": 100, "min_amount": 6, "max_amount": 7, "name_list": ["spawner_boss_mall_15"]},
+                {"percent_chance": 100, "min_amount": 7, "max_amount": 8, "name_list": ["spawner_boss_mall_20"]}
+            ],
+            "enemy_kill": [
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 1, "name_list": ["zombie_h_event_5"]},
+                {"percent_chance": 100, "min_amount": 2, "max_amount": 2, "name_list": ["zombie_h_event_10"]},
+                {"percent_chance": 100, "min_amount": 4, "max_amount": 4, "name_list": ["zombie_h_event_15"]},
+                {"percent_chance": 100, "min_amount": 7, "max_amount": 7, "name_list": ["zombie_h_event_20"]},
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 1, "name_list": ["zombie_animal_mall_8"]},
+                {"percent_chance": 100, "min_amount": 2, "max_amount": 2, "name_list": ["zombie_animal_mall_10"]},
+                {"percent_chance": 100, "min_amount": 4, "max_amount": 4, "name_list": ["zombie_animal_mall_15"]},
+                {"percent_chance": 100, "min_amount": 7, "max_amount": 7, "name_list": ["zombie_animal_mall_20"]},
+                {"percent_chance": 100, "min_amount": 47, "max_amount": 47, "name_list": ["boss_h_event_5"]},
+                {"percent_chance": 100, "min_amount": 47, "max_amount": 47, "name_list": ["boss_h_event_10"]},
+                {"percent_chance": 100, "min_amount": 47, "max_amount": 47, "name_list": ["boss_h_event_15"]},
+                {"percent_chance": 100, "min_amount": 47, "max_amount": 47, "name_list": ["boss_h_event_20"]},
+                {"percent_chance": 100, "min_amount": 47, "max_amount": 47, "name_list": ["boss_h_event_20_A"]},
+                {"percent_chance": 100, "min_amount": 47, "max_amount": 47, "name_list": ["boss_h_event_20_roof"]}
+            ]
+        },
+        "episode": {
+            "name": "Outbreak"
+        },
+        "collection_reward_count": 15,
+        "collection_rewards": [
+            {"at": 3, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "catfood energy", "type": "item"}]},
+            {"at": 5, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "event1_baseball_bat1", "type": "item"}]},
+            {"at": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "catfood energy", "type": "item"}]},
+            {"at": 15, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "event1_magnum1", "type": "item"}]},
+            {"at": 25, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "chocolate energy", "type": "item"}]},
+            {"at": 40, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "large health", "type": "item"}]},
+            {"at": 55, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "catfood energy", "type": "item"}]},
+            {"at": 85, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "event1_pirategun1", "type": "item"}]},
+            {"at": 140, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "beans food", "type": "item"}]},
+            {"at": 185, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "revive syringe", "type": "item"}]},
+            {"at": 230, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "beans food", "type": "item"}]},
+            {"at": 300, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "infestation_doublesaw1", "type": "item"}]},
+            {"at": 375, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "beans food", "type": "item"}]},
+            {"at": 610, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "beans food", "type": "item"}]},
+            {"at": 800, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "event1_a911", "type": "item"}]}
+        ],
+        "completion_tier_count": 4,
+        "ranking_tiers": [
+            {"start_rank": 1, "end_rank": 100, "num_completion_rewards": 1, "completion_rewards": [{"amount": 1, "loot_id": "event1_m161", "type": "item"}]},
+            {"start_rank": 101, "end_rank": 1000, "num_completion_rewards": 1, "completion_rewards": [{"amount": 1, "loot_id": "event1_battleaxe1", "type": "item"}]},
+            {"start_rank": 1001, "end_rank": 10000, "num_completion_rewards": 1, "completion_rewards": [{"amount": 1, "loot_id": "event1_morningstar1", "type": "item"}]},
+            {"start_rank": 10001, "end_rank": 10000000, "num_completion_rewards": 0, "completion_rewards": []}
+        ],
+        "teams": {
+            "team_tier_count": 3,
+            "team_tiers": [
+                {"team_start_rank": 1, "team_end_rank": 1, "player_start_rank": 1, "player_end_rank": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "hair_goldcrown_1", "type": "customization"}]},
+                {"team_start_rank": 2, "team_end_rank": 10, "player_start_rank": 1, "player_end_rank": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "hair_beercrown_1", "type": "customization"}]},
+                {"team_start_rank": 11, "team_end_rank": 100, "player_start_rank": 1, "player_end_rank": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "hair_papercrown_1", "type": "customization"}]}
+            ]
+        },
+        "meta": {
+            "event_version": 5
+        }
+    }
+}

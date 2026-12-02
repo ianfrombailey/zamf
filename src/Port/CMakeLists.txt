@@ -9,6 +9,7 @@ add_library(Port STATIC
     Android/OpenSSL.cpp
     Game/PortGame.cpp
     Game/PortConfig.cpp
+    Game/PortDev.cpp
     Server/PortServer.cpp
     Social/Social.cpp
     Net/Link.cpp
@@ -16,6 +17,8 @@ add_library(Port STATIC
 target_include_directories(Port PUBLIC Inc)
 find_package(ZLIB REQUIRED)
 target_link_libraries(Port PUBLIC Common Android Libjson ZLIB::ZLIB)
+# PortDev.cpp reads game headers
+target_link_libraries(Port PRIVATE Game)
 
 if(APPLE)
     enable_language(OBJCXX)

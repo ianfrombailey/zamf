@@ -1,0 +1,103 @@
+{
+    "event": {
+        "name": "Suburbs of the Dead",
+        "description": "Search the suburbs and the mall for supplies and collect skulls for shocking new weapons!",
+        "top_reward_text": "Top ranking players will receive the Electro Hammer!",
+        "bounty_reward_text": "Collect skulls to earn new weapons and supplies!",
+        "team_reward_text": "Join or Create a team! Top ranking teams receive crowns to show your superiority!",
+        "hint_text": "You can return to your episode any time without losing progress!",
+        "event_id": "suburbs_port",
+        "playerlevel_min": 8,
+        "playerlevel_max": 30,
+        "small_icon": "green_skull_small",
+        "medium_icon": "green_skull_medium",
+        "large_icon": "green_skull_icon0",
+        "event_colour": "3a7fc1",
+        "start_date": "2014-03-01",
+        "end_date": "2014-03-08",
+        "promo": {
+            "image": "suburbs_promo.blsp",
+            "leadup_time": 2880,
+            "active_reminder_period": 60,
+            "inactive_reminder_period": 720
+        },
+        "currency": {
+            "name": "Skulls",
+            "identifier": "suburbs_skulls_currency",
+            "sprite_name": "green_skull_icon0",
+            "scavenge": [
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 2, "name_list": ["spawner_suburban_pills"]},
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 2, "name_list": ["spawner_suburban_med"]},
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 2, "name_list": ["spawner_suburban_duffel"]},
+                {"percent_chance": 100, "min_amount": 2, "max_amount": 3, "name_list": ["spawner_suburban_scrap_bolt"]},
+                {"percent_chance": 100, "min_amount": 2, "max_amount": 3, "name_list": ["spawner_suburban_scrap_metal"]},
+                {"percent_chance": 100, "min_amount": 2, "max_amount": 3, "name_list": ["spawner_suburban_scrap_pipe"]},
+                {"percent_chance": 100, "min_amount": 3, "max_amount": 4, "name_list": ["spawner_suburban_doe"]},
+                {"percent_chance": 100, "min_amount": 4, "max_amount": 5, "name_list": ["spawner_suburban_gold"]},
+                {"percent_chance": 100, "min_amount": 3, "max_amount": 4, "name_list": ["spawner_mall_20"]},
+                {"percent_chance": 100, "min_amount": 5, "max_amount": 6, "name_list": ["spawner_boss_mall_10"]},
+                {"percent_chance": 100, "min_amount": 7, "max_amount": 8, "name_list": ["spawner_boss_mall_20"]}
+            ],
+            "enemy_kill": [
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 2, "name_list": ["zombie_mall_8"]},
+                {"percent_chance": 100, "min_amount": 3, "max_amount": 4, "name_list": ["zombie_mall_10"]},
+                {"percent_chance": 100, "min_amount": 5, "max_amount": 6, "name_list": ["zombie_mall_15"]},
+                {"percent_chance": 100, "min_amount": 7, "max_amount": 8, "name_list": ["zombie_mall_20"]},
+                {"percent_chance": 100, "min_amount": 1, "max_amount": 2, "name_list": ["zombie_animal_mall_8"]},
+                {"percent_chance": 100, "min_amount": 3, "max_amount": 4, "name_list": ["zombie_animal_mall_10"]},
+                {"percent_chance": 100, "min_amount": 5, "max_amount": 6, "name_list": ["zombie_animal_mall_15"]},
+                {"percent_chance": 100, "min_amount": 7, "max_amount": 8, "name_list": ["zombie_animal_mall_20"]},
+                {"percent_chance": 100, "min_amount": 10, "max_amount": 13, "name_list": ["boss_mall_8_small"]},
+                {"percent_chance": 100, "min_amount": 21, "max_amount": 25, "name_list": ["boss_mall_15_small"]},
+                {"percent_chance": 100, "min_amount": 30, "max_amount": 35, "name_list": ["boss_mall_15_big"]},
+                {"percent_chance": 100, "min_amount": 30, "max_amount": 35, "name_list": ["boss_mall_20_small"]},
+                {"percent_chance": 100, "min_amount": 45, "max_amount": 50, "name_list": ["boss_mall_20_big"]}
+            ]
+        },
+        "episode": {
+            "name": "Suburbs of the dead"
+        },
+        "collection_reward_count": 21,
+        "collection_rewards": [
+            {"at": 5, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "catfood energy", "type": "item"}]},
+            {"at": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "suburbs_fryingpan1", "type": "item"}]},
+            {"at": 25, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "chocolate energy", "type": "item"}]},
+            {"at": 55, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "suburbs_cleaver1", "type": "item"}]},
+            {"at": 85, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "health bandage", "type": "item"}]},
+            {"at": 140, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "suburbs_pitchfork1", "type": "item"}]},
+            {"at": 230, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "beans food", "type": "item"}]},
+            {"at": 375, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "suburbs_ballmace1", "type": "item"}]},
+            {"at": 610, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "large health", "type": "item"}]},
+            {"at": 985, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "suburbs_pirategun1", "type": "item"}]},
+            {"at": 1300, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "revive syringe", "type": "item"}]},
+            {"at": 1595, "num_rewards": 2, "rewards": [{"amount": 1, "loot_id": "soda energy", "type": "item"}, {"amount": 1, "loot_id": "large health", "type": "item"}]},
+            {"at": 2090, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "suburbs_battleaxe1", "type": "item"}]},
+            {"at": 2580, "num_rewards": 2, "rewards": [{"amount": 1, "loot_id": "soda energy", "type": "item"}, {"amount": 1, "loot_id": "large health", "type": "item"}]},
+            {"at": 3380, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "suburbs_tommygun1", "type": "item"}]},
+            {"at": 4180, "num_rewards": 2, "rewards": [{"amount": 1, "loot_id": "soda energy", "type": "item"}, {"amount": 1, "loot_id": "large health", "type": "item"}]},
+            {"at": 5500, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "revive syringe", "type": "item"}]},
+            {"at": 7250, "num_rewards": 2, "rewards": [{"amount": 1, "loot_id": "soda energy", "type": "item"}, {"amount": 1, "loot_id": "soda energy", "type": "item"}]},
+            {"at": 9000, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "large health", "type": "item"}]},
+            {"at": 11000, "num_rewards": 2, "rewards": [{"amount": 1, "loot_id": "soda energy", "type": "item"}, {"amount": 1, "loot_id": "soda energy", "type": "item"}]},
+            {"at": 14000, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "revive syringe", "type": "item"}]}
+        ],
+        "completion_tier_count": 4,
+        "ranking_tiers": [
+            {"start_rank": 1, "end_rank": 100, "num_completion_rewards": 1, "completion_rewards": [{"amount": 1, "loot_id": "suburbs_hammer1", "type": "item"}]},
+            {"start_rank": 101, "end_rank": 1000, "num_completion_rewards": 1, "completion_rewards": [{"amount": 1, "loot_id": "suburbs_goldshotgun1", "type": "item"}]},
+            {"start_rank": 1001, "end_rank": 10000, "num_completion_rewards": 1, "completion_rewards": [{"amount": 1, "loot_id": "suburbs_biggun1", "type": "item"}]},
+            {"start_rank": 10001, "end_rank": 10000000, "num_completion_rewards": 0, "completion_rewards": []}
+        ],
+        "teams": {
+            "team_tier_count": 3,
+            "team_tiers": [
+                {"team_start_rank": 1, "team_end_rank": 1, "player_start_rank": 1, "player_end_rank": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "hair_goldcrown_1", "type": "customization"}]},
+                {"team_start_rank": 2, "team_end_rank": 10, "player_start_rank": 1, "player_end_rank": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "hair_beercrown_1", "type": "customization"}]},
+                {"team_start_rank": 11, "team_end_rank": 100, "player_start_rank": 1, "player_end_rank": 10, "num_rewards": 1, "rewards": [{"amount": 1, "loot_id": "hair_papercrown_1", "type": "customization"}]}
+            ]
+        },
+        "meta": {
+            "event_version": 5
+        }
+    }
+}

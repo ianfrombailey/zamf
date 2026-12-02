@@ -1,14 +1,18 @@
 #include "PortServer.h"
+#include "PortApp.h"
 #include "PortSocial.h"
 
 #include "libjson.h"
 #include "Decomp.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
 #include <string>
 #include <vector>
+
+#include <dirent.h>
 
 // bl_func's md5, for the messenger's body hash
 void BlFileMd5(const u8* data, u32 size, u8* md5);
@@ -39,12 +43,190 @@ std::string L_Path(const char* resource)
     return path;
 }
 
-// the asset check: nothing to download and no delayed packs, with the server time the game syncs its clock to.
-std::string L_Assets()
+std::string L_Text(JSONNODE* node)
 {
-    char time[32];
-    std::snprintf(time, sizeof(time), "%lld", static_cast<long long>(std::time(nullptr)));
-    return std::string("{\"u_ts\":") + time + ",\"asset_list\":[],\"delayed_packs\":[]}";
+    json_char* text = json_write(node);
+    std::string out = text != nullptr ? text : "";
+    json_free(text);
+    return out;
+}
+
+const char* const kPackUrl = "/port/packs/";
+
+// djb2 over the whole file, as BlFileMgr_GetFileHashIncludingHeader checks a downloaded pack.
+u32 L_FileHash(const std::string& data)
+{
+    u32 hash = 5381;
+    for (unsigned char c : data)
+        hash = hash * 33 + c;
+    return hash;
+}
+
+// the server packs and event files: ZAMF_PACKS, else game/packs beside the assets.
+std::string L_PacksDir()
+{
+    const char* env = getenv("ZAMF_PACKS");
+    if (env != nullptr && env[0] != '\0')
+        return env;
+    return port::AssetsDir() + "/../packs";
+}
+
+bool L_ReadFile(const std::string& path, std::string& data)
+{
+    FILE* file = std::fopen(path.c_str(), "rb");
+    if (file == nullptr)
+        return false;
+    data.clear();
+    char chunk[0x4000];
+    size_t count;
+    while ((count = std::fread(chunk, 1, sizeof(chunk), file)) != 0)
+        data.append(chunk, count);
+    std::fclose(file);
+    return true;
+}
+
+// sorted names in dir ending in suffix.
+std::vector<std::string> L_ListDir(const std::string& dir, const std::string& suffix)
+{
+    std::vector<std::string> names;
+    DIR* d = opendir(dir.c_str());
+    if (d == nullptr)
+        return names;
+    while (dirent* entry = readdir(d)) {
+        std::string name = entry->d_name;
+        if (name.size() > suffix.size() && name.compare(name.size() - suffix.size(), suffix.size(), suffix) == 0)
+            names.push_back(name);
+    }
+    closedir(d);
+    std::sort(names.begin(), names.end());
+    return names;
+}
+
+std::string L_Date(time_t when)
+{
+    tm parts;
+    gmtime_r(&when, &parts);
+    char text[16];
+    std::strftime(text, sizeof(text), "%Y-%m-%d", &parts);
+    return text;
+}
+
+void L_SetString(JSONNODE* parent, const char* name, const std::string& value)
+{
+    JSONNODE* node = json_get(parent, name);
+    if (node != nullptr)
+        json_set_a(node, value.c_str());
+}
+
+// this week's event (weeks start monday 00:00 utc), rotating through the event files. each week gets its own id so
+// a returning event starts fresh.
+JSONNODE* L_WeeklyEvent()
+{
+    std::string dir = L_PacksDir() + "/events";
+    std::vector<std::string> files = L_ListDir(dir, ".json");
+    if (files.empty())
+        return nullptr;
+    const time_t day = 86400;
+    // 1970-01-01 was a thursday: monday based weeks start 3 days earlier.
+    long long week = (static_cast<long long>(std::time(nullptr)) / day + 3) / 7;
+    time_t start = static_cast<time_t>(week * 7 - 3) * day;
+    std::string text;
+    if (!L_ReadFile(dir + "/" + files[week % static_cast<long long>(files.size())], text))
+        return nullptr;
+    JSONNODE* root = json_parse(text.c_str());
+    JSONNODE* event = root != nullptr ? json_get(root, "event") : nullptr;
+    if (event == nullptr) {
+        if (root != nullptr)
+            json_delete(root);
+        return nullptr;
+    }
+    JSONNODE* id = json_get(event, "event_id");
+    std::string base = id != nullptr ? json_as_string(id) : "event";
+    L_SetString(event, "event_id", base + "_w" + std::to_string(week));
+    L_SetString(event, "start_date", L_Date(start));
+    L_SetString(event, "end_date", L_Date(start + 7 * day));
+    return root;
+}
+
+// takes the event's port_packs list (written by tools/port_events.py) out of the event file.
+std::vector<std::string> L_TakeEventPacks(JSONNODE* event)
+{
+    std::vector<std::string> packs;
+    if (event == nullptr)
+        return packs;
+    JSONNODE* list = json_pop_back(event, "port_packs");
+    if (list == nullptr)
+        return packs;
+    for (int i = 0; JSONNODE* item = json_at(list, i); i++)
+        packs.push_back(json_as_string(item));
+    json_delete(list);
+    return packs;
+}
+
+// the asset check: this week's event packs (each fetched from kPackUrl once, then kept by its hash), the event as
+// app_data, and the server time the game syncs its clock to. every event pack holds files of the same names and the
+// game loads every pack in its cache, so the other weeks' packs are taken out of the cache.
+std::string L_Assets(const char* host)
+{
+    JSONNODE* root = json_new(JSON_NODE);
+    json_push_back(root, json_new_i("u_ts", static_cast<json_int_t>(std::time(nullptr))));
+    JSONNODE* event = L_WeeklyEvent();
+    std::vector<std::string> wanted = L_TakeEventPacks(event);
+    JSONNODE* list = json_new(JSON_ARRAY);
+    json_set_name(list, "asset_list");
+    std::string dir = L_PacksDir();
+    std::string cache = port::CacheDir() + "/bl/packs/";
+    for (const std::string& name : L_ListDir(dir, ".blpk")) {
+        if (std::find(wanted.begin(), wanted.end(), name) == wanted.end()) {
+            std::remove((cache + name).c_str());
+            continue;
+        }
+        std::string data;
+        if (!L_ReadFile(dir + "/" + name, data))
+            continue;
+        u32 hash = L_FileHash(data);
+        u8 md5[16];
+        char md5Text[33];
+        BlFileMd5(reinterpret_cast<const u8*>(data.data()), static_cast<u32>(data.size()), md5);
+        BlMakeNiceMd5(md5, md5Text);
+        JSONNODE* item = json_new(JSON_NODE);
+        json_push_back(item, json_new_a("local_name", name.c_str()));
+        json_push_back(item, json_new_a("url", ("http://" + std::string(host) + kPackUrl + name).c_str()));
+        json_push_back(item, json_new_a("md5", md5Text));
+        // signed, so a 32 bit json_int_t keeps the bits
+        json_push_back(item, json_new_i("hash", static_cast<json_int_t>(static_cast<int32_t>(hash))));
+        json_push_back(item, json_new_i("size", static_cast<json_int_t>(data.size())));
+        json_push_back(item, json_new_b("pre_init", true));
+        json_push_back(list, item);
+    }
+    json_push_back(root, list);
+    JSONNODE* delayed = json_new(JSON_ARRAY);
+    json_set_name(delayed, "delayed_packs");
+    json_push_back(root, delayed);
+    if (event != nullptr) {
+        json_set_name(event, "app_data");
+        json_push_back(root, event);
+    }
+    std::string out = L_Text(root);
+    json_delete(root);
+    return out;
+}
+
+// a pack's bytes from rangeStart (a resumed download gets 206).
+std::string L_Pack(const std::string& name, uint32_t rangeStart)
+{
+    std::string data;
+    if (name.find('/') != std::string::npos || name.find("..") != std::string::npos ||
+        !L_ReadFile(L_PacksDir() + "/" + name, data))
+        return "HTTP/1.0 404 Not Found\r\nContent-Length: 0\r\n\r\n";
+    if (rangeStart > data.size())
+        return "HTTP/1.0 416 Range Not Satisfiable\r\nContent-Length: 0\r\n\r\n";
+    std::string body = data.substr(rangeStart);
+    std::string reply = rangeStart != 0 ? "HTTP/1.0 206 Partial Content\r\n" : "HTTP/1.0 200 OK\r\n";
+    reply += "Content-Type: application/octet-stream\r\n";
+    reply += "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n";
+    reply += body;
+    return reply;
 }
 
 // the friend's summary as the summaries reply carries it: info.acct and the character under chars."0".
@@ -65,14 +247,6 @@ JSONNODE* L_FriendEntry(const port::social::Friend& f)
     json_push_back(chars, character);
     json_push_back(entry, chars);
     return entry;
-}
-
-std::string L_Text(JSONNODE* node)
-{
-    json_char* text = json_write(node);
-    std::string out = text != nullptr ? text : "";
-    json_free(text);
-    return out;
 }
 
 // POST summaries {"ids": [{"friend_id": "gp_..."}]}: the summaries of the asked friends on the roster.
@@ -220,7 +394,11 @@ void Request(const char* host, int method, const char* resource, const std::stri
     if (s_log)
         std::fprintf(stderr, "server: %s %s%s %s\n", methodName, host, resource, body.substr(0, 200).c_str());
     if (path == "/assets") {
-        reply = L_Reply(200, "OK", L_Assets());
+        reply = L_Reply(200, "OK", L_Assets(host != nullptr ? host : "zamf.blammoservers.com"));
+        return;
+    }
+    if (path.rfind(kPackUrl, 0) == 0) {
+        reply = L_Pack(path.substr(std::string(kPackUrl).size()), rangeStart);
         return;
     }
     if (path == "/sup") {
