@@ -13,6 +13,10 @@ blErrorCode BlDebug_PushError(blErrorCode error, const char* file, u32 line, boo
     BlStrPrintf(__FILE__, __LINE__, text, sizeof(text), "ERROR: %s occurred at %s:%d\n", BlGetErrorDesc(error), file,
         line);
     BlAckBox_Record(text);
+    // port dev aid: ZAMF_ERRORS prints every pushed error
+    static const bool s_print = getenv("ZAMF_ERRORS") != nullptr;
+    if (s_print)
+        fputs(text, stderr);
     return error;
 }
 

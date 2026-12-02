@@ -1,4 +1,3 @@
-file(GLOB ANDROID_SOURCES CONFIGURE_DEPENDS Src/*.cpp)
-add_library(Android STATIC ${ANDROID_SOURCES})
-target_include_directories(Android PUBLIC Inc)
-target_link_libraries(Android PUBLIC Common)
+# the android platform headers the game is built against; the port layer (src/Port) implements them.
+add_library(Android INTERFACE)
+target_include_directories(Android INTERFACE Inc)

@@ -1,7 +1,7 @@
-#include "Decomp.h"
+// the port's launcher: the platform layer runs the game the way the android activity did.
+#include "PortMac.h"
 
-// 000bf138: Java_com_glu_blammo_BlammoRenderer_AppCreate, the first native the java side calls in libzamf1.so
-int main()
+int main(int argc, char** argv)
 {
-    NOT_DECOMPILED(0x000bf138);
+    return port::mac::Run(argc, argv);
 }

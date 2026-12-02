@@ -5,8 +5,11 @@
 #include "bl_func.h"
 #include "bl_permdata.h"
 #include "bl_socket.h"
+#include "PortServer.h"
 
+#include <algorithm>
 #include <cstdlib>
+#include <string>
 #include <strings.h>
 
 // from bl_app.cpp (game side).
@@ -456,6 +459,37 @@ static int L_TargetIsValid(SHttpRequest* request)
 {
 }
 
+// port: blammo's servers are gone, so the port answers in process (src/Port/Server). the reply goes through
+// L_OnRead like socket data.
+static blErrorCode L_PortExecute(SHttpRequest* request, SSocketReader* reader)
+{
+    std::string body;
+    if (request->bodyType == kHttpBodyData && request->bodyData != nullptr) {
+        body.assign(reinterpret_cast<const char*>(request->bodyData), request->bodySize);
+    } else if (request->bodyType == kHttpBodyCallback && request->bodyCallback != nullptr) {
+        u8 chunk[0x4000];
+        while (body.size() < request->bodySize) {
+            u32 count = request->bodyCallback(sizeof(chunk), chunk, request->bodyContext);
+            if (count == 0)
+                break;
+            body.append(reinterpret_cast<const char*>(chunk), count);
+        }
+    }
+    std::string reply;
+    port::server::Request(request->host, request->method, request->resource, body, request->rangeStart, reply);
+    request->response->headerCount = 0;
+    request->state = kHttpStateWaiting;
+    L_ClearLine(request);
+    size_t sent = 0;
+    while (sent < reply.size()) {
+        u32 count = static_cast<u32>(std::min<size_t>(reply.size() - sent, request->recvBufferSize));
+        BlMemCpy(request->recvBuffer, reply.data() + sent, count);
+        L_OnRead(count, reader);
+        sent += count;
+    }
+    return kBlErrorSuccess;
+}
+
 // 00116140: sends the request and reads the reply, again for each redirect.
 static blErrorCode L_Execute(SHttpRequest* request)
 {
@@ -480,6 +514,7 @@ static blErrorCode L_Execute(SHttpRequest* request)
         again = false;
         if (L_TargetIsValid(request) == 0)
             return kBlErrorNetworkMalformedURL;
+        return L_PortExecute(request, &reader);
         request->redirectPending = 0;
         request->notChunked = 0;
         request->response->headerCount = 0;

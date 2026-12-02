@@ -1,5 +1,5 @@
 // the opengl es 2.0 interface the game calls (khronos gl2.h names and values). only what the decompiled code uses
-// is declared; the host port implements these.
+// is declared; each port's graphics library provides them.
 #pragma once
 
 #include <cstdint>
@@ -65,6 +65,9 @@ typedef intptr_t GLsizeiptr;
 #define GL_LINK_STATUS 0x8B82
 #define GL_INFO_LOG_LENGTH 0x8B84
 
+// c linkage as in khronos gl2.h, so the platform's own gl library provides them
+extern "C" {
+
 void glGetIntegerv(GLenum pname, GLint* params);
 void glEnable(GLenum cap);
 void glDisable(GLenum cap);
@@ -109,3 +112,5 @@ void glUniformMatrix3fv(GLint location, GLsizei count, GLboolean transpose, cons
 void glUniformMatrix4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat* value);
 void glDrawElements(GLenum mode, GLsizei count, GLenum type, const void* indices);
 void glBindRenderbuffer(GLenum target, GLuint renderbuffer);
+
+}
