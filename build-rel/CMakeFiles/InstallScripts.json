@@ -1,0 +1,15 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/ian/Documents/Code/zamf/build-rel/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/Common/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/Android/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/libjson/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/runtime/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/bl/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/game/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/Port/cmake_install.cmake",
+		"/Users/ian/Documents/Code/zamf/build-rel/src/Launcher/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

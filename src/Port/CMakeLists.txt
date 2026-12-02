@@ -3,14 +3,19 @@ add_library(Port STATIC
     Jni/HostJni.cpp
     Java/BlammoRenderer.cpp
     Java/JavaUtil.cpp
+    Java/PlayGameServices.cpp
     Android/Asset.cpp
     Android/OpenSLES.cpp
     Android/OpenSSL.cpp
     Game/PortGame.cpp
+    Game/PortConfig.cpp
     Server/PortServer.cpp
+    Social/Social.cpp
+    Net/Link.cpp
 )
 target_include_directories(Port PUBLIC Inc)
-target_link_libraries(Port PUBLIC Common Android)
+find_package(ZLIB REQUIRED)
+target_link_libraries(Port PUBLIC Common Android Libjson ZLIB::ZLIB)
 
 if(APPLE)
     enable_language(OBJCXX)
@@ -18,6 +23,7 @@ if(APPLE)
         Mac/MacApp.mm
         Mac/MacGles.cpp
         Mac/MacSound.cpp
+        Net/Posix.cpp
     )
     target_link_libraries(PortMac PUBLIC Port "-framework Cocoa" "-framework OpenGL" "-framework AudioToolbox")
     target_compile_definitions(PortMac PRIVATE GL_SILENCE_DEPRECATION ZAMF_DEV_ASSETS="${CMAKE_SOURCE_DIR}/game/assets")

@@ -6,6 +6,7 @@
 #include "PortApp.h"
 #include "PortGame.h"
 #include "PortMac.h"
+#include "PortSocial.h"
 
 #include <cstdlib>
 #include <string>
@@ -54,7 +55,8 @@ NSString* L_NS(const std::string& text)
 {
     NSPoint point = [self convertPoint:[event locationInWindow] fromView:nil];
     NSRect bounds = [self bounds];
-    CGFloat scale = [self convertSizeToBacking:bounds.size].width / bounds.size.width;
+    CGFloat scale = [self wantsBestResolutionOpenGLSurface] ? [self convertSizeToBacking:bounds.size].width / bounds.size.width
+                                                            : 1.0;
     return NSMakePoint(point.x * scale, (bounds.size.height - point.y) * scale);
 }
 
@@ -135,7 +137,9 @@ NSString* L_NS(const std::string& text)
     GLint swapInterval = 1;
     [[self.view openGLContext] setValues:&swapInterval forParameter:NSOpenGLContextParameterSwapInterval];
 
-    NSSize size = [self.view convertSizeToBacking:[self.view bounds].size];
+    // the drawable is in backing pixels only with the best resolution surface (ZAMF_LOWRES turns that off)
+    NSSize size = [self.view wantsBestResolutionOpenGLSurface] ? [self.view convertSizeToBacking:[self.view bounds].size]
+                                                               : [self.view bounds].size;
     port::game::StartInfo info;
     info.width = static_cast<int>(size.width);
     info.height = static_cast<int>(size.height);
@@ -156,9 +160,58 @@ NSString* L_NS(const std::string& text)
 - (void)tick:(NSTimer*)timer
 {
     [[self.view openGLContext] makeCurrentContext];
+    extern int g_macFrame;
+    g_macFrame++;
     port::game::Frame();
     port::mac::DumpFrame();
     [[self.view openGLContext] flushBuffer];
+}
+
+- (void)copyFriendCode:(id)sender
+{
+    std::string code = port::social::MakeFriendCode();
+    if (code.empty()) {
+        port::ShowAlert("Friend Code", "Your friend code is ready once you are playing an episode.", "OK");
+        return;
+    }
+    port::SetClipboard(code);
+    port::ShowAlert("Friend Code", "Your friend code is on the clipboard. Send it to a friend so they can add you.",
+        "OK");
+}
+
+- (void)addFriendFromText:(NSString*)text
+{
+    std::string name;
+    if (text != nil && port::social::AddFriendFromCode(L_Utf8(text), &name))
+        port::ShowAlert("Friend Added", name + " is now on your friends list.", "OK");
+    else
+        port::ShowAlert("Friend Code", "That is not a friend code.", "OK");
+}
+
+- (void)addFriendFromClipboard:(id)sender
+{
+    [self addFriendFromText:[[NSPasteboard generalPasteboard] stringForType:NSPasteboardTypeString]];
+}
+
+- (void)saveFriendCode:(id)sender
+{
+    std::string code = port::social::MakeFriendCode();
+    if (code.empty()) {
+        port::ShowAlert("Friend Code", "Your friend code is ready once you are playing an episode.", "OK");
+        return;
+    }
+    NSSavePanel* panel = [NSSavePanel savePanel];
+    [panel setNameFieldStringValue:@"zamf-friend-code.txt"];
+    if ([panel runModal] == NSModalResponseOK)
+        [L_NS(code) writeToURL:[panel URL] atomically:YES encoding:NSUTF8StringEncoding error:nil];
+}
+
+- (void)openFriendCode:(id)sender
+{
+    NSOpenPanel* panel = [NSOpenPanel openPanel];
+    if ([panel runModal] != NSModalResponseOK)
+        return;
+    [self addFriendFromText:[NSString stringWithContentsOfURL:[panel URL] encoding:NSUTF8StringEncoding error:nil]];
 }
 
 - (void)windowDidMiniaturize:(NSNotification*)notification
@@ -333,9 +386,22 @@ int Run(int argc, char** argv)
         NSMenu* appMenu = [[NSMenu alloc] init];
         [appMenu addItemWithTitle:@"Quit Zombies Ate My Friends" action:@selector(terminate:) keyEquivalent:@"q"];
         [appItem setSubmenu:appMenu];
-        [app setMainMenu:menuBar];
 
         ZamfDelegate* delegate = [[ZamfDelegate alloc] init];
+        NSMenuItem* friendsItem = [[NSMenuItem alloc] init];
+        [menuBar addItem:friendsItem];
+        NSMenu* friendsMenu = [[NSMenu alloc] initWithTitle:@"Friends"];
+        [[friendsMenu addItemWithTitle:@"Copy My Friend Code" action:@selector(copyFriendCode:) keyEquivalent:@""]
+            setTarget:delegate];
+        [[friendsMenu addItemWithTitle:@"Add Friend from Clipboard" action:@selector(addFriendFromClipboard:)
+                         keyEquivalent:@""] setTarget:delegate];
+        [friendsMenu addItem:[NSMenuItem separatorItem]];
+        [[friendsMenu addItemWithTitle:@"Save My Friend Code\u2026" action:@selector(saveFriendCode:) keyEquivalent:@""]
+            setTarget:delegate];
+        [[friendsMenu addItemWithTitle:@"Add Friend from File\u2026" action:@selector(openFriendCode:) keyEquivalent:@""]
+            setTarget:delegate];
+        [friendsItem setSubmenu:friendsMenu];
+        [app setMainMenu:menuBar];
         [app setDelegate:delegate];
         [app run];
     }
