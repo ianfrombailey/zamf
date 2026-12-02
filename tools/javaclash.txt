@@ -1,0 +1,4 @@
+# classes whose name clashes with a package of the same name (proguard output; JLS 7.1 forbids it in source).
+# each listed class (and its nested classes) compiles in a pass of its own, against an original-classes jar without
+# the clashing package; the main pass uses a jar without the class. one binary name per line.
+com/sessionm/a/a

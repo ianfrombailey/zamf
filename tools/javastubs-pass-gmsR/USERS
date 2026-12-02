@@ -1,0 +1,3 @@
+src/Java/com/google/android/gms/internal/aa.java
+src/Java/com/google/android/gms/auth/GoogleAuthUtil.java
+src/Java/com/google/android/gms/common/GooglePlayServicesUtil.java

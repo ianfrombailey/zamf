@@ -13242,3 +13242,163 @@
 00330950  std::ios_base::sync_with_stdio(bool)
 00330b68  std::ios_base::sync_with_stdio(bool) [landing pad 1]
 00330f88  std::locale::name() const [landing pad 1]
+00344230  std::moneypunct<char, true>::thousands_sep() const
+00344244  std::moneypunct<char, true>::grouping() const
+00344260  std::moneypunct<char, true>::curr_symbol() const
+0034427c  std::moneypunct<char, true>::positive_sign() const
+003442b4  std::moneypunct<char, true>::frac_digits() const
+003442c8  std::moneypunct<char, true>::pos_format() const
+00344304  std::moneypunct<char, true>::neg_format() const
+00344340  std::moneypunct<char, true>::moneypunct(unsigned int)
+00344430  std::moneypunct<char, false>::thousands_sep() const
+00344444  std::moneypunct<char, false>::grouping() const
+00344460  std::moneypunct<char, false>::curr_symbol() const
+0034447c  std::moneypunct<char, false>::positive_sign() const
+003444b4  std::moneypunct<char, false>::frac_digits() const
+003444c8  std::moneypunct<char, false>::pos_format() const
+00344504  std::moneypunct<char, false>::neg_format() const
+00344540  std::__moneypunct_cache<char, false>::__moneypunct_cache(unsigned int)
+003448ec  std::money_put<char, std::ostreambuf_iterator<char> >::money_put(unsigned int)
+003449b0  std::numpunct<char>::numpunct(unsigned int)
+003449e8  std::numpunct<char>::numpunct(unsigned int) [landing pad]
+00344a9c  std::numpunct<char>::thousands_sep() const
+00344ab0  std::numpunct<char>::grouping() const
+00344acc  std::numpunct<char>::truename() const
+00344ae8  std::numpunct<char>::falsename() const
+00345070  std::num_put<char, std::ostreambuf_iterator<char> >::num_put(unsigned int)
+003452d4  std::__timepunct<char>::__timepunct(unsigned int)
+0034531c  std::__timepunct<char>::__timepunct(unsigned int) [landing pad]
+0034532c  std::__timepunct<char>::__timepunct(std::__timepunct_cache<char>*, unsigned int)
+00345370  std::__timepunct<char>::__timepunct(std::__timepunct_cache<char>*, unsigned int) [landing pad]
+00345a60  std::time_get_byname<char>::time_get_byname(char const*, unsigned int)
+00345a84  std::messages<char>::messages(unsigned int)
+00345ab8  std::messages<char>::messages(unsigned int) [landing pad]
+00345b1c  std::messages<char>::open(std::string const&, std::locale const&) const
+00345b30  std::messages<char>::get(int, int, int, std::string const&) const
+00345b64  std::messages<char>::close(int) const
+00345d94  std::collate<char>::hash(char const*, char const*) const
+0035c028  std::money_put<wchar_t, std::ostreambuf_iterator<wchar_t> >::money_put(unsigned int)
+0035c0ec  std::numpunct<wchar_t>::numpunct(unsigned int)
+0035c124  std::numpunct<wchar_t>::numpunct(unsigned int) [landing pad]
+0035c1d8  std::numpunct<wchar_t>::thousands_sep() const
+0035c1ec  std::numpunct<wchar_t>::grouping() const
+0035c208  std::numpunct<wchar_t>::truename() const
+0035c224  std::numpunct<wchar_t>::falsename() const
+0035c7ac  std::num_put<wchar_t, std::ostreambuf_iterator<wchar_t> >::num_put(unsigned int)
+0035ca10  std::__timepunct<wchar_t>::__timepunct(unsigned int)
+0035ca58  std::__timepunct<wchar_t>::__timepunct(unsigned int) [landing pad]
+0035ca68  std::__timepunct<wchar_t>::__timepunct(std::__timepunct_cache<wchar_t>*, unsigned int)
+0035caac  std::__timepunct<wchar_t>::__timepunct(std::__timepunct_cache<wchar_t>*, unsigned int) [landing pad]
+0035d19c  std::time_get_byname<wchar_t>::time_get_byname(char const*, unsigned int)
+0035d1c0  std::messages<wchar_t>::messages(unsigned int)
+0035d1f4  std::messages<wchar_t>::messages(unsigned int) [landing pad]
+0035d258  std::messages<wchar_t>::open(std::string const&, std::locale const&) const
+0035d26c  std::messages<wchar_t>::get(int, int, int, std::wstring const&) const
+0035d2a0  std::messages<wchar_t>::close(int) const
+0035d4d0  std::collate<wchar_t>::hash(wchar_t const*, wchar_t const*) const
+0034a8e0  std::istreambuf_iterator<char>::_M_get() const
+00361fcc  std::istreambuf_iterator<wchar_t>::_M_get() const
+00358110  std::__copy_streambufs<wchar_t>(std::basic_streambuf<wchar_t>*, std::basic_streambuf<wchar_t>*)
+0034401c  std::collate<char>::do_transform(char const*, char const*) const [landing pad]
+00344048  std::collate<char>::do_transform(char const*, char const*) const [landing pad]
+00348d18  std::money_put<char, std::ostreambuf_iterator<char> >::do_put(..., long double) const [landing pad]
+003502a0  std::num_get<char, std::istreambuf_iterator<char> >::_M_extract_int<unsigned short> [landing pad]
+00350b94  std::num_get<char, std::istreambuf_iterator<char> >::_M_extract_int<unsigned int> [landing pad]
+00351484  std::num_get<char, std::istreambuf_iterator<char> >::_M_extract_int<unsigned long> [landing pad]
+00360424  std::money_put<wchar_t, std::ostreambuf_iterator<wchar_t> >::do_put(..., long double) const [landing pad]
+0035dc24  std::__numpunct_cache<wchar_t>::_M_cache(std::locale const&) [landing pad]
+0036c8e8  __aeabi_atexit
+00369fbc  std::basic_string<wchar_t>::_M_data() const (weak)
+00369fc4  std::basic_string<wchar_t>::size() const (weak)
+00369fd0  std::basic_string<wchar_t>::data() const (weak)
+00345b78  std::messages<char>::_M_convert_to_char(std::string const&) const
+0035d2b4  std::messages<wchar_t>::_M_convert_to_char(std::wstring const&) const
+003580b8  std::basic_streambuf<wchar_t, std::char_traits<wchar_t> >::basic_streambuf(std::basic_streambuf<wchar_t, std::char_traits<wchar_t> > const&)
+00338034  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream()
+003380c4  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream() [landing pad 1]
+003380fc  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream() [landing pad 2]
+0033ae1c  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream()
+0033aeac  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream() [landing pad 1]
+0033aee4  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream() [landing pad 2]
+003381f8  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode)
+003382d8  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) [landing pad 1]
+00338310  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(char const*, std::_Ios_Openmode) [landing pad 2]
+0033afe0  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream(char const*, std::_Ios_Openmode)
+0033b0c0  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream(char const*, std::_Ios_Openmode) [landing pad 1]
+0033b0f8  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream(char const*, std::_Ios_Openmode) [landing pad 2]
+0033840c  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(std::string const&, std::_Ios_Openmode)
+003384ec  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(std::string const&, std::_Ios_Openmode) [landing pad 1]
+00338524  std::basic_ifstream<char, std::char_traits<char> >::basic_ifstream(std::string const&, std::_Ios_Openmode) [landing pad 2]
+0033b1f4  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream(std::string const&, std::_Ios_Openmode)
+0033b2d4  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream(std::string const&, std::_Ios_Openmode) [landing pad 1]
+0033b30c  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::basic_ifstream(std::string const&, std::_Ios_Openmode) [landing pad 2]
+003386d8  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream()
+00338740  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream() [landing pad]
+0033b4c0  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream()
+0033b528  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream() [landing pad]
+00338764  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream()
+003387f0  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream() [landing pad 1]
+00338820  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream() [landing pad 2]
+0033b54c  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream()
+0033b5d8  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream() [landing pad 1]
+0033b608  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream() [landing pad 2]
+0033890c  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(char const*, std::_Ios_Openmode)
+003389e8  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(char const*, std::_Ios_Openmode) [landing pad 1]
+00338a18  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(char const*, std::_Ios_Openmode) [landing pad 2]
+0033b6f4  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream(char const*, std::_Ios_Openmode)
+0033b7d0  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream(char const*, std::_Ios_Openmode) [landing pad 1]
+0033b800  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream(char const*, std::_Ios_Openmode) [landing pad 2]
+00338b04  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(std::string const&, std::_Ios_Openmode)
+00338be0  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(std::string const&, std::_Ios_Openmode) [landing pad 1]
+00338c10  std::basic_ofstream<char, std::char_traits<char> >::basic_ofstream(std::string const&, std::_Ios_Openmode) [landing pad 2]
+0033b8ec  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream(std::string const&, std::_Ios_Openmode)
+0033b9c8  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream(std::string const&, std::_Ios_Openmode) [landing pad 1]
+0033b9f8  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::basic_ofstream(std::string const&, std::_Ios_Openmode) [landing pad 2]
+00338db4  std::basic_fstream<char, std::char_traits<char> >::basic_fstream()
+00338e70  std::basic_fstream<char, std::char_traits<char> >::basic_fstream() [landing pad]
+0033bb9c  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream()
+0033bc58  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream() [landing pad]
+00338eac  std::basic_fstream<char, std::char_traits<char> >::basic_fstream()
+00338f68  std::basic_fstream<char, std::char_traits<char> >::basic_fstream() [landing pad 1]
+00338f94  std::basic_fstream<char, std::char_traits<char> >::basic_fstream() [landing pad 2]
+00338f98  std::basic_fstream<char, std::char_traits<char> >::basic_fstream() [landing pad 3]
+0033bc94  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream()
+0033bd50  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream() [landing pad 1]
+0033bd7c  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream() [landing pad 2]
+0033bd80  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream() [landing pad 3]
+00339118  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(char const*, std::_Ios_Openmode)
+00339224  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(char const*, std::_Ios_Openmode) [landing pad 1]
+00339250  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(char const*, std::_Ios_Openmode) [landing pad 2]
+00339254  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(char const*, std::_Ios_Openmode) [landing pad 3]
+0033bf00  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(char const*, std::_Ios_Openmode)
+0033c00c  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(char const*, std::_Ios_Openmode) [landing pad 1]
+0033c038  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(char const*, std::_Ios_Openmode) [landing pad 2]
+0033c03c  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(char const*, std::_Ios_Openmode) [landing pad 3]
+003393d4  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(std::string const&, std::_Ios_Openmode)
+003394e0  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(std::string const&, std::_Ios_Openmode) [landing pad 1]
+0033950c  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(std::string const&, std::_Ios_Openmode) [landing pad 2]
+00339510  std::basic_fstream<char, std::char_traits<char> >::basic_fstream(std::string const&, std::_Ios_Openmode) [landing pad 3]
+0033c1bc  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(std::string const&, std::_Ios_Openmode)
+0033c2c8  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(std::string const&, std::_Ios_Openmode) [landing pad 1]
+0033c2f4  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(std::string const&, std::_Ios_Openmode) [landing pad 2]
+0033c2f8  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::basic_fstream(std::string const&, std::_Ios_Openmode) [landing pad 3]
+003386a4  std::basic_ifstream<char, std::char_traits<char> >::close()
+0033b48c  std::basic_ifstream<wchar_t, std::char_traits<wchar_t> >::close()
+00338d80  std::basic_ofstream<char, std::char_traits<char> >::close()
+0033bb68  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::close()
+00339648  std::basic_fstream<char, std::char_traits<char> >::open(char const*, std::_Ios_Openmode)
+0033c430  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::open(char const*, std::_Ios_Openmode)
+00339690  std::basic_fstream<char, std::char_traits<char> >::open(std::string const&, std::_Ios_Openmode)
+0033c478  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::open(std::string const&, std::_Ios_Openmode)
+003396dc  std::basic_fstream<char, std::char_traits<char> >::close()
+0033c4c4  std::basic_fstream<wchar_t, std::char_traits<wchar_t> >::close()
+0033791c  virtual thunk to std::basic_ifstream<char, std::char_traits<char> >::~basic_ifstream()
+003379c8  std::basic_ifstream<char, std::char_traits<char> >::~basic_ifstream() [landing pad]
+0033a704  virtual thunk to std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::~basic_ofstream()
+0033a7a0  std::basic_ofstream<wchar_t, std::char_traits<wchar_t> >::~basic_ofstream() [landing pad]
+00339710  std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_create_pback()
+0033974c  std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::_M_destroy_pback()
+00345b80  std::messages<char>::_M_convert_from_char(char*) const
+0035d2bc  std::messages<wchar_t>::_M_convert_from_char(char*) const
+00337914  std::basic_filebuf<char, std::char_traits<char> >::open(std::string const&, std::_Ios_Openmode)
+0033a6fc  std::basic_filebuf<wchar_t, std::char_traits<wchar_t> >::open(std::string const&, std::_Ios_Openmode)

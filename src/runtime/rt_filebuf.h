@@ -71,6 +71,8 @@ public:
     bool is_open() const throw() { return _M_file.is_open(); }
     __filebuf_type* open(const char* s, ios_base::openmode mode);
     __filebuf_type* close();
+    // 00337914 (char), 0033a6fc (wchar_t)
+    __filebuf_type* open(const string& s, ios_base::openmode mode) { return open(s.c_str(), mode); }
 
 protected:
     void _M_allocate_internal_buffer();

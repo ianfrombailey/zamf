@@ -68,6 +68,12 @@ public:
     void _M_initialize_numpunct(__c_locale cloc = 0);
 
     typedef basic_string<C> string_type;
+    // public wrappers: 00344a9c.. (char), 0035c1d8.. (wchar_t)
+    C decimal_point() const { return this->do_decimal_point(); }
+    C thousands_sep() const { return this->do_thousands_sep(); }
+    string grouping() const { return this->do_grouping(); }
+    string_type truename() const { return this->do_truename(); }
+    string_type falsename() const { return this->do_falsename(); }
     virtual C do_decimal_point() const { return _M_data->_M_decimal_point; }
     virtual C do_thousands_sep() const { return _M_data->_M_thousands_sep; }
     virtual string do_grouping() const { return string(_M_data->_M_grouping); }
@@ -223,6 +229,14 @@ public:
     int _M_compare(const C* one, const C* two) const throw();
     size_t _M_transform(C* to, const C* from, size_t n) const throw();
 
+    int compare(const C* lo1, const C* hi1, const C* lo2, const C* hi2) const
+    {
+        return this->do_compare(lo1, hi1, lo2, hi2);
+    }
+    string_type transform(const C* lo, const C* hi) const { return this->do_transform(lo, hi); }
+    // 00345d94 (char), 0035d4d0 (wchar_t)
+    long hash(const C* lo, const C* hi) const { return this->do_hash(lo, hi); }
+
     virtual ~collate() { _S_destroy_c_locale(_M_c_locale_collate); }
     virtual int do_compare(const C* lo1, const C* hi1, const C* lo2, const C* hi2) const;
     virtual string_type do_transform(const C* lo, const C* hi) const;
@@ -257,6 +271,22 @@ public:
     {
     }
     messages(__c_locale cloc, const char* s, size_t refs = 0);
+
+    // public wrappers: 00345b1c / 00345b30 / 00345b64 (char), 0035d258 / 0035d26c / 0035d2a0 (wchar_t)
+    catalog open(const string& s, const locale& loc) const { return this->do_open(s, loc); }
+    string_type get(catalog c, int set, int msgid, const string_type& s) const
+    {
+        return this->do_get(c, set, msgid, s);
+    }
+    void close(catalog c) const { return this->do_close(c); }
+
+    // 00345b78 (char), 0035d2b4 (wchar_t)
+    const char* _M_convert_to_char(const string_type& msg) const
+    {
+        return reinterpret_cast<const char*>(msg.c_str());
+    }
+    // 00345b80 (char), 0035d2bc (wchar_t): the generic model returns an empty string.
+    string_type _M_convert_from_char(char*) const { return string_type(); }
 
     // 003433b0 (landing pad 003433dc); w 0035abf4 (landing pad 0035ac20)
     virtual ~messages() { _S_destroy_c_locale(_M_c_locale_messages); }
@@ -312,5 +342,21 @@ public:
     void _M_put(C* s, size_t maxlen, const C* format, const struct tm* tm) const throw();
     virtual ~__timepunct();
 };
+
+// 003452d4 (char), 0035ca10 (wchar_t)
+template <class C>
+__timepunct<C>::__timepunct(size_t refs) :
+    facet(refs), _M_data(0), _M_c_locale_timepunct(0), _M_name_timepunct(_S_get_c_name())
+{
+    _M_initialize_timepunct();
+}
+
+// 0034532c (char), 0035ca68 (wchar_t)
+template <class C>
+__timepunct<C>::__timepunct(__cache_type* cache, size_t refs) :
+    facet(refs), _M_data(cache), _M_c_locale_timepunct(0), _M_name_timepunct(_S_get_c_name())
+{
+    _M_initialize_timepunct();
+}
 
 } // namespace zamf_rt

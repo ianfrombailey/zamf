@@ -21,4 +21,10 @@ int atexit(void (*func)())
     return __cxa_atexit(reinterpret_cast<void (*)(void*)>(func), nullptr, &__dso_handle);
 }
 
+// 0036c8e8: libsupc++ atexit_arm.cc, the arm eabi form with the object first.
+int __aeabi_atexit(void* object, void (*destructor)(void*), void* dso_handle)
+{
+    return __cxa_atexit(destructor, object, dso_handle);
+}
+
 } // namespace zamf_rt
