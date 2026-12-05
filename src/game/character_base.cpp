@@ -50,12 +50,19 @@ CharacterBase::CharacterBase(blSceneObject* scene, blLevelObject* object)
     m_pScene->AddEventCallback(1, this, &CharacterBase::OnObjectDestroyed, nullptr);
     m_pData = &m_data;
     m_pName = m_name;
+    // port: the original leaves m_data as malloc gave it (usually zero on android); a fresh spawn copies it into its
+    // save before customizing, which does not set every field.
+    BlMemZero(&m_data, sizeof(m_data));
 }
 
 // 001586b8 (and the thunk 001586a4, deleting 00158730 / 0015871c)
 CharacterBase::~CharacterBase()
 {
     m_pSpawnData = nullptr;
+    // port: the original keeps the scene's destroyed callback, so a recycle (components go before the scene
+    // object) writes into this freed component.
+    if (m_pScene != nullptr)
+        m_pScene->RemoveEventCallback(1, this, &CharacterBase::OnObjectDestroyed);
 }
 
 // 00158750

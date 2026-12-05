@@ -371,7 +371,7 @@ void TaskManager_AddTask(void* handle, STaskSettings* settings)
     BlMemZero(task, sizeof(STaskDefinition));
     task->pManager = manager;
     task->numPresentDelays = 0;
-    memcpy(task, settings, 0x5dc);
+    memcpy(task, settings, kTaskSettingsSize);
     task->available = 1;
     // the settings' energy cost slot holds the step count; each step costs one energy.
     task->steps = task->energyCost;

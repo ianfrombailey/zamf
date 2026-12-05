@@ -27,6 +27,7 @@
 	#ifdef JSON_MEMORY_POOL
 		#include "JSONMemoryPool.h"
 		extern memory_pool<NODEPOOL> json_node_mempool;
+		void * json_node_pool_allocate(void) json_nothrow; // port: locked
 	#endif
 
     // 0032d02c
@@ -228,7 +229,7 @@
 	   if (!name) name = EMPTY_CSTRING;
 	   JSON_ASSERT_SAFE(value, JSON_TEXT("null value to json_new_a"), value = EMPTY_CSTRING;);
 		#ifdef JSON_MEMORY_POOL
-			return MANAGER_INSERT(new((JSONNode*)json_node_mempool.allocate()) JSONNode(TOCONST_CSTR(name), json_string(TOCONST_CSTR(value))));
+			return MANAGER_INSERT(new((JSONNode*)json_node_pool_allocate()) JSONNode(TOCONST_CSTR(name), json_string(TOCONST_CSTR(value))));
 		#elif defined(JSON_MEMORY_CALLBACKS)
 		  return MANAGER_INSERT(new(json_malloc<JSONNode>(1)) JSONNode(TOCONST_CSTR(name), json_string(TOCONST_CSTR(value))));
 	   #else
@@ -240,7 +241,7 @@
     JSONNODE * json_new_i(json_const json_char * name, json_int_t value){
 	   if (!name) name = EMPTY_CSTRING;
 		#ifdef JSON_MEMORY_POOL
-			return MANAGER_INSERT(new((JSONNode*)json_node_mempool.allocate()) JSONNode(TOCONST_CSTR(name), value));
+			return MANAGER_INSERT(new((JSONNode*)json_node_pool_allocate()) JSONNode(TOCONST_CSTR(name), value));
 		#elif defined(JSON_MEMORY_CALLBACKS)
 		  return MANAGER_INSERT(new(json_malloc<JSONNode>(1)) JSONNode(TOCONST_CSTR(name), value));
 	   #else
@@ -252,7 +253,7 @@
     JSONNODE * json_new_f(json_const json_char * name, json_number value){
 	   if (!name) name = EMPTY_CSTRING;
 		#ifdef JSON_MEMORY_POOL
-			return MANAGER_INSERT(new((JSONNode*)json_node_mempool.allocate()) JSONNode(TOCONST_CSTR(name), value));
+			return MANAGER_INSERT(new((JSONNode*)json_node_pool_allocate()) JSONNode(TOCONST_CSTR(name), value));
 		#elif defined(JSON_MEMORY_CALLBACKS)
 		  return MANAGER_INSERT(new(json_malloc<JSONNode>(1)) JSONNode(TOCONST_CSTR(name), value));
 	   #else
@@ -264,7 +265,7 @@
     JSONNODE * json_new_b(json_const json_char * name, json_bool_t value){
 	   if (!name) name = EMPTY_CSTRING;
 		#ifdef JSON_MEMORY_POOL
-			return MANAGER_INSERT(new((JSONNode*)json_node_mempool.allocate()) JSONNode(TOCONST_CSTR(name), static_cast<bool>(value)));
+			return MANAGER_INSERT(new((JSONNode*)json_node_pool_allocate()) JSONNode(TOCONST_CSTR(name), static_cast<bool>(value)));
 		#elif defined(JSON_MEMORY_CALLBACKS)
 		  return MANAGER_INSERT(new(json_malloc<JSONNode>(1)) JSONNode(TOCONST_CSTR(name), static_cast<bool>(value)));
 	   #else
@@ -275,7 +276,7 @@
     // 0032dcd0
     JSONNODE * json_new(char type){
 		#ifdef JSON_MEMORY_POOL
-			return MANAGER_INSERT(new((JSONNode*)json_node_mempool.allocate()) JSONNode(type));
+			return MANAGER_INSERT(new((JSONNode*)json_node_pool_allocate()) JSONNode(type));
 	    #elif defined(JSON_MEMORY_CALLBACKS)
 		  return MANAGER_INSERT(new(json_malloc<JSONNode>(1)) JSONNode(type));
 	   #else
@@ -287,7 +288,7 @@
 	JSONNODE * json_copy(json_const JSONNODE * orig){
 		JSON_ASSERT_SAFE(orig, JSON_TEXT("null orig to json_copy"), return 0;);
 		#ifdef JSON_MEMORY_POOL
-			return MANAGER_INSERT(new((JSONNode*)json_node_mempool.allocate()) JSONNode(*((JSONNode*)orig)));
+			return MANAGER_INSERT(new((JSONNode*)json_node_pool_allocate()) JSONNode(*((JSONNode*)orig)));
 		#elif defined(JSON_MEMORY_CALLBACKS)
 			return MANAGER_INSERT(new(json_malloc<JSONNode>(1)) JSONNode(*((JSONNode*)orig)));
 		#else

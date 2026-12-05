@@ -648,7 +648,7 @@ void CustomizationManager::UpdateCustomizations(CharacterBase* character, u32 sl
         }
     }
     character->GetSceneObject()->RemoveEventCallback(0x578, this, &CustomizationManager::RecycleCharacter);
-    character->GetSceneObject()->AddEventCallback(0x578, this, &CustomizationManager::RecycleCharacter, nullptr);
+    character->GetSceneObject()->AddEventCallback(0x578, this, &CustomizationManager::RecycleCharacter, character);
 }
 
 // 00166378: loads the slot's customization (by id, or the one matching what is saved) onto the character.
@@ -1398,7 +1398,7 @@ int CustomizationManager::ClearCustomizationNewByID(u32 id)
     return 0;
 }
 
-// 00168e3c: drops the id from the new list (the entry after a removed one is skipped) and the purchased list.
+// 00168e3c: drops the id from the new list and the purchased list.
 int CustomizationManager::MarkCustomizationUnpurchasedByID(u32 id)
 {
     SPlayerSaveData* save = blSingleton<EpisodeManager>::Instance()->GetPlayer()->GetSaveData();
@@ -1406,6 +1406,7 @@ int CustomizationManager::MarkCustomizationUnpurchasedByID(u32 id)
         if (save->newCustomizations[i] == id) {
             save->newCustomizations.RemoveAt(i);
             save->numNewCustomizations--;
+            break;
         }
     }
     for (u32 i = 0; i < save->numPurchasedCustomizations; i++) {
@@ -1606,3 +1607,4 @@ const char* Unhash(u32 hash)
 {
     return "";
 }
+

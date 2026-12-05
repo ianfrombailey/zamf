@@ -386,7 +386,7 @@ static void L_AttackText(const char* text, blVec2 position, blVec2 shadow, u32 c
 // a haloed text at the player's feet (durability warnings).
 static void L_WearText(DPlayer* player, const char* text)
 {
-    blVec2 position = player->GetSceneObject()->GetWorldPos(1);
+    blVec2 position = player->GetSceneObject()->GetWorldPos(0);
     blSingleton<blEffectManager>::Instance()->AddTextHalo(text, position, 0xff000000);
     position.x = position.x - 2.0f;
     position.y = position.y + 2.0f;
@@ -533,7 +533,7 @@ void DPlayer::OnAttackPartTwo(blEvent* event)
             L_WearText(this, text);
             if (blSingleton<EpisodeManager>::Instance()->IsTutorialFlagSet(0x100) == 0) {
                 blSingleton<zfCombatController>::Instance()->AddEventCallback(1600, this,
-                    &DPlayer::CombatShutDownCallBack, nullptr);
+                    &DPlayer::CombatShutDownCallBack, reinterpret_cast<void*>(0x100));
                 blSingleton<zfCombatController>::Instance()->RequestShutdown();
             }
         }
@@ -997,7 +997,7 @@ int DPlayer::PrepareAttack(ICharacter* target, zamf::SAttackType attack, EPlayer
         m_pSaveData->unknownD0 = 1;
     blSceneObject* scene = GetSceneObject();
     blSceneObject* other = target->As<CharacterBase>(nullptr)->GetSceneObject();
-    int direction = scene->GetWorldPos(1).x < other->GetWorldPos(1).x ? 1 : -1;
+    int direction = scene->GetWorldPos(0).x < other->GetWorldPos(0).x ? 1 : -1;
     if ((u32)CheckRange(other, 0) < 3 &&
         ((direction == 1 && !scene->IsFlippedX()) || (direction == -1 && scene->IsFlippedX())))
         scene->FlipX();
@@ -1250,7 +1250,7 @@ void DPlayer::TakeHit(u32 hitDamage, u32 type, int hitCritical, f32 scale)
         // the first time health runs low, combat ends for the health tutorial.
         if (blSingleton<EpisodeManager>::Instance()->IsTutorialFlagSet(0x40) == 0) {
             blSingleton<zfCombatController>::Instance()->AddEventCallback(1600, this,
-                &DPlayer::CombatShutDownCallBack, nullptr);
+                &DPlayer::CombatShutDownCallBack, reinterpret_cast<void*>(0x40));
             blSingleton<zfCombatController>::Instance()->RequestShutdown();
         }
     } else {
@@ -1509,7 +1509,7 @@ int DPlayer::Spend(u32 type, u32 amount)
         if (blSingleton<EpisodeManager>::Instance()->IsTutorialFlagSet(0x80) == 0 && energy / maxEnergy < 0.25f &&
             blSingleton<zfCombatController>::Instance()->IsActive() != 0) {
             blSingleton<zfCombatController>::Instance()->AddEventCallback(1600, this,
-                &DPlayer::CombatShutDownCallBack, nullptr);
+                &DPlayer::CombatShutDownCallBack, reinterpret_cast<void*>(0x80));
             blSingleton<zfCombatController>::Instance()->RequestShutdown();
         }
         if (energy / maxEnergy < 0.25f) {
@@ -2899,6 +2899,7 @@ void DPlayer::RemovePet(u32 id)
         if (m_pSaveData->pets[i].id == id) {
             m_pSaveData->pets.RemoveAt(i);
             m_pSaveData->petCount--;
+            break;
         }
     }
     // the active pet is read before the null check, as in the original.

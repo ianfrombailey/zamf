@@ -913,6 +913,7 @@ void CustomizationState::OnCardDestroyed(blEvent* event)
             card->GetBl2DInfo()->animation = m_flipped[i].animation;
             m_flipped.RemoveAt(i);
             m_flippedCount--;
+            break;
         }
     }
 }
@@ -948,6 +949,7 @@ void CustomizationState::FlipCard_Second(blEvent* event)
                 card->GetBl2DInfo()->animation = m_flipped[i].animation;
                 m_flipped.RemoveAt(i);
                 m_flippedCount--;
+                break;
             }
         }
         blSingleton<blEffectManager>::Instance()->EnableButton(card, BlHash("more_info_btn"));

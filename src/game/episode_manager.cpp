@@ -1325,7 +1325,7 @@ void EpisodeManager::HandleV5ConflictingSaveData(blSerializationEvent* event)
             item.unknown20 = old.unknown20;
             item.unknown1C = old.unknown1C;
             item.unknown14 = old.unknown14;
-            BlMemZero(item.unknown24, 0x10);
+            BlMemZero(item.unknown24, 0x24);
             u32 size;
             if (j == 63)
                 size = reinterpret_cast<u8*>(oldInventory) + sizeof(SInventoryStateSerializeV1) - old.unknown24;
@@ -2001,13 +2001,13 @@ void EpisodeManager::DismissRatingPrompt(blEvent* event)
     LogPlayerGoalEvent("Pop_Rating", "rating_action", kBlFlurryValString, "later");
 }
 
-// 001bd1e0: an npc finished its idle animation, pick the next one.
+// 001bd1e0: an npc (the user data) finished its idle animation, pick the next one.
 void EpisodeManager::NpcIdleAnimCompleteCallback(blEvent* event)
 {
-    blSceneObject* npc = static_cast<blSceneObject*>(event->m_pSender);
+    blSceneObject* npc = static_cast<blSceneObject*>(event->m_pUserData);
     npc->RemoveEventCallback(300, this, &EpisodeManager::NpcIdleAnimCompleteCallback);
     ChooseNpcIdle(npc);
-    npc->AddEventCallback(300, this, &EpisodeManager::NpcIdleAnimCompleteCallback, nullptr);
+    npc->AddEventCallback(300, this, &EpisodeManager::NpcIdleAnimCompleteCallback, npc);
 }
 
 // 001bd25c: once idle00 plays, picks one of the idle0N animations the npc has, or idle00 again.
@@ -5478,7 +5478,7 @@ int EpisodeManager::CreateNPC(blLevelObject** object, const zamf::SSceneObjectIn
     } else if (BlHash("override") == animMode) {
         scene->QueueAnimation(anim, 0.0f, 1, blSceneObject::kBl2DAnimState0, 0xffffffff);
     } else {
-        scene->AddEventCallback(300, this, &EpisodeManager::NpcIdleAnimCompleteCallback, nullptr);
+        scene->AddEventCallback(300, this, &EpisodeManager::NpcIdleAnimCompleteCallback, scene);
     }
     if (info->timer != nullptr && BlHash(info->timer) != BlHash(""))
         npc->SetName(blSingleton<blStringManager>::Instance()->GetLocalizedString(info->name, 0x81));

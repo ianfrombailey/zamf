@@ -336,13 +336,24 @@ JSONNode JSON_PTR_LIB JSONNode::pop_back(const json_string & name_t) json_throws
 #ifdef JSON_MEMORY_POOL
 	#include "JSONMemoryPool.h"
 	memory_pool<NODEPOOL> json_node_mempool;
+
+	// port: the pool is locked, the constructor and destructor run outside the lock.
+	void * json_node_pool_allocate(void) json_nothrow {
+		std::lock_guard<std::mutex> lock(json_pool_mutex());
+		return json_node_mempool.allocate();
+	}
+
+	void json_node_pool_deallocate(void * ptr) json_nothrow {
+		std::lock_guard<std::mutex> lock(json_pool_mutex());
+		json_node_mempool.deallocate(ptr);
+	}
 #endif
 		
 // 0031f3f4
 void JSONNode::deleteJSONNode(JSONNode * ptr) json_nothrow {
 	#ifdef JSON_MEMORY_POOL
 		ptr -> ~JSONNode();
-		json_node_mempool.deallocate((void*)ptr);
+		json_node_pool_deallocate((void*)ptr);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		ptr -> ~JSONNode();
 		libjson_free<JSONNode>(ptr);
@@ -354,7 +365,7 @@ void JSONNode::deleteJSONNode(JSONNode * ptr) json_nothrow {
 // 0031f424
 inline JSONNode * _newJSONNode(const JSONNode & orig) {
 	#ifdef JSON_MEMORY_POOL
-		return new((JSONNode*)json_node_mempool.allocate()) JSONNode(orig);
+		return new((JSONNode*)json_node_pool_allocate()) JSONNode(orig);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		return new(json_malloc<JSONNode>(1)) JSONNode(orig);
 	#else
@@ -377,7 +388,7 @@ JSONNode * JSONNode::newJSONNode(const JSONNode & orig    JSON_MUTEX_COPY_DECL) 
 // 0031f4a0
 JSONNode * JSONNode::newJSONNode(internalJSONNode * internal_t) {
 	#ifdef JSON_MEMORY_POOL
-		return new((JSONNode*)json_node_mempool.allocate()) JSONNode(internal_t);
+		return new((JSONNode*)json_node_pool_allocate()) JSONNode(internal_t);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		return new(json_malloc<JSONNode>(1)) JSONNode(internal_t);
 	#else
@@ -388,7 +399,7 @@ JSONNode * JSONNode::newJSONNode(internalJSONNode * internal_t) {
 // 0031f4e0
 JSONNode * JSONNode::newJSONNode_Shallow(const JSONNode & orig) {
 	#ifdef JSON_MEMORY_POOL
-		return new((JSONNode*)json_node_mempool.allocate()) JSONNode(true, const_cast<JSONNode &>(orig));
+		return new((JSONNode*)json_node_pool_allocate()) JSONNode(true, const_cast<JSONNode &>(orig));
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		return new(json_malloc<JSONNode>(1)) JSONNode(true, const_cast<JSONNode &>(orig));
 	#else

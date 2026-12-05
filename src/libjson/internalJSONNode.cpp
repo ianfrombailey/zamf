@@ -694,13 +694,24 @@ internalJSONNode::operator bool() const json_nothrow {
 #ifdef JSON_MEMORY_POOL
 	#include "JSONMemoryPool.h"
 	static memory_pool<INTERNALNODEPOOL> json_internal_mempool;
+
+	// port: the pool is locked, the constructor and destructor run outside the lock.
+	static void * L_InternalAllocate(void) json_nothrow {
+		std::lock_guard<std::mutex> lock(json_pool_mutex());
+		return json_internal_mempool.allocate();
+	}
+
+	static void L_InternalDeallocate(void * ptr) json_nothrow {
+		std::lock_guard<std::mutex> lock(json_pool_mutex());
+		json_internal_mempool.deallocate(ptr);
+	}
 #endif
 	
 // 0032b8a0
 void internalJSONNode::deleteInternal(internalJSONNode * ptr) json_nothrow {
 	#ifdef JSON_MEMORY_POOL
 		ptr -> ~internalJSONNode();
-		json_internal_mempool.deallocate((void*)ptr);
+		L_InternalDeallocate((void*)ptr);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		ptr -> ~internalJSONNode();
 		libjson_free<internalJSONNode>(ptr);
@@ -712,7 +723,7 @@ void internalJSONNode::deleteInternal(internalJSONNode * ptr) json_nothrow {
 // 0032b8c8
 internalJSONNode * internalJSONNode::newInternal(char mytype) {
 	#ifdef JSON_MEMORY_POOL
-		return new((internalJSONNode*)json_internal_mempool.allocate()) internalJSONNode(mytype);
+		return new((internalJSONNode*)L_InternalAllocate()) internalJSONNode(mytype);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		return new(json_malloc<internalJSONNode>(1)) internalJSONNode(mytype);
 	#else
@@ -724,7 +735,7 @@ internalJSONNode * internalJSONNode::newInternal(char mytype) {
 // 0032b90c
 internalJSONNode * internalJSONNode::newInternal(const json_string & unparsed) {
 	#ifdef JSON_MEMORY_POOL
-		return new((internalJSONNode*)json_internal_mempool.allocate()) internalJSONNode(unparsed);
+		return new((internalJSONNode*)L_InternalAllocate()) internalJSONNode(unparsed);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		return new(json_malloc<internalJSONNode>(1)) internalJSONNode(unparsed);
 	#else
@@ -735,7 +746,7 @@ internalJSONNode * internalJSONNode::newInternal(const json_string & unparsed) {
 // 0032b944
 internalJSONNode * internalJSONNode::newInternal(const json_string & name_t, const json_string & value_t) {
 	#ifdef JSON_MEMORY_POOL
-		return new((internalJSONNode*)json_internal_mempool.allocate()) internalJSONNode(name_t, value_t);
+		return new((internalJSONNode*)L_InternalAllocate()) internalJSONNode(name_t, value_t);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		return new(json_malloc<internalJSONNode>(1)) internalJSONNode(name_t, value_t);
 	#else
@@ -747,7 +758,7 @@ internalJSONNode * internalJSONNode::newInternal(const json_string & name_t, con
 // 0032b984
 internalJSONNode * internalJSONNode::newInternal(const internalJSONNode & orig) {
 	#ifdef JSON_MEMORY_POOL
-		return new((internalJSONNode*)json_internal_mempool.allocate()) internalJSONNode(orig);
+		return new((internalJSONNode*)L_InternalAllocate()) internalJSONNode(orig);
 	#elif defined(JSON_MEMORY_CALLBACKS)
 		return new(json_malloc<internalJSONNode>(1)) internalJSONNode(orig);
 	#else

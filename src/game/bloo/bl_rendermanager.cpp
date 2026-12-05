@@ -1,3 +1,6 @@
+#include <set> // PROBE
+#include <unistd.h> // PROBE
+#include <cstdio> // PROBE
 #include "bl_rendermanager.h"
 
 #include "bl_batch2dloader.h"
@@ -416,6 +419,7 @@ void blRenderManager::Render()
                         wasUnder = true;
                         m_lastSpritesUnderTouch.RemoveAt(j);
                         m_307c--;
+                        break;
                     }
                 }
                 if (!wasUnder) {
@@ -778,6 +782,29 @@ static u32 L_RenderingBl2DCb(void* userData, const bl2DScene* scene, void* rende
     return 2;
 }
 
+// PROBE dump of the drawn object's info, called from the segv handler
+void* g_probeObject;
+void* g_probeInfo;
+void ProbeDumpInfo()
+{
+    blSceneObject::SBl2DInfo* info = static_cast<blSceneObject::SBl2DInfo*>(g_probeInfo);
+    blSceneObject* object = static_cast<blSceneObject*>(g_probeObject);
+    if (info == nullptr || object == nullptr)
+        return;
+    char line[256];
+    int n = snprintf(line, sizeof(line), "PROBE info name '%.63s' style %u id %08x visuals %u anim %u frame %u\n",
+        info->name, object->m_renderStyle, object->GetUniqueID(), info->visualCount, info->animation, info->frame);
+    write(2, line, n);
+    const u8* bytes = reinterpret_cast<const u8*>(info) - 0x40;
+    for (int row = 0; row < 8; row++) {
+        n = snprintf(line, sizeof(line), "PROBE mem %+04x:", row * 16 - 0x40);
+        for (int k = 0; k < 16; k++)
+            n += snprintf(line + n, sizeof(line) - n, " %02x", bytes[row * 16 + k]);
+        line[n++] = '\n';
+        write(2, line, n);
+    }
+}
+
 // 000e8dd8: places each 2d scene at its transform (centred, flips kept, rounded), animates, colours and sizes
 // it, then draws it inside its clipping rect. a child constrained with bit 2 by its parent is skipped.
 void blRenderManager::RenderBl2Ds(blGuardedArray<blSceneObject*, 96>* objects, u32 count)
@@ -785,6 +812,17 @@ void blRenderManager::RenderBl2Ds(blGuardedArray<blSceneObject*, 96>* objects, u
     for (u32 i = 0; i < count; i++) {
         blSceneObject* object = (*objects)[i];
         blSceneObject::SBl2DInfo* info = object->GetBl2DInfo();
+        { // PROBE
+            extern std::set<void*>& ProbeLiveInfos();
+            if (ProbeLiveInfos().count(info) == 0) {
+                static int probeCount;
+                if (probeCount++ < 20)
+                    fprintf(stderr, "PROBE dead info obj %p info %p style %u id %08x res %s scene %p\n", (void*)object, (void*)info,
+                        object->m_renderStyle, object->GetUniqueID(), object->GetResourceName() ? object->GetResourceName() : "-",
+                        info ? (void*)info->pScene : nullptr);
+                continue;
+            }
+        }
         blSceneNode* parent = object->GetNode()->GetParentNode();
         if (parent != nullptr && (object->GetContaints(parent->GetObject()->GetUniqueID()) & 2) != 0)
             continue;
@@ -799,6 +837,7 @@ void blRenderManager::RenderBl2Ds(blGuardedArray<blSceneObject*, 96>* objects, u
         transform.ty = transform.ty - height / 2.0f;
         transform.tx = static_cast<f32>(BlRound(transform.tx));
         transform.ty = static_cast<f32>(BlRound(transform.ty));
+        g_probeObject = object; g_probeInfo = info; // PROBE
         object->UpdateAnimation(transform);
         object->SetFinalPosition({transform.tx, transform.ty});
         ColourBl2DScene(object, info);

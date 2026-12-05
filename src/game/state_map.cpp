@@ -91,7 +91,7 @@ void MapState::Init()
     m_pTitle = blSceneObject::CreateAsBl2D(s_titleResource, kZAMF_DefaultMaterial, 0, GetHudSceneBatchLoaderForDevice());
     m_pTitle->FlipY();
     blSceneObject* title = blSceneObject::CreateAsFont(BlHash(episodeName),
-        blSingleton<blStringManager>::Instance()->GetLocalizedString(episodeName, 0x81), GetTitleFontForDevice(),
+        blSingleton<blStringManager>::Instance()->GetLocalizedString(episodeName, 0x80), GetTitleFontForDevice(),
         kZAMF_DefaultFontMaterial, 0x80, (blTextAlign)2, 1, __FILE__, __LINE__);
     blSingleton<blRenderManager>::Instance()->RegisterBl2DSpriteReplacement(m_pTitle, BlHash("title_marker"), title);
     title->SetColour(BlColour_FromHexString("230b2e"), 0xffffffff);
@@ -305,7 +305,7 @@ void MapState::SetupMapData()
         if (location.inside == 0) {
             BlStrPrintf(__FILE__, __LINE__, name, 0x80, "%s_txt", scene);
             blSceneObject* text = blSceneObject::CreateAsFont(BlHash(name),
-                blSingleton<blStringManager>::Instance()->GetLocalizedString(location.name, 0x81),
+                blSingleton<blStringManager>::Instance()->GetLocalizedString(location.name, 0x80),
                 GetDefaultFontForDevice(), kZAMF_DefaultFontMaterial, 0x80, (blTextAlign)2, 2, __FILE__, __LINE__);
             render->RegisterBl2DSpriteReplacement(m_pMap, BlHash(name), text);
             BlStrPrintf(__FILE__, __LINE__, name, 0x80, "%s_icon5", scene);

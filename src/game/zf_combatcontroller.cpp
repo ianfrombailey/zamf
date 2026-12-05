@@ -270,7 +270,7 @@ void zfCombatController::ZoomOut()
     blSceneObject* player = m_pPlayer->GetSceneObject();
     blVec2 target = m_savedScenePos;
     if (m_levelUp != 0) {
-        f32 playerX = player->GetWorldPos(1).x;
+        f32 playerX = player->GetWorldPos(0).x;
         f32 width = current->GetRealWidth() * m_zoomFactor;
         f32 screenWidth = (f32)BlGraphics_GetScreenWidth();
         f32 left = (f32)((f64)playerX - (f64)width * 0.5);
@@ -382,7 +382,7 @@ void zfCombatController::FastDeactivate()
     blVec2 target = m_savedScenePos;
     if (m_levelUp != 0) {
         blGameObject* current = blSingleton<EpisodeManager>::Instance()->GetCurrentScene();
-        f32 playerX = m_pPlayer->GetSceneObject()->GetWorldPos(1).x;
+        f32 playerX = m_pPlayer->GetSceneObject()->GetWorldPos(0).x;
         f32 width = current->GetRealWidth() * m_zoomFactor;
         f32 screenWidth = (f32)BlGraphics_GetScreenWidth();
         f32 left = (f32)((f64)playerX - (f64)width * 0.5);
@@ -861,7 +861,7 @@ void zfCombatController::SetTargetEnemy(DEnemy* enemy)
         m_pEnemy->GetSceneObject()->RemoveEventCallback(2, this, &zfCombatController::OnEnemySceneDeleted);
     m_pEnemy = enemy;
     if (m_pEnemy != nullptr)
-        m_pEnemy->GetSceneObject()->AddEventCallback(2, this, &zfCombatController::OnEnemySceneDeleted, nullptr);
+        m_pEnemy->GetSceneObject()->AddEventCallback(2, this, &zfCombatController::OnEnemySceneDeleted, m_pEnemy);
 }
 
 // 002e8ae0

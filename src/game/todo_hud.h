@@ -6,6 +6,7 @@
 #include "Decomp.h"
 #include "bl_guardedarray.h"
 #include "bl_queue.h"
+#include "bl_quests.h"
 #include "bloo/bl_callbackwrapper.h"
 #include "bloo/bl_hud.h"
 #include "bloo/bl_hudelements.h"
@@ -140,17 +141,8 @@ public:
         blGuardedArray<SGoalEntry, 3> entries; // 0x2c
     };
 
-    // the active goal: a copy of its blQuestTodoGroup (0x6c); only the used members are named.
-    struct SGoal {
-        u32 id; // 0x0: -1 for none
-        u8 m_pad4[0x8];
-        const char* name; // 0xc
-        u8 m_pad10[0x20];
-        u32 numGoals;            // 0x30
-        blQuestTodoGoal* goals;  // 0x34
-        s32 expirySecs;          // 0x38: -1 for none
-        u8 m_pad3C[0x30];
-    };
+    // the active goal: a copy of its blQuestTodoGroup (name -1 for none).
+    using SGoal = blQuestTodoGroup;
 
     TodoHud();
     virtual ~TodoHud();

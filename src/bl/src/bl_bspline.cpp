@@ -67,10 +67,12 @@ blErrorCode BlBSpline_InsertPoint(blBSpline* spline, f32 time, f32 value)
             points[i].value = value;
             points[i].time = time;
             replaced = true;
+            break;
         }
         if (i < count - 1 && points[i].time < time && points[i + 1].time > time) {
             insertAt = i + 1;
             insert = true;
+            break;
         }
     }
     if (insert) {

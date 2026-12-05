@@ -71,10 +71,13 @@ EnemyHud::EnemyHud()
         m_labels[i] = new char[0x80];
         m_values[i] = new char[0x80];
         m_unknownD4[i] = new char[0x20];
+        m_unknownD4[i][0] = '\0'; // port: unset in the original
         BlStrCpy(m_labels[i], s_dummyLabel, 0x80);
         BlStrCpy(m_values[i], "1", 0x80);
     }
     m_unknown110 = new char[0x80];
+    // port: unset in the original (fresh android memory is zero); the quick time text prints it each frame.
+    m_unknown110[0] = '\0';
     for (u32 i = 0; i < 5; i++)
         m_effects[i] = nullptr;
     m_pOptions = nullptr;
@@ -1307,6 +1310,7 @@ void EnemyHud::PopulateBeltInfo()
         }
         BlStrPrintf(__FILE__, __LINE__, text, 0x20, "%u", (*items)[i].count);
         m_beltTexts[0]->SetText(text, 0x20, __FILE__, __LINE__);
+        break;
     }
     items = &player->GetEnergyItems();
     for (u32 i = 0; i < items->GetNumItems(); i++) {
@@ -1321,6 +1325,7 @@ void EnemyHud::PopulateBeltInfo()
         }
         BlStrPrintf(__FILE__, __LINE__, text, 0x20, "%u", (*items)[i].count);
         m_beltTexts[1]->SetText(text, 0x20, __FILE__, __LINE__);
+        break;
     }
 
     items = &player->GetAmmoItems();
@@ -1859,7 +1864,7 @@ void EnemyHud::SetEnemy(DEnemy* enemy, int right)
     CharacterBase* character = m_pEnemy->As<CharacterBase>(nullptr);
     blSingleton<EpisodeManager>::Instance()->GetCurrentScene()->GetNode()->AddChild(m_pParent);
     IGame::GetGrandParent()->GetNode()->AddChild(m_pBubble);
-    blVec2 pos = character->GetSceneObject()->GetWorldPos(1);
+    blVec2 pos = character->GetSceneObject()->GetWorldPos(0);
     blSceneObject* object = character->GetSceneObject();
     blGameObject* parent = m_pParent->GetNode()->GetParentNode()->GetObject();
     m_unknown54 = 0;
@@ -2048,7 +2053,7 @@ void EnemyHud::UpdateCombatOptions(const blGuardedArray<zamf::SAttackType, 5>& a
         u32 energyCost = attack.energyCost;
         u32 ammoCost = attack.ammoCost;
         u32 goldCost = attack.goldCost;
-        BlStrCpy(m_labels[i], blSingleton<blStringManager>::Instance()->GetLocalizedString(attack.description, 0x80),
+        BlStrCpy(m_labels[i], blSingleton<blStringManager>::Instance()->GetLocalizedString(attack.description, 0x81),
             0x80);
         BlStrCpy(m_unknownD4[i], "", 0x20);
         blSceneObject* icon = nullptr;

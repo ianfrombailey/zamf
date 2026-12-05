@@ -42,9 +42,9 @@ blCarousel::blCarousel(blSceneObject* parent, blVec2 size)
     s_carousels[s_numCarousels++] = this;
     BlScrollArea_Init(&m_scroll, L_SelectionChanged, this);
     BlScrollArea_IgnoreNumPlates(&m_scroll, 1);
-    m_pContainer->AddEventCallback(100, this, &blCarousel::OnTouch, nullptr);
-    m_pContainer->AddEventCallback(101, this, &blCarousel::OnTouch, nullptr);
-    IGame::GetGrandParent()->AddEventCallback(102, this, &blCarousel::OnTouch, nullptr);
+    m_pContainer->AddEventCallback(100, this, &blCarousel::OnTouch, &m_scroll);
+    m_pContainer->AddEventCallback(101, this, &blCarousel::OnTouch, &m_scroll);
+    IGame::GetGrandParent()->AddEventCallback(102, this, &blCarousel::OnTouch, &m_scroll);
     m_pContainer = parent;
     m_pContainer->SetClippingDims(size.x, size.y);
     m_pContainer->SetWidth(size.x);
@@ -428,7 +428,7 @@ void blCarousel::OnTouch(blEvent* event)
             }
         }
     } else if (event->m_type == 100) {
-        IGame::GetGrandParent()->AddEventCallback(101, this, &blCarousel::OnTouch, nullptr);
+        IGame::GetGrandParent()->AddEventCallback(101, this, &blCarousel::OnTouch, &m_scroll);
         BlScrollArea_TouchDown(area, touch->m_position);
         m_touchStart = touch->m_position;
     }

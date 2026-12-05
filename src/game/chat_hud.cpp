@@ -48,6 +48,9 @@ ChatHud::ChatHud(blSceneObject* target)
     }
     m_text = new char[0x204];
     m_name = new char[0x80];
+    // port: left unset in the original (fresh android memory is zero); the text element prints m_text each frame.
+    m_text[0] = '\0';
+    m_name[0] = '\0';
 }
 
 // 0015de04

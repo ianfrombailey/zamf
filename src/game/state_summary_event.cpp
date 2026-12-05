@@ -315,7 +315,7 @@ void SummaryStateEvent::PollEventData()
             CardFactory<SummaryStateEvent>::SItemCard created = CardFactory<SummaryStateEvent>::CreateCard(cardName,
                 item, 0, customization, 0x4000, this, &SummaryStateEvent::InfoButton, &SummaryStateEvent::BackButton,
                 &SummaryStateEvent::TrashItem);
-            memcpy(card, &created, 0xc4);
+            memcpy(card, &created, sizeof(created));
         }
         if (card != nullptr && card->pCard != nullptr) {
             shown = card->pCard;

@@ -131,11 +131,15 @@ void DZombie::Attack(ICharacter* target)
         }
         if (definition->attacks[m_attack].ranged != 0) {
             for (u32 i = 0; i < definition->numAttacks; i++) {
-                if (definition->attacks[i].ranged == 0)
+                if (definition->attacks[i].ranged == 0) {
                     m_attack = i;
+                    break;
+                }
             }
-            if (definition->attacks[m_attack].ranged != 0)
+            if (definition->attacks[m_attack].ranged != 0) {
                 blSingleton<zfCombatController>::Instance()->OnZombieAttackEnd(nullptr);
+                return;
+            }
         }
     } else {
         while (definition->attacks[m_attack].ranged == 0 && tries <= definition->numAttacks) {
@@ -144,11 +148,15 @@ void DZombie::Attack(ICharacter* target)
         }
         if (definition->attacks[m_attack].ranged == 0) {
             for (u32 i = 0; i < definition->numAttacks; i++) {
-                if (definition->attacks[i].ranged != 0)
+                if (definition->attacks[i].ranged != 0) {
                     m_attack = i;
+                    break;
+                }
             }
-            if (definition->attacks[m_attack].ranged == 0)
+            if (definition->attacks[m_attack].ranged == 0) {
                 blSingleton<zfCombatController>::Instance()->OnZombieAttackEnd(nullptr);
+                return;
+            }
         }
     }
     As<DEnemy>(nullptr)->m_attackAnimation = definition->attacks[m_attack].animation;

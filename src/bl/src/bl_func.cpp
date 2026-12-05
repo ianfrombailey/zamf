@@ -830,6 +830,10 @@ void BlStrFillInVars_s(char* dst, u32 size, const char* format, BlStrVarLookup l
         }
         i++;
     }
+    // port: the original writes the terminator at dst[size] when the text fills the buffer; on this host's heap
+    // that byte belongs to the next block.
+    if (written >= size && size != 0)
+        out = dst + size - 1;
     *out = '\0';
 }
 

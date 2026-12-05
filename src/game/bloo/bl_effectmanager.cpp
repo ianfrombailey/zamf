@@ -128,7 +128,7 @@ void blEffectManager::ClearActiveButtonCB()
         L_RemoveActiveCallbacks(this, m_pActiveButton->pLinked);
 }
 
-// 000c4e10: every disabled button of the object with that sprite.
+// 000c4e10: the first disabled button of the object with that sprite.
 void blEffectManager::EnableButton(blSceneObject* object, u32 sprite)
 {
     for (u32 i = 0; i < m_buttonCount; i++) {
@@ -137,6 +137,7 @@ void blEffectManager::EnableButton(blSceneObject* object, u32 sprite)
         if (m_buttons[i].pObject == object && m_buttons[i].sprite == sprite) {
             m_buttons[i].enabled = 1;
             ShowButton(object, sprite);
+            return;
         }
     }
 }
@@ -304,10 +305,14 @@ int blEffectManager::compareButton(const SButtonInfo& a, const SButtonInfo& b) c
 // anyway).
 static u32 L_EventSprite(blEvent* event)
 {
+    // port: read only from 2d scene sprite events; the original's read past a plain touch event gives stack
+    // junk, which never matches a sprite.
+    if (event->m_type < 0x1f4 || event->m_type > 0x1f8)
+        return 0;
     return static_cast<bl2dSceneSpriteEvent*>(event)->m_sprite;
 }
 
-// 000c60c8: presses the last enabled button of the touched object that matches; it then follows the release,
+// 000c60c8: presses the first enabled button of the touched object that matches; it then follows the release,
 // over and off events.
 void blEffectManager::OnTouchDownButton(blEvent* event)
 {
@@ -319,8 +324,10 @@ void blEffectManager::OnTouchDownButton(blEvent* event)
             continue;
         bool otherSprite = m_buttons[i].isAnimation == 0 && m_buttons[i].sprite != L_EventSprite(event) &&
             m_buttons[i].downSprite != L_EventSprite(event) && m_buttons[i].name != 0xffffffff;
-        if (!otherSprite)
+        if (!otherSprite) {
             pressed = &m_buttons[i];
+            break;
+        }
     }
     if (pressed == nullptr)
         return;
@@ -329,21 +336,21 @@ void blEffectManager::OnTouchDownButton(blEvent* event)
         pressed->pObject->ShowBl2DSprite(pressed->downSprite, 0);
         if (pressed->name == 0xffffffff) {
             pressed->pObject->RemoveEventCallback(0x65, this, &blEffectManager::OnTouchUpButton);
-            pressed->pObject->AddEventCallback(0x65, this, &blEffectManager::OnTouchUpButton, nullptr);
+            pressed->pObject->AddEventCallback(0x65, this, &blEffectManager::OnTouchUpButton, pressed->pUserData);
         }
         pressed->pObject->RemoveEventCallback(0x1f5, this, &blEffectManager::OnTouchUpButton);
-        pressed->pObject->AddEventCallback(0x1f5, this, &blEffectManager::OnTouchUpButton, nullptr);
+        pressed->pObject->AddEventCallback(0x1f5, this, &blEffectManager::OnTouchUpButton, pressed->pUserData);
         pressed->pObject->RemoveEventCallback(0x1f8, this, &blEffectManager::OnTouchOffButton);
-        pressed->pObject->AddEventCallback(0x1f8, this, &blEffectManager::OnTouchOffButton, nullptr);
+        pressed->pObject->AddEventCallback(0x1f8, this, &blEffectManager::OnTouchOffButton, pressed->pUserData);
     } else {
         if (pressed->type == 2)
             pressed->pObject->SetColour(pressed->downSprite, 0xffffffff);
         else
             pressed->pObject->SetAnimState(blSceneObject::kBl2DAnimState1, pressed->downSprite, 0);
         pressed->pObject->RemoveEventCallback(0x65, this, &blEffectManager::OnTouchUpButton);
-        pressed->pObject->AddEventCallback(0x65, this, &blEffectManager::OnTouchUpButton, nullptr);
+        pressed->pObject->AddEventCallback(0x65, this, &blEffectManager::OnTouchUpButton, pressed->pUserData);
         pressed->pObject->RemoveEventCallback(0x66, this, &blEffectManager::OnTouchOverButton);
-        pressed->pObject->AddEventCallback(0x66, this, &blEffectManager::OnTouchOverButton, nullptr);
+        pressed->pObject->AddEventCallback(0x66, this, &blEffectManager::OnTouchOverButton, pressed->pUserData);
     }
     m_pActiveButton = pressed;
 }
@@ -518,6 +525,7 @@ void blEffectManager::OnObjectDestroyed(blEvent* event)
             if (m_buttons[i].pObject == event->m_pSender || m_buttons[i].pLinked == event->m_pSender) {
                 RemoveButton(m_buttons[i].pObject, m_buttons[i].sprite);
                 removed = true;
+                break;
             }
         }
     }
@@ -529,6 +537,7 @@ void blEffectManager::OnObjectDestroyed(blEvent* event)
                 if (button.pObject == event->m_pSender || button.pLinked == event->m_pSender) {
                     RemoveCButton(m_customButtons[i].name);
                     removed = true;
+                    break;
                 }
             }
             if (removed)
@@ -614,6 +623,7 @@ void blEffectManager::OnTouchDownCustomButton(blEvent* event)
                 (button.isAnimation != 0 || event == nullptr || L_EventSprite(event) == button.sprite)) {
                 group = &m_customButtons[i];
                 i = m_customButtonCount;
+                break;
             }
         }
     }
@@ -630,7 +640,7 @@ void blEffectManager::OnTouchDownCustomButton(blEvent* event)
                 button->pObject->ShowBl2DSprite(button->downSprite, 0);
             }
             button->pObject->RemoveEventCallback(0x1f5, this, &blEffectManager::OnTouchUpCustomButton);
-            button->pObject->AddEventCallback(0x1f5, this, &blEffectManager::OnTouchUpCustomButton, nullptr);
+            button->pObject->AddEventCallback(0x1f5, this, &blEffectManager::OnTouchUpCustomButton, event->m_pUserData);
         } else {
             if (button->pLinked == nullptr) {
                 if (button->type == 2 || button->type == 4)
@@ -642,7 +652,7 @@ void blEffectManager::OnTouchDownCustomButton(blEvent* event)
                 button->pLinked->SetVisible(1);
             }
             button->pObject->RemoveEventCallback(0x65, this, &blEffectManager::OnTouchUpCustomButton);
-            button->pObject->AddEventCallback(0x65, this, &blEffectManager::OnTouchUpCustomButton, nullptr);
+            button->pObject->AddEventCallback(0x65, this, &blEffectManager::OnTouchUpCustomButton, event->m_pUserData);
         }
     }
     blCustomButtonEvent pressed(1000, m_pActiveCustom->pUserData, nullptr);
@@ -732,7 +742,7 @@ void blEffectManager::Update()
         return;
     blVec2 half = {world->GetRealWidth() * 0.5f, BlAbs(world->GetRealHeight()) * 0.5f};
     for (u32 i = 0; i < m_ghostCount; i++) {
-        blVec2 position = m_ghosts[i].pObject->GetWorldPos(0);
+        blVec2 position = m_ghosts[i].pObject->GetWorldPos(1);
         position.x = position.x - half.x;
         position.y = position.y - half.y;
         position.x = position.x + 2.5f;

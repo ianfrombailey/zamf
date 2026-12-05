@@ -1243,13 +1243,14 @@ static const u8* L_SkipSpriteRecords(const u8* data, u32 count)
 // a type 2 record: its sprite goes in with the pixels after it, then a 3x3 white block at 0x7fd, 0x7fd.
 static const u8* L_AddWhiteBlockSprite(blTextureAtlas* atlas, const u8* data, const blUIntPoint2& size)
 {
-    u8 white[9];
+    // port: the original's 9 byte block is read as 16-bit pixels (18 bytes); sized for 4 bytes a pixel, all white.
+    u8 white[9 * 4];
     const blSprite* sprite = reinterpret_cast<const blSprite*>(data + sizeof(blSpriteRecord));
     const u8* pixels = data + sizeof(blSpriteRecord) + sizeof(blSprite);
     BlTextureAtlas_AddSprite(atlas, *sprite, size, pixels, 0.0f, 0, 0, s_zeroPoint);
     blUIntPoint2 position = {0x7fd, 0x7fd};
     blUIntPoint2 blockSize = {3, 3};
-    for (u32 i = 0; i < 9; i++)
+    for (u32 i = 0; i < sizeof(white); i++)
         white[i] = 0xff;
     BlTexture_ReplacePixels(atlas->pTexture, position, blockSize, white);
     return pixels;

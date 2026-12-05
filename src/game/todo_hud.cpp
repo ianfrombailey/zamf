@@ -441,7 +441,7 @@ int TodoHud::IsOpen()
 // 002b7a64
 void TodoHud::ClearActive()
 {
-    m_activeGoal.id = 0xffffffff;
+    m_activeGoal.name = 0xffffffff;
     blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(0);
 }
 
@@ -489,7 +489,7 @@ void TodoHud::RefreshTracking()
 {
     if (blSingleton<EpisodeManager>::Instance()->IsInBetweenScenes() == 0)
         blSingleton<EpisodeManager>::Instance()->RefreshMovePoints();
-    if (m_activeGoal.id == 0xffffffff)
+    if (m_activeGoal.name == 0xffffffff)
         return;
     m_trackedCount = 0;
     ZFQuests* quests = blSingleton<EpisodeManager>::Instance()->GetQuestManager();
@@ -503,7 +503,7 @@ void TodoHud::RefreshTracking()
         if (!more)
             break;
         blQuestTodoGoal* goal = &m_activeGoal.goals[i];
-        if (quests->IsGoalCompleted(m_activeGoal.name, i))
+        if (quests->IsGoalCompleted(m_activeGoal.title, i))
             continue;
         bool hasNode;
         if (goal->unknown38 == BlHash("") || goal->unknown38 == 0)
@@ -689,7 +689,7 @@ void TodoHud::OnGoalComplete(blEvent* event)
         return;
     const blQuestTodoGroup* group = static_cast<ZFQuestEvent*>(event)->m_pGroup;
     ShowUpdate(group, 0, 0);
-    if (group->name == m_activeGoal.id) {
+    if (group->name == m_activeGoal.name) {
         if (m_activeState == 3)
             OnOpenActive(nullptr);
         if (m_refreshQueued == 0) {
@@ -707,7 +707,7 @@ void TodoHud::OnQuestStarted(blEvent* event)
     if (event->m_type != 0x7d1 || group == nullptr)
         return;
     BlMemCpy(&m_activeGoal, group, sizeof(m_activeGoal));
-    blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(m_activeGoal.id);
+    blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(m_activeGoal.name);
     if (m_activeState == 0) {
         m_activeState = 2;
         blSingleton<blTimer>::Instance()->RemoveDelay(this, &TodoHud::OnCloseActive, nullptr);
@@ -730,7 +730,7 @@ void TodoHud::OnQuestComplete(blEvent* event)
     if (event->m_type != 0x7d2)
         return;
     const blQuestTodoGroup* group = static_cast<ZFQuestEvent*>(event)->m_pGroup;
-    if (m_activeGoal.id == group->name) {
+    if (m_activeGoal.name == group->name) {
         m_activeCompleted = 1;
         if (m_refreshQueued == 0) {
             m_refreshQueued = 1;
@@ -746,7 +746,7 @@ void TodoHud::OnQuestFailed(blEvent* event)
 {
     if (event->m_type != 0x7d3)
         return;
-    if (m_activeGoal.id != static_cast<ZFQuestEvent*>(event)->m_pGroup->name)
+    if (m_activeGoal.name != static_cast<ZFQuestEvent*>(event)->m_pGroup->name)
         return;
     m_activeFailed = 1;
     if (m_refreshQueued == 0) {
@@ -764,7 +764,7 @@ void TodoHud::OnGoalProgress(blEvent* event)
     if (goal != nullptr && (goal->desc == nullptr || strncasecmp(goal->desc, "[Hidden]", 8) == 0))
         return;
     const blQuestTodoGroup* group = static_cast<ZFQuestEvent*>(event)->m_pGroup;
-    if (group->name == m_activeGoal.id && m_refreshQueued == 0) {
+    if (group->name == m_activeGoal.name && m_refreshQueued == 0) {
         m_refreshQueued = 1;
         blSingleton<blTimer>::Instance()->AddDelay(125, this, &TodoHud::OnRefreshActive, nullptr, 0);
     }
@@ -791,14 +791,14 @@ void TodoHud::IntroduceActive()
 void TodoHud::OnOpenActive(blEvent* event)
 {
     m_unknown270 = 0;
-    if (m_activeState != 3 || m_activeGoal.id == static_cast<u32>(-1))
+    if (m_activeState != 3 || m_activeGoal.name == static_cast<u32>(-1))
         return;
     ZFQuests* quests = blSingleton<EpisodeManager>::Instance()->GetQuestManager();
     m_activeState = 1;
     blSingleton<blEffectManager>::Instance()->RemoveButton(m_pActiveAmbient, BlHash("ambient"));
     blSingleton<blEffectManager>::Instance()->RemoveButton(m_pActiveAmbient, BlHash("ambient"));
     m_pUnknown2FC->SetVisible(0);
-    m_pUnknown2F8->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(m_activeGoal.name, 0x80), 0x80,
+    m_pUnknown2F8->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(m_activeGoal.title, 0x80), 0x80,
         __FILE__, __LINE__);
     f32 y = 75.0f;
     u32 line = 0;
@@ -807,9 +807,9 @@ void TodoHud::OnOpenActive(blEvent* event)
         blQuestTodoGoal& goal = m_activeGoal.goals[i];
         if (goal.desc == nullptr || strncasecmp(goal.desc, "[Hidden]", 8) == 0)
             continue;
-        int completed = quests->IsGoalCompleted(m_activeGoal.name, i);
+        int completed = quests->IsGoalCompleted(m_activeGoal.title, i);
         char text[0x80];
-        L_GenerateGoalsString(text, 0x80, goal, m_activeGoal.id);
+        L_GenerateGoalsString(text, 0x80, goal, m_activeGoal.name);
         m_activeElements[line].pUnknown0->SetText(text, 0x80, __FILE__, __LINE__);
         f32 textHeight = blSingleton<blRenderManager>::Instance()->GetTextHeight(m_activeElements[line].pUnknown0,
             static_cast<blTextAlign>(0));
@@ -832,7 +832,7 @@ void TodoHud::OnOpenActive(blEvent* event)
     } else {
         void* handle = blSingleton<EpisodeManager>::Instance()->GetQuestManager()->GetQuestHandle();
         f64 seconds = static_cast<u32>(
-            BlQuests_SecondsUntilExpiry(handle, reinterpret_cast<const blQuestTodoGroup*>(&m_activeGoal)));
+            BlQuests_SecondsUntilExpiry(handle, &m_activeGoal));
         blSingleton<blTimer>::Instance()->AddDelay(999, this, &TodoHud::OnTimerTick, nullptr, 0);
         char duration[0x80];
         BlSecondsDurationInFriendlySuperShort(duration, 0x80, static_cast<int>(seconds));
@@ -852,15 +852,15 @@ void TodoHud::OnOpenActive(blEvent* event)
 void TodoHud::RefreshActiveHud()
 {
     ZFQuests* quests = blSingleton<EpisodeManager>::Instance()->GetQuestManager();
-    if (m_activeGoal.id == static_cast<u32>(-1)) {
+    if (m_activeGoal.name == static_cast<u32>(-1)) {
         u32 current = blSingleton<EpisodeManager>::Instance()->GetCurrentQuestHash();
         u32 count = BlQuests_GetNumActiveTodoGroups(quests->GetQuestHandle());
         if (m_activeState == 0)
             OnCloseActive(nullptr);
         if (current == 0) {
             if (count != 0) {
-                BlMemCpy(&m_activeGoal, BlQuests_GetActiveTodoGroup(quests->GetQuestHandle(), count - 1), 0x6c);
-                blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(m_activeGoal.id);
+                BlMemCpy(&m_activeGoal, BlQuests_GetActiveTodoGroup(quests->GetQuestHandle(), count - 1), sizeof(m_activeGoal));
+                blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(m_activeGoal.name);
             }
         } else if (count == 0) {
             blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(0);
@@ -868,12 +868,12 @@ void TodoHud::RefreshActiveHud()
             for (u32 i = 0; i < count; i++) {
                 const blQuestTodoGroup* group = BlQuests_GetActiveTodoGroup(quests->GetQuestHandle(), i);
                 if (*reinterpret_cast<const u32*>(group) == current) {
-                    BlMemCpy(&m_activeGoal, group, 0x6c);
+                    BlMemCpy(&m_activeGoal, group, sizeof(m_activeGoal));
                     break;
                 }
             }
         }
-        if (m_activeGoal.id == static_cast<u32>(-1)) {
+        if (m_activeGoal.name == static_cast<u32>(-1)) {
             GetMainPanel()->HideBl2DSprite(BlHash("goals_notice_yellow"));
             if (m_activeState == 3) {
                 HideActive();
@@ -898,7 +898,7 @@ void TodoHud::RefreshActiveHud()
             for (u32 i = 0; i < m_activeGoal.numGoals && line < 5; i++) {
                 const blQuestTodoGoal* goal = &m_activeGoal.goals[i];
                 if (goal->desc != nullptr && strncasecmp(goal->desc, "[Hidden]", 8) != 0) {
-                    m_activeElements[line].pCheck->SetVisible(quests->IsGoalCompleted(m_activeGoal.name, i));
+                    m_activeElements[line].pCheck->SetVisible(quests->IsGoalCompleted(m_activeGoal.title, i));
                     line++;
                 }
             }
@@ -1145,7 +1145,7 @@ void TodoHud::OnSwitchTab(blEvent* event)
         PopulatePage();
         m_pUnknown770->SetVisible(0);
     }
-    m_pSectionText->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(title, 0x81), 0x20,
+    m_pSectionText->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(title, 0x20), 0x20,
         __FILE__, __LINE__);
 }
 
@@ -1375,7 +1375,7 @@ TodoHud::TodoHud() : m_refreshEvent(0, nullptr)
     m_unknown18B0 = 0;
     m_unknown18B4 = 0;
     SetID(kZAMF_TodoHud);
-    m_activeGoal.id = 0xffffffff;
+    m_activeGoal.name = 0xffffffff;
     BlMemZero(&m_teamData, sizeof(m_teamData));
     BlMemZero(&m_save, sizeof(m_save));
     BlMemZero(m_unknown1890, sizeof(m_unknown1890));
@@ -1721,7 +1721,7 @@ void TodoHud::CreateTodoPanel()
     m_activeCompleted = 0;
     m_activeFailed = 0;
     m_activeState = 4;
-    m_activeGoal.id = 0xffffffff;
+    m_activeGoal.name = 0xffffffff;
     m_pActive = blSingleton<blSceneObjectManager>::Instance()->CreateSceneObject(BlHash("Task_Container"));
     m_pActive->SetTouchable(1);
     blSceneNode* node = m_pActive->GetNode();
@@ -2750,12 +2750,12 @@ void TodoHud::HidePagesAndRefreshButtons()
 // the plate; a completed or failed goal is cleared and the plate closes a second later.
 void TodoHud::RefreshOpenActive(blEvent* event)
 {
-    if (m_activeGoal.id == static_cast<u32>(-1))
+    if (m_activeGoal.name == static_cast<u32>(-1))
         return;
     ZFQuests* quests = blSingleton<EpisodeManager>::Instance()->GetQuestManager();
     m_refreshQueued = 0;
     if (m_activeState == 1 || m_activeState == 0) {
-        m_pUnknown2F8->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(m_activeGoal.name, 0x80),
+        m_pUnknown2F8->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(m_activeGoal.title, 0x80),
             0x80, __FILE__, __LINE__);
         f32 y = 75.0f;
         u32 line = 0;
@@ -2764,9 +2764,9 @@ void TodoHud::RefreshOpenActive(blEvent* event)
             blQuestTodoGoal& goal = m_activeGoal.goals[i];
             if (goal.desc == nullptr || strncasecmp(goal.desc, "[Hidden]", 8) == 0)
                 continue;
-            int completed = quests->IsGoalCompleted(m_activeGoal.name, i);
+            int completed = quests->IsGoalCompleted(m_activeGoal.title, i);
             char text[0x80];
-            L_GenerateGoalsString(text, 0x80, goal, m_activeGoal.id);
+            L_GenerateGoalsString(text, 0x80, goal, m_activeGoal.name);
             m_activeElements[line].pUnknown0->SetText(text, 0x80, __FILE__, __LINE__);
             f32 textHeight = blSingleton<blRenderManager>::Instance()->GetTextHeight(m_activeElements[line].pUnknown0,
                 static_cast<blTextAlign>(0));
@@ -2822,7 +2822,7 @@ void TodoHud::RefreshOpenActive(blEvent* event)
                 m_pActiveButton->SetColour(0xff0000ff, 0xffffffff);
             blSingleton<blTimer>::Instance()->RemoveDelay(this, &TodoHud::OnTimerTick, nullptr);
             m_pUnknown304->SetText("", 0x80, __FILE__, __LINE__);
-            m_activeGoal.id = static_cast<u32>(-1);
+            m_activeGoal.name = static_cast<u32>(-1);
             blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(0);
             m_activeCompleted = 0;
             m_activeFailed = 0;
@@ -2833,7 +2833,7 @@ void TodoHud::RefreshOpenActive(blEvent* event)
     } else {
         if (m_activeCompleted != 0 || m_activeFailed != 0) {
             if (event != nullptr) {
-                m_activeGoal.id = static_cast<u32>(-1);
+                m_activeGoal.name = static_cast<u32>(-1);
                 blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(0);
             }
             m_activeCompleted = 0;
@@ -2886,7 +2886,7 @@ void TodoHud::OnClosedActive(blEvent* event)
     m_activeState = 3;
     m_pUnknown2FC->SetVisible(1);
     RefreshActiveHud();
-    if (m_activeGoal.id == 0xffffffff)
+    if (m_activeGoal.name == 0xffffffff)
         HideActive();
     else if (m_unknown270 != 0)
         OnOpenActive(nullptr);
@@ -3005,16 +3005,6 @@ void TodoHud::OnLeaveTeam(blEvent* event)
     blSingleton<blTimer>::Instance()->AddDelay(10, this, &TodoHud::ProcessTeamPlates, nullptr, 0);
 }
 
-// the call data's caller (a quest's character, 0x1c of it: its name at +4). the types are not known (weak).
-struct L_CallCaller {
-    u8 m_pad0[0x4];
-    const char* name; // 0x4
-};
-struct L_CallData {
-    u8 m_pad0[0x1c];
-    const L_CallCaller* pCaller; // 0x1c
-};
-
 // 002b0d54: shows the incoming call of m_pCallData with its caller's head; picked up by touch or after 1.5 s.
 void TodoHud::ShowCall()
 {
@@ -3032,16 +3022,17 @@ void TodoHud::ShowCall()
     main->RemoveEventCallback(100, this, &TodoHud::OnPickUpCall);
     main->AddEventCallback(100, this, &TodoHud::OnPickUpCall, nullptr);
     blSingleton<blTimer>::Instance()->AddDelay(1500, this, &TodoHud::OnPickUpCall, nullptr, 0);
-    const L_CallData* data = static_cast<const L_CallData*>(m_pCallData);
+    // the caller's name is the chat tree's second text.
+    const SZFQuestsElement* data = static_cast<const SZFQuestsElement*>(m_pCallData);
     const char* caller = "Unknown";
     bool named;
-    if (data == nullptr || data->pCaller == nullptr || data->pCaller->name == nullptr ||
-        BlStrnLen(data->pCaller->name, 0x20) == 0)
+    if (data == nullptr || data->pTree == nullptr || data->pTree->text2 == nullptr ||
+        BlStrnLen(data->pTree->text2, 0x20) == 0)
         named = false;
     else
         named = true;
     if (named)
-        caller = data->pCaller->name;
+        caller = data->pTree->text2;
     m_pCallTitle->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(caller, 0x81), 0x20, __FILE__,
         __LINE__);
     m_pCallDescription->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString("Incoming call:", 0x80),
@@ -3144,7 +3135,7 @@ void TodoHud::EnableCarouselItems(blSceneObject* container, f32 fade)
 // 002ad984: the check mark of the given goal shows; hidden goals have no line.
 void TodoHud::CompletedGoal(const blQuestTodoGoal* goal)
 {
-    if (m_activeGoal.id == static_cast<u32>(-1))
+    if (m_activeGoal.name == static_cast<u32>(-1))
         return;
     u32 line = 0;
     for (u32 i = 0; i < m_activeGoal.numGoals && static_cast<int>(line) < 5; i++) {
@@ -3395,7 +3386,7 @@ void TodoHud::OnTimerTick(blEvent* event)
     }
     void* quests = blSingleton<EpisodeManager>::Instance()->GetQuestManager()->GetQuestHandle();
     u32 seconds = static_cast<u32>(
-        BlQuests_SecondsUntilExpiry(quests, reinterpret_cast<const blQuestTodoGroup*>(&m_activeGoal)));
+        BlQuests_SecondsUntilExpiry(quests, &m_activeGoal));
     if (seconds == 0xffffffff || seconds == 0) {
         m_pUnknown304->SetText("", 0x80, __FILE__, __LINE__);
         return;
@@ -4236,7 +4227,7 @@ void TodoHud::OnTouchComplete(blEvent* event)
         busy = false;
     if (busy) {
         blSingleton<blTimer>::Instance()->RemoveDelay(this, &TodoHud::OnTouchComplete, nullptr);
-        blSingleton<blTimer>::Instance()->AddDelay(2000, this, &TodoHud::OnTouchComplete, nullptr, 0);
+        blSingleton<blTimer>::Instance()->AddDelay(2000, this, &TodoHud::OnTouchComplete, event->m_pUserData, 0);
         return;
     }
     blSingleton<blTimer>::Instance()->RemoveDelay(this, &TodoHud::OnTouchComplete, nullptr);
@@ -4265,7 +4256,8 @@ void TodoHud::OnTouchCollectAchievement(blEvent* event)
         busy = false;
     if (busy) {
         blSingleton<blTimer>::Instance()->RemoveDelay(this, &TodoHud::OnTouchCollectAchievement, nullptr);
-        blSingleton<blTimer>::Instance()->AddDelay(10000, this, &TodoHud::OnTouchCollectAchievement, nullptr, 0);
+        blSingleton<blTimer>::Instance()->AddDelay(10000, this, &TodoHud::OnTouchCollectAchievement, event->m_pUserData,
+            0);
         return;
     }
     blSingleton<blTimer>::Instance()->RemoveDelay(this, &TodoHud::OnTouchCollectAchievement, nullptr);
@@ -4486,15 +4478,17 @@ void TodoHud::OnSendMessage(blEvent* event)
     BlStrCpy(info.option2Text, strings->GetLocalizedString("Cancel", 0x81), 0x80);
     BlStrCpy(info.text, "", 0x204);
     BlStrCpy(info.title, strings->GetLocalizedString("Enter your message", 0x81), 0x80);
-    blPopup::SetOption1Callback(&info, multiplayer, &ZFMultiplayer::KeyboardDismissed, nullptr);
-    blPopup::SetOption2Callback(&info, multiplayer, &ZFMultiplayer::KeyboardDismissed, nullptr);
+    // the send option passes anything but -1 (the original passes the event), cancel passes -1.
+    blPopup::SetOption1Callback(&info, multiplayer, &ZFMultiplayer::KeyboardDismissed, event);
+    blPopup::SetOption2Callback(&info, multiplayer, &ZFMultiplayer::KeyboardDismissed, reinterpret_cast<void*>(-1));
     popup->ShowPopup(static_cast<blPopup::EPopUpType>(0x15), &info);
-    // uninitialised in the original
-    char text[0x80];
+    // uninitialised in the original. port: static, since the dismissed callback keeps a pointer to it (a stack
+    // buffer that is gone by then in the original).
+    static char text[0x80];
     text[0] = '\0';
     keyboard->ShowKeyboard(static_cast<blKeyboardType>(0), 0x80, text, info.title);
     keyboard->AddEventCallback(kBlEventKeyboardTextChanged, popup, &blPopup::KeyboardInputChanged, nullptr);
-    keyboard->AddEventCallback(kBlEventKeyboardDismissed, popup, &blPopup::KeyboardDismissed, nullptr);
+    keyboard->AddEventCallback(kBlEventKeyboardDismissed, popup, &blPopup::KeyboardDismissed, text);
     blKeyboardEvent marker(0x516);
     marker.m_type = 0x516;
     marker.sprite = BlHash("text_field_marker");
@@ -4569,9 +4563,9 @@ void TodoHud::OnSelectGoal(blEvent* event)
         return;
     for (u32 i = 0; i < static_cast<u32>(m_unknownF70); i++) {
         if (index == i) {
-            if (reinterpret_cast<const SGoal*>(m_goalPlates[i]->pGroup)->id != m_activeGoal.id) {
-                BlMemCpy(&m_activeGoal, m_goalPlates[i]->pGroup, 0x6c);
-                blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(m_activeGoal.id);
+            if (m_goalPlates[i]->pGroup->name != m_activeGoal.name) {
+                BlMemCpy(&m_activeGoal, m_goalPlates[i]->pGroup, sizeof(m_activeGoal));
+                blSingleton<EpisodeManager>::Instance()->SetCurrentQuestHash(m_activeGoal.name);
                 if (m_activeState == 0) {
                     OnCloseActive(nullptr);
                     m_unknown270 = 1;
@@ -4903,7 +4897,7 @@ TodoHud::SGoalPlate* TodoHud::CreateGoalPlate(const blQuestTodoGroup* group)
     render->RegisterBl2DSpriteReplacement(plate->pScene, BlHash("goals_progress_bar_marker"), plate->pBar);
     render->RegisterBl2DSpriteReplacement(plate->pScene, BlHash("completion_text_marker"), plate->pProgress);
     render->RegisterBl2DSpriteReplacement(plate->pScene, BlHash("nine_patch_marker"), plate->pBox);
-    if (plate->pGroup->name == m_activeGoal.id) {
+    if (plate->pGroup->name == m_activeGoal.name) {
         render->RegisterBl2DSpriteReplacement(plate->pScene, BlHash("icon_marker"), plate->pSelectedIcon);
         for (u32 i = 0; i < plate->numEntries; i++) {
             if (plate->entries[i].pCheck != nullptr)

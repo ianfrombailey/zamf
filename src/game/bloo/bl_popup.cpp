@@ -712,7 +712,7 @@ void blPopup::OnSkillSelect(blEvent* event)
     if (skill <= 3)
         m_pPopup->ShowBl2DSprite(BlHash(kSkillAnim[skill]), 0);
     m_pPopup->SetAnimState(blSceneObject::kBl2DAnimState0, BlHash("level_up_layout"), 0);
-    m_pPopup->AddEventCallback(300, this, &blPopup::OnAnimationEnd, nullptr);
+    m_pPopup->AddEventCallback(300, this, &blPopup::OnAnimationEnd, event->m_pUserData);
 }
 
 // 000e4bfc: back closes the shown popup (1), or asks to quit.

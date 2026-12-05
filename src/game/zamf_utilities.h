@@ -403,8 +403,8 @@ static inline void LogPlayerGoalEvent(const char* name, const char* key, BlFlurr
     const char* goal = "no goal";
     TodoHud* hud = static_cast<TodoHud*>(blSingleton<blHudManager>::Instance()->GetHUD(kZAMF_TodoHud));
     TodoHud::SGoal* active;
-    if (hud != nullptr && (active = hud->GetActiveGoal())->id != 0xffffffff)
-        goal = active->name;
+    if (hud != nullptr && (active = hud->GetActiveGoal())->name != 0xffffffff)
+        goal = active->title;
     u32 group = GetABGroup();
     BlFlurry_LogEvent(name, "ab_group", kBlFlurryValInt, &group, "playerlevel", kBlFlurryValInt, &level,
         "playerhealth", kBlFlurryValInt, &health, "playerenergy", kBlFlurryValInt, &energy, "playercash",

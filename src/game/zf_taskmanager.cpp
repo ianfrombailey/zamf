@@ -206,7 +206,7 @@ void ZFTaskManager::CreateTaskCopy(u32 source, u32 task, u32)
     if (skip)
         return;
     STaskSettings settings;
-    BlMemCpy(&settings, definition, 0x5dc);
+    BlMemCpy(&settings, definition, kTaskSettingsSize);
     settings.name = task;
     settings.questName = source;
     settings.icon = BlHash("ui_marker");

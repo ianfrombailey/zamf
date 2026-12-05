@@ -128,6 +128,8 @@ CHECK_OFFSET(STaskDefinition, loot, 0x128);
 CHECK_OFFSET(STaskDefinition, steps, 0x0c8);
 CHECK_OFFSET(STaskDefinition, progress, 0x618);
 CHECK_OFFSET(STaskDefinition, pManager, 0x5dc);
+// the settings part on this host (0x5dc on ARM).
+static const size_t kTaskSettingsSize = offsetof(STaskDefinition, pManager);
 CHECK_OFFSET(STaskDefinition, subtasks, 0x630);
 CHECK_OFFSET(STaskDefinition, status, 0x844);
 CHECK_OFFSET(STaskDefinition, dependents, 0x884);

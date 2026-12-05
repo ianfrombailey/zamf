@@ -25,6 +25,8 @@ void* BlKeyboardManager_Create(BlKeyboardTextFunc onDismiss, BlKeyboardTextFunc 
     manager->onChanged = onChanged;
     manager->context = context;
     manager->visible = 0;
+    // port: the original leaves the text unset (fresh android memory is zero); it is drawn every frame.
+    manager->text[0] = '\0';
     return manager;
 }
 

@@ -259,7 +259,7 @@ void TaskStorage_Free(STaskStorage* storage)
 // 002951c0
 void TaskStorage_AddTask(STaskStorage* storage, STaskSettings* settings)
 {
-    memcpy(&storage->tasks[storage->numTasks], settings, 0x5dc);
+    memcpy(&storage->tasks[storage->numTasks], settings, kTaskSettingsSize);
     storage->numTasks++;
 }
 

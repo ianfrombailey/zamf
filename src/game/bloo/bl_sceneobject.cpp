@@ -137,9 +137,30 @@ void blSceneObject::Create(u32 id, blSceneNode* node)
     m_pInfo = nullptr;
 }
 
+// PROBE live bl2d infos
+#include <set>
+#include <mutex>
+std::set<void*>& ProbeLiveInfos() { static std::set<void*> s; return s; }
+#include <pthread.h>
+#include <execinfo.h>
+#include <unistd.h>
+static pthread_t s_probeMain = pthread_self();
+static void ProbeThread(const char* what)
+{
+    if (pthread_equal(pthread_self(), s_probeMain))
+        return;
+    static int count;
+    if (count++ > 6)
+        return;
+    fprintf(stderr, "PROBE offthread %s\n", what);
+    void* frames[24];
+    int n = backtrace(frames, 24);
+    backtrace_symbols_fd(frames, n, 2);
+}
 // 000eda0c: frees the style info, then the node and the game object. CleanUp comes first (callers do both).
 void blSceneObject::Destroy()
 {
+    ProbeThread("Destroy"); // PROBE
     switch (m_renderStyle) {
     case 1:
         if (static_cast<SFontInfo*>(m_pInfo)->pText != nullptr)
@@ -151,6 +172,7 @@ void blSceneObject::Destroy()
         break;
     case 2:
         if (m_pInfo != nullptr) {
+            ProbeLiveInfos().erase(m_pInfo); // PROBE
             delete static_cast<SBl2DInfo*>(m_pInfo);
             m_pInfo = nullptr;
         }
@@ -279,6 +301,8 @@ blSceneObject::SBl2DInfo* blSceneObject::CreateBl2DInfo(const char* name, u32 un
     SBl2DInfo* info = new (memory) SBl2DInfo();
     if (info == nullptr)
         return nullptr;
+    ProbeLiveInfos().insert(info); // PROBE
+    ProbeThread("CreateBl2DInfo"); // PROBE
     bl2DScene* cached = nullptr;
     if (s_bl2dScenesCache->ItemExists(BlHash(name))) {
         SBl2DSceneCache* cache = *s_bl2dScenesCache->GetItem(BlHash(name));
@@ -506,14 +530,16 @@ blSceneObject* blSceneObject::CreateAsNinePatch(u32 sprite0, u32 sprite1, u32 sp
     return object;
 }
 
-// 000ee888: the 2d scene and sprite info lookups have no effect.
+// 000ee888: the user data is the atlas of the 2d scene or sprite.
 void blSceneObject::EnableAutomaticReload()
 {
+    u32 atlas = 0;
     if (m_renderStyle == 2)
-        GetBl2DInfo();
+        atlas = GetBl2DInfo()->atlas;
     else if (m_renderStyle == 3)
-        GetSpriteInfo();
-    blRenderManager::Instance()->AddEventCallback(kBlEventReloadResources, this, &blSceneObject::Reload, nullptr);
+        atlas = GetSpriteInfo()->atlas;
+    blRenderManager::Instance()->AddEventCallback(kBlEventReloadResources, this, &blSceneObject::Reload,
+        reinterpret_cast<void*>(static_cast<uintptr_t>(atlas)));
 }
 
 // 000ee908

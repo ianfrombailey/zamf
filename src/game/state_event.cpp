@@ -205,7 +205,7 @@ void EventState::NamePlayer(blEvent* event)
     L_BlStrCpy(info.text, s_nameErrors[BlRandom_NextUInt(0, 2)], 0x204, __FILE__, __LINE__);
     L_BlStrCpy(info.title, strings->GetLocalizedString("Enter your name", 0x81), 0x80, __FILE__, __LINE__);
     info.pTextBuffer = reinterpret_cast<char*>(player->GetSaveData());
-    blPopup::SetOption1Callback(&info, this, &EventState::NamePlayer, nullptr);
+    blPopup::SetOption1Callback(&info, this, &EventState::NamePlayer, event);
     popup->ShowPopup(static_cast<blPopup::EPopUpType>(0x15), &info);
     keyboard->ShowKeyboard(static_cast<blKeyboardType>(0), 0x14, name, info.title);
     keyboard->AddEventCallback(kBlEventKeyboardTextChanged, popup, &blPopup::KeyboardInputChanged, nullptr);

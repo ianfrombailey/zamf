@@ -50,9 +50,17 @@
 
 #include "JSONSingleton.h"
 
+#ifdef JSON_MEMORY_POOL
+std::mutex & json_pool_mutex(void) json_nothrow {
+    static std::mutex mutex;
+    return mutex;
+}
+#endif
+
 // 0031abf4
 void * JSONMemory::json_malloc(size_t siz) json_nothrow {
     #ifdef JSON_MEMORY_POOL
+		std::lock_guard<std::mutex> lock(json_pool_mutex()); // port
 		return json_generic_mempool.allocate(siz);
 	#else
         if (json_malloc_t callback = JSONSingleton<json_malloc_t>::get()){
@@ -77,6 +85,7 @@ void * JSONMemory::json_malloc(size_t siz) json_nothrow {
 // 0031ac18
 void JSONMemory::json_free(void * ptr) json_nothrow {
     #ifdef JSON_MEMORY_POOL
+		std::lock_guard<std::mutex> lock(json_pool_mutex()); // port
 		json_generic_mempool.deallocate(ptr);
 	#else
         if (json_free_t callback = JSONSingleton<json_free_t>::get()){
@@ -90,6 +99,7 @@ void JSONMemory::json_free(void * ptr) json_nothrow {
 // 0031ac38
 void * JSONMemory::json_realloc(void * ptr, size_t siz) json_nothrow {
     #ifdef JSON_MEMORY_POOL
+	    std::lock_guard<std::mutex> lock(json_pool_mutex()); // port
 	    return json_generic_mempool.reallocate(ptr, siz);
     #else
         if (json_realloc_t callback = JSONSingleton<json_realloc_t>::get()){

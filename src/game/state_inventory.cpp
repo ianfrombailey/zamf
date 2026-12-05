@@ -1348,6 +1348,7 @@ void InventoryState::OnCardDestroyed(blEvent* event)
             card->GetBl2DInfo()->animation = m_flipped[i].animation;
             m_flipped.RemoveAt(i);
             m_flippedCount--;
+            break;
         }
     }
 }
@@ -1701,8 +1702,10 @@ void InventoryState::RegisterTouchEvents()
     if (m_pCarousel6420 != nullptr) {
         m_pCarousel6420->AddEventCallback<InventoryState>(0x384, this, &InventoryState::ShopCarouselItemSelected,
             nullptr);
-        m_pCarousel6420->AddEventCallback<InventoryState>(0x386, this, &InventoryState::CarouselScrolled, nullptr);
-        m_pCarousel6424->AddEventCallback<InventoryState>(0x386, this, &InventoryState::CarouselScrolled, nullptr);
+        m_pCarousel6420->AddEventCallback<InventoryState>(0x386, this, &InventoryState::CarouselScrolled,
+            m_pCarousel6420);
+        m_pCarousel6424->AddEventCallback<InventoryState>(0x386, this, &InventoryState::CarouselScrolled,
+            m_pCarousel6424);
     }
     m_pCarousel6424->AddEventCallback<InventoryState>(0x384, this, &InventoryState::InvCarouselItemSelected, nullptr);
 }
@@ -2344,7 +2347,7 @@ void InventoryState::Confirm_SellItem(blEvent* event)
     blPopup* popup = blSingleton<blPopup>::Instance();
     blPopup::PopUpInformation info;
     popup->SetCloseCallback<InventoryState>(&info, this, &InventoryState::RestoreCarousels, nullptr);
-    popup->SetOption1Callback<InventoryState>(&info, this, &InventoryState::SellItem, nullptr);
+    popup->SetOption1Callback<InventoryState>(&info, this, &InventoryState::SellItem, m_pSelectedItem);
     L_BlStrCpy(info.title, strings->GetString(BlHash("sell_item_title")), 0x80, __FILE__, 0xe69);
     L_BlStrCpy(info.text, strings->GetString(BlHash("sell_item_body_premium")), 0x204, __FILE__, 0xe6a);
     blSingleton<blPopup>::Instance()->ShowPopup(static_cast<blPopup::EPopUpType>(1), &info);
@@ -2590,8 +2593,8 @@ void InventoryState::AddCarouselItemCard(Factory::SItemCard* card, blCarousel* c
     column->SetWidth(carousel->GetContainer()->GetWidth());
     column->SetHeight(card->pCard->GetHeight());
     card->pCard->SetPosition(x, 15.0f);
-    card->pCard->AddEventCallback<InventoryState>(0x65, this, &InventoryState::ItemSelected_Up, nullptr);
-    card->pCard->AddEventCallback<InventoryState>(0x64, this, &InventoryState::ItemSelected_Down, nullptr);
+    card->pCard->AddEventCallback<InventoryState>(0x65, this, &InventoryState::ItemSelected_Up, item);
+    card->pCard->AddEventCallback<InventoryState>(0x64, this, &InventoryState::ItemSelected_Down, item);
     column->GetNode()->AddChild(card->pCard);
     carousel->AddItem(column);
 }

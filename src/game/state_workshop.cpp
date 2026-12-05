@@ -543,8 +543,8 @@ void WorkshopState::AddCarouselItemCard(Factory::SItemCard* card, blCarousel* ca
     column->SetWidth(carousel->GetContainer()->GetWidth());
     column->SetHeight(card->pCard->GetHeight());
     card->pCard->SetPosition(x, 24.0f);
-    card->pCard->AddEventCallback<WorkshopState>(0x65, this, &WorkshopState::ItemSelected_Up, nullptr);
-    card->pCard->AddEventCallback<WorkshopState>(0x64, this, &WorkshopState::ItemSelected_Down, nullptr);
+    card->pCard->AddEventCallback<WorkshopState>(0x65, this, &WorkshopState::ItemSelected_Up, item);
+    card->pCard->AddEventCallback<WorkshopState>(0x64, this, &WorkshopState::ItemSelected_Down, item);
     card->pCard->AddEventCallback<WorkshopState>(0x1f4, this, &WorkshopState::ItemSelected_TestValid, nullptr);
     column->GetNode()->AddChild(card->pCard);
     carousel->AddItem(column);

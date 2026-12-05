@@ -85,6 +85,7 @@ void blSoundManager::FadeIn(u32 name, u32 duration, f32 volume, int loop)
                 return;
             m_fades.RemoveAt(i);
             m_fadeCount--;
+            break;
         }
     }
     FadeData& fade = m_fades[m_fadeCount++];
@@ -108,6 +109,7 @@ void blSoundManager::FadeOut(u32 name, u32 duration)
                 return;
             m_fades.RemoveAt(i);
             m_fadeCount--;
+            break;
         }
     }
     FadeData& fade = m_fades[m_fadeCount++];

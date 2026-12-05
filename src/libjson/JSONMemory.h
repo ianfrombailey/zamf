@@ -13,6 +13,13 @@
 #endif
 
 #if defined(JSON_MEMORY_CALLBACKS) || defined(JSON_MEMORY_POOL)
+    #ifdef JSON_MEMORY_POOL
+    // port: the pools are shared by the main thread and the web worker thread (reply callbacks and the port
+    // server), and are not thread safe; every pool call takes this lock.
+    #include <mutex>
+    std::mutex & json_pool_mutex(void) json_nothrow;
+    #endif
+
     class JSONMemory {
     public:
 	   #ifdef __GNUC__
