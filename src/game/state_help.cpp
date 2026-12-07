@@ -1,5 +1,6 @@
 // the help menu: links out, the device id (copied to the clipboard) and the app version.
 #include "state_help.h"
+#include "PortConfig.h"
 
 #include "Decomp.h"
 #include "bl_func.h"
@@ -72,6 +73,11 @@ void HelpState::Init()
     BlStrPrintf(__FILE__, __LINE__, version, 0x80, "ZAMF v%s", BlGetAppVersion());
     ReplaceSpriteWithText(m_pScene, version, BlHash("game_version_number"), GetDefaultFontForDevice(),
         kZAMF_DefaultFontMaterial, 1);
+    // port: no facebook page link on the ports (user decision).
+    if (!PortConfig_Facebook()) {
+        blSingleton<blEffectManager>::Instance()->DisableButton(m_pScene, BlHash("facebook_btn"), 1);
+        m_pScene->HideBl2DSprite(BlHash("facebook_text"));
+    }
 }
 
 // 0023452c (00234510 thunk)

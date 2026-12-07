@@ -137,30 +137,9 @@ void blSceneObject::Create(u32 id, blSceneNode* node)
     m_pInfo = nullptr;
 }
 
-// PROBE live bl2d infos
-#include <set>
-#include <mutex>
-std::set<void*>& ProbeLiveInfos() { static std::set<void*> s; return s; }
-#include <pthread.h>
-#include <execinfo.h>
-#include <unistd.h>
-static pthread_t s_probeMain = pthread_self();
-static void ProbeThread(const char* what)
-{
-    if (pthread_equal(pthread_self(), s_probeMain))
-        return;
-    static int count;
-    if (count++ > 6)
-        return;
-    fprintf(stderr, "PROBE offthread %s\n", what);
-    void* frames[24];
-    int n = backtrace(frames, 24);
-    backtrace_symbols_fd(frames, n, 2);
-}
 // 000eda0c: frees the style info, then the node and the game object. CleanUp comes first (callers do both).
 void blSceneObject::Destroy()
 {
-    ProbeThread("Destroy"); // PROBE
     switch (m_renderStyle) {
     case 1:
         if (static_cast<SFontInfo*>(m_pInfo)->pText != nullptr)
@@ -172,7 +151,6 @@ void blSceneObject::Destroy()
         break;
     case 2:
         if (m_pInfo != nullptr) {
-            ProbeLiveInfos().erase(m_pInfo); // PROBE
             delete static_cast<SBl2DInfo*>(m_pInfo);
             m_pInfo = nullptr;
         }
@@ -301,8 +279,6 @@ blSceneObject::SBl2DInfo* blSceneObject::CreateBl2DInfo(const char* name, u32 un
     SBl2DInfo* info = new (memory) SBl2DInfo();
     if (info == nullptr)
         return nullptr;
-    ProbeLiveInfos().insert(info); // PROBE
-    ProbeThread("CreateBl2DInfo"); // PROBE
     bl2DScene* cached = nullptr;
     if (s_bl2dScenesCache->ItemExists(BlHash(name))) {
         SBl2DSceneCache* cache = *s_bl2dScenesCache->GetItem(BlHash(name));
@@ -1041,7 +1017,30 @@ void blSceneObject::CreateFontBuffer(u32 size)
 // 000f05dc
 void blSceneObject::SetMaterial(u32 material)
 {
-    static_cast<SFontInfo*>(m_pInfo)->name = material;
+    // the original writes the word at arm offset 4 of whatever info the object has. port: the same field per style,
+    // since the host infos differ (a bl2d info's pScene is 8 bytes, so a raw +4 write broke it).
+    switch (m_renderStyle) {
+    case 1:
+        static_cast<SFontInfo*>(m_pInfo)->name = material;
+        break;
+    case 2:
+        static_cast<SBl2DInfo*>(m_pInfo)->unknown4 = material;
+        break;
+    case 3:
+        static_cast<SSpriteInfo*>(m_pInfo)->pSprite = reinterpret_cast<const blSprite*>(static_cast<uintptr_t>(material));
+        break;
+    case 4:
+        static_cast<SThreePatchInfo*>(m_pInfo)->sprites[1] =
+            reinterpret_cast<const blSprite*>(static_cast<uintptr_t>(material));
+        break;
+    case 5:
+        static_cast<SNinePatchInfo*>(m_pInfo)->sprites[1] =
+            reinterpret_cast<const blSprite*>(static_cast<uintptr_t>(material));
+        break;
+    case 6:
+        static_cast<SParticleEmitterInfo*>(m_pInfo)->buffer = material;
+        break;
+    }
 }
 
 // 000f05f4

@@ -96,7 +96,7 @@ std::string L_DeviceId()
 }
 
 // dev aid: ZAMF_TAPS="frame:x:y,..." taps at those frames; "frame:x:y:x2:y2" drags to x2,y2 over 12 frames and
-// "frame:B" presses back. x and y are in the 1280x768 layout with y down.
+// "frame:B" presses back and "frame:T:text" types text and enter. x and y are in the 1280x768 layout with y down.
 void L_ScriptedTaps()
 {
     static const char* s_script = getenv("ZAMF_TAPS");
@@ -130,6 +130,21 @@ void L_ScriptedTaps()
         Gesture g = {};
         unsigned backFrame = 0;
         char backTag = 0;
+        if (std::sscanf(entry, "%u:%c", &backFrame, &backTag) == 2 && backTag == 'T') {
+            // "frame:T:text" types text (up to the next comma) into the shown keyboard and presses enter.
+            if (backFrame == s_frame) {
+                const char* text = std::strchr(std::strchr(entry, ':') + 1, ':') + 1;
+                const char* end = std::strchr(text, ',');
+                std::string typed = end != nullptr ? std::string(text, end) : std::string(text);
+                port::KeyboardType(typed);
+                port::KeyboardEnter();
+                std::fprintf(stderr, "taps: typed '%s' at frame %u\n", typed.c_str(), s_frame);
+            }
+            entry = std::strchr(entry, ',');
+            if (entry != nullptr)
+                entry++;
+            continue;
+        }
         if (std::sscanf(entry, "%u:%c", &backFrame, &backTag) == 2 && backTag == 'B') {
             if (backFrame == s_frame) {
                 Key(4);

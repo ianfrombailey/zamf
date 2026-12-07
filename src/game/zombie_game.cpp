@@ -1204,7 +1204,7 @@ static const SGameString s_gameStrings2[] = {
     {"tutorial_fullInventory_title",
         "YOUR PACK IS FULL!"},
     {"tutorial_pickupFullInventory_firstopen",
-        "You will need to DELETE ITEMS or UNLOCK MORE ROOM in your pack. Press \\\\\"?\\\\\" then the red TRASH icon on an item to delete it. Use the UNLOCK buttons to permanently add more room to your pack."},
+        "You will need to DELETE ITEMS or UNLOCK MORE ROOM in your pack. Press \\\"?\\\" then the red TRASH icon on an item to delete it. Use the UNLOCK buttons to permanently add more room to your pack."},
     {"tutorial_event_title",
         "LIMITED-TIME EVENT!"},
     {"tutorial_event_body",

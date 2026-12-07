@@ -46,10 +46,10 @@ static blVec4 L_CalculateParticleColour(u32 colour, u32 variance)
 static blVec4 L_CalculateParticleDeltaColour(blVec4 start, blVec4 end, f32 life, f32 scale)
 {
     blVec4 result;
-    result.x = (end.x - start.x) / life * scale;
-    result.y = (end.y - start.y) / life * scale;
-    result.z = (end.z - start.z) / life * scale;
-    result.w = (end.w - start.w) / life * scale;
+    result.x = BlClamp((end.x - start.x) / life * scale, -1.0f, 1.0f);
+    result.y = BlClamp((end.y - start.y) / life * scale, -1.0f, 1.0f);
+    result.z = BlClamp((end.z - start.z) / life * scale, -1.0f, 1.0f);
+    result.w = BlClamp((end.w - start.w) / life * scale, -1.0f, 1.0f);
     return result;
 }
 

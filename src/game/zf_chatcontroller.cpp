@@ -699,6 +699,7 @@ void zfChatController::OnChatEnd(blEvent*)
     m_playerArrived = 0;
     m_pPlayer = nullptr;
     m_pQuests = nullptr;
+    m_pRadioTarget->SetTouchable(0);
 }
 
 // 0015b5e8

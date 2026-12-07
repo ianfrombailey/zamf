@@ -9,6 +9,13 @@ public:
     T m_items[N]; // 0x8 for 8 byte aligned items
     u32 m_count;
 
+    // 0029a750 (one instance): head and count start at zero.
+    blQueue()
+    {
+        m_head = 0;
+        m_count = 0;
+    }
+
     u32 GetNumItems() { return m_count; }
 
     // free slots.

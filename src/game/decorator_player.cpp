@@ -180,9 +180,9 @@ DPlayer::DPlayer(ICharacter* decorated, SPlayerSaveData* save) : CharacterWrappe
     zamf::SWeapon fists = blSingleton<LocationManager>::Instance()->GetWeaponInfo(BlHash("default"));
     weapon->SetAttributes(*(zamf::SWeaponsComponent*)&fists.rest[(0x7c - 0x20) / 4]);
     object->AttachComponent(weapon);
-    m_pLevelText = blSceneObject::CreateAsFont(BlHash("Player_lvl_txt"), "", GetTitleFontForDevice(),
+    m_pLevelText = blSceneObject::CreateAsFont(BlHash("Player_lvl_txt"), "0/0", GetTitleFontForDevice(),
         kZAMF_DefaultFontMaterial, 0x20, static_cast<blTextAlign>(2), 1, __FILE__, __LINE__);
-    m_pLevelTextShadow = blSceneObject::CreateAsFont(BlHash("Player_lvl_txt_shadow"), "", GetTitleFontForDevice(),
+    m_pLevelTextShadow = blSceneObject::CreateAsFont(BlHash("Player_lvl_txt_shadow"), "0/0", GetTitleFontForDevice(),
         kZAMF_DefaultFontMaterial, 0x20, static_cast<blTextAlign>(2), 1, __FILE__, __LINE__);
     blSingleton<blRenderManager>::Instance()->RegisterBl2DSpriteReplacement(scene, BlHash("levelup"), m_pLevelText);
     m_pLevelText->GetNode()->AddChild(m_pLevelTextShadow);
@@ -1934,11 +1934,61 @@ int DPlayer::UseItem(blLevelObject* item)
         L_ItemPopup("Cannot Use", "You can't use this item here");
         return 0;
     }
-    if (bonuses == nullptr)
-        return 0;
-    // ammo is not used this way.
-    if (attributes->unknown00 != 0)
-        return 0;
+    // no bonuses, or an ammo item: loads the ammo into an equipped weapon taking that ammo type.
+    if (bonuses == nullptr || attributes->unknown00 != 0) {
+        int shown = 0;
+        WeaponComponent* weapons[2] = {nullptr, nullptr};
+        zamf::SWeaponsComponent* weaponAttributes[2] = {nullptr, nullptr};
+        for (u32 slot = 0; slot < 2; slot++) {
+            if (m_weaponSlots[slot] != nullptr)
+                weapons[slot] = static_cast<WeaponComponent*>(m_weaponSlots[slot]->GetComponent(kWeaponComponent_Name));
+        }
+        for (u32 slot = 0; slot < 2; slot++) {
+            if (weapons[slot] != nullptr)
+                weaponAttributes[slot] = weapons[slot]->GetAttributes();
+        }
+        for (u32 slot = 0; slot < 2; slot++) {
+            zamf::SWeaponsComponent* weapon = weaponAttributes[slot];
+            // the second weapon only when the first took nothing.
+            if (weapon == nullptr || (slot == 1 && used != 0) || attributes->unknown00 == 0 ||
+                attributes->unknown00 != weapon->unknown08)
+                continue;
+            Inventory::SInventoryItem* data = m_pInventory->GetItemData(m_weaponSlots[slot]);
+            u32 missing = weapon->unknown0C - data->count;
+            if (data->count < weapon->unknown0C) {
+                data->count += attributes->unknown04;
+                if (data->count >= weapon->unknown0C)
+                    data->count = weapon->unknown0C;
+                used = 1;
+                UpdateWeaponText();
+                char text[0x80];
+                BlStrPrintf(__FILE__, __LINE__, text, 0x80,
+                    blSingleton<blStringManager>::Instance()->GetLocalizedString("Put %d Ammo into your weapon", 0x81),
+                    data->count + (missing - weapon->unknown0C));
+                blSingleton<blPopup>::Instance()->ShowOKPopup(
+                    blSingleton<blStringManager>::Instance()->GetLocalizedString("Reloaded", 0x81), text);
+            } else if (slot == 0) {
+                L_ItemPopup("Clip Full", "Your clip is already filled.");
+            } else {
+                // the text is a format and is localised twice, as in the original.
+                char text[0x80];
+                BlStrPrintf(__FILE__, __LINE__, text, 0x80,
+                    blSingleton<blStringManager>::Instance()->GetLocalizedString("your clip is already filled.", 0x81));
+                const char* title = blSingleton<blStringManager>::Instance()->GetLocalizedString("Clip Full", 0x81);
+                blSingleton<blPopup>::Instance()->ShowOKPopup(title,
+                    blSingleton<blStringManager>::Instance()->GetLocalizedString(text, 0x81));
+            }
+            shown = 1;
+        }
+        // the item name is not filled in, as in the original.
+        if (used == 0 && shown == 0)
+            L_ItemPopup("Not Used", "This Item(\"%s\") cannot be used right now.");
+        if (used == 1) {
+            m_pInventory->RemoveItem(item, 1);
+            AddItemUsed();
+        }
+        return used;
+    }
     zamf::SBonusComponent* values = bonuses->GetAttributes();
     if (values->type == 0) {
         // flat amounts.

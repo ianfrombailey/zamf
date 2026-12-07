@@ -2284,7 +2284,7 @@ struct SEventCopy {
 // converts the 16 saved events of the section from oldSize to newSize records (the ARM bytes), then writes them to
 // the event's destination. The buffers are function statics here (stack locals in the original).
 static void L_ConvertEvents(blSerializationEvent* event, u32 version, u32 checkSize, u32 oldSize, u32 newSize,
-    const SEventCopy* copies, u32 copyCount, u8* converted)
+    const SEventCopy* copies, u32 copyCount, u8* converted, void (*fixup)(u8* record) = nullptr)
 {
     if (event == nullptr || event->m_pSection == nullptr || event->m_pSection->value2 != version ||
         event->m_pSection->size != checkSize)
@@ -2296,6 +2296,8 @@ static void L_ConvertEvents(blSerializationEvent* event, u32 version, u32 checkS
         BlMemZero(record, newSize);
         for (u32 j = 0; j < copyCount; j++)
             BlMemCpy(record + copies[j].to, s_record + copies[j].from, copies[j].size);
+        if (fixup != nullptr)
+            fixup(record);
     }
     event->m_pSection->size = newSize * 16;
     event->m_pSection->value2 = version + 1;
@@ -2318,12 +2320,23 @@ void ZFEventManager::EventSaveDataV2ToV3(blSerializationEvent* event)
     L_ConvertEvents(event, 2, 0xdcc0, 0xdcc, 0x12f0, kCopies, 2, s_converted);
 }
 
+// the new V4 words: 0 at 0x12f0, 100 at 0x12f4, 0.1 at 0x12f8.
+static void L_EventV4Defaults(u8* record)
+{
+    u32 zero = 0;
+    u32 hundred = 100;
+    f32 tenth = 0.1f;
+    BlMemCpy(record + 0x12f4, &hundred, 4);
+    BlMemCpy(record + 0x12f8, &tenth, 4);
+    BlMemCpy(record + 0x12f0, &zero, 4);
+}
+
 // 002ed1dc: three words added at the end.
 void ZFEventManager::EventSaveDataV3ToV4(blSerializationEvent* event)
 {
     static const SEventCopy kCopies[] = {{0, 0, 0x12f0}};
     static u8 s_converted[0x12fc * 16];
-    L_ConvertEvents(event, 3, 0x12f00, 0x12f0, 0x12fc, kCopies, 1, s_converted);
+    L_ConvertEvents(event, 3, 0x12f00, 0x12f0, 0x12fc, kCopies, 1, s_converted, L_EventV4Defaults);
 }
 
 // 002ed350: one word added at the end. It checks for the V3 size, so it never runs on a V4 list (as in the

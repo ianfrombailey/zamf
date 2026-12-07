@@ -30,6 +30,7 @@ void blStateManager::Cleanup()
 // 000f5008
 void blStateManager::Clear()
 {
+    blSingleton<blPopup>::Instance()->HidePopup();
     while (!m_states.IsEmpty()) {
         m_states.Top()->Cleanup();
         m_states.Pop();

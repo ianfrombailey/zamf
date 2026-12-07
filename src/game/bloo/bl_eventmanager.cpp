@@ -257,9 +257,11 @@ blSceneNode* blEventManager::FindChildUnderTouch(blSceneNode* node)
         if (child == nullptr || child->GetObject() == nullptr)
             continue;
         if (node->GetObject() == IGame::GetGrandParent() && !m_exclusive.IsEmpty()) {
-            // the original steps past a non exclusive child here without checking it again.
-            if (child->GetObject()->GetUniqueID() != m_exclusive.Top())
+            // only the exclusive child of the root is checked.
+            if (child->GetObject()->GetUniqueID() != m_exclusive.Top()) {
                 child = child->GetNextSibling();
+                continue;
+            }
             exclusive = 1;
         }
         if (!m_exclusive.IsEmpty() && exclusive == 0) {

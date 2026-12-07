@@ -303,14 +303,14 @@ void blNetworkManager::ShowUpdatePopup(u32 native)
             blStringManager::Instance()->GetLocalizedString("NEW UPDATE", 0x81));
         BlStrPrintf(__FILE__, 0x24e, info.text, 0x204,
             blStringManager::Instance()->GetLocalizedString(
-                "There's a new version of the game available. Please update now to get the latest features!", 0x81));
+                "There's a new version of the game available. Please update now to get the latest stuff!", 0x81));
         BlStrPrintf(__FILE__, 0x24f, info.option1Text, 0x80,
             blStringManager::Instance()->GetLocalizedString("Update Now", 0x81));
         blPopup::SetOption1Callback(&info, this, &blNetworkManager::ShowUpdateStore, nullptr);
         blPopup::Instance()->ShowPopup(blPopup::kPopUpTypeOK, &info);
     } else {
         const char* message = blStringManager::Instance()->GetLocalizedString(
-            "There's a new version of the game available. Please update now to get the latest features!", 0x81);
+            "There's a new version of the game available. Please update now to get the latest stuff!", 0x81);
         const char* title = blStringManager::Instance()->GetLocalizedString("NEW UPDATE", 0x81);
         const char* button = blStringManager::Instance()->GetLocalizedString("Update Now", 0x81);
         bool pressed = BlApp_ShowOSPopup(message, title, button);

@@ -380,6 +380,11 @@ void ZFMultiplayer::KeyboardDismissed(blEvent* event)
         GetApp()->RemoveEventCallback<ZFMultiplayer>(kBlEventKeyboardDismissed, this,
             &ZFMultiplayer::KeyboardDismissed);
     }
+    // port: the mac draws no keyboard, so closing the message popup (send or cancel) hides it too. on a phone
+    // only enter did, and send message stayed dead until then.
+    blKeyboardManager* keyboard = blSingleton<blKeyboardManager>::Instance();
+    if (keyboard->IsKeyboardShowing() != 0)
+        keyboard->HideKeyboard();
 }
 
 // 00303288

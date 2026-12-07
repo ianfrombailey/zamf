@@ -1,6 +1,7 @@
 // the settings menu: sound and notification toggles, facebook login, help, privacy, more games, restart and quit,
 // and the hidden issue reporter (three taps on the close button).
 #include "state_settings.h"
+#include "PortConfig.h"
 
 #include "Decomp.h"
 #include "bl_func.h"
@@ -160,6 +161,16 @@ void SettingsState::Init()
             __LINE__);
     }
     RefreshFacebook(nullptr);
+    // port: no facebook log in and no more games button on the ports (user decision).
+    if (!PortConfig_Facebook()) {
+        blSingleton<blEffectManager>::Instance()->DisableButton(m_pScene, BlHash("facebook_btn"), 1);
+        m_pScene->HideBl2DSprite(BlHash("facebook_text"));
+        m_pScene->HideBl2DSprite(BlHash("facebook_name"));
+    }
+    if (!PortConfig_MoreGames()) {
+        blSingleton<blEffectManager>::Instance()->DisableButton(m_pScene, BlHash("games_btn"), 1);
+        m_pScene->HideBl2DSprite(BlHash("games_text"));
+    }
     m_pScene->SetFade(1.0f);
     blSingleton<blTweener>::Instance()
         ->AddTween(m_pScene, kZAMF_LocationFadeDurationMS, (blTweener::ETweenProgress_Style)0)

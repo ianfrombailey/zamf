@@ -4558,7 +4558,7 @@ void TodoHud::OnTouchMoreContactInfo(blEvent* event)
 // 002aee54: a goal plate touched: it becomes the active goal (gold) and the others go back to teal.
 void TodoHud::OnSelectGoal(blEvent* event)
 {
-    u32 index = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(event) + 0xc);
+    u32 index = static_cast<blCarouselEvent*>(event)->m_index;
     if (m_unknownF70 == 0 || m_unknown7C8 == 0 || m_unknown7A8 == 0 || index >= static_cast<u32>(m_unknownF70))
         return;
     for (u32 i = 0; i < static_cast<u32>(m_unknownF70); i++) {

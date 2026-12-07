@@ -66,6 +66,10 @@ u32 Bl2DScene_GetAnimationIndexFromId(const bl2DScene* scene, u32 id)
 // 000fe42c
 u32 Bl2DScene_GetAnimationFrameCountByIndex(const bl2DScene* scene, u32 index)
 {
+    // port: a missing animation (-1, e.g. CollectAll's smoke) read the entry before the array on arm; the 64-bit
+    // index runs far past it on the host.
+    if (index >= scene->animationCount)
+        return 0;
     return scene->pAnimations[index].endFrame - scene->pAnimations[index].startFrame + 1;
 }
 
@@ -381,6 +385,7 @@ void Bl2DScene_Render(bl2DScene* scene, void* renderer, blMaterial* material, f3
         u32 visible = node->flags & 1;
         const blSprite* sprite = L_NodeSprite(scene, atlas, node);
         blMat2x3 transform = node->transform;
+        transform.tx = Bl2DScene_CalcParallaxPos(scene, transform.tx, node->unknown2C);
         if (visible != 0 && callback != nullptr) {
             u32 result = callback(userData, scene, renderer, material, *node, *sprite, fade, alpha);
             visible = result & 1;
@@ -579,6 +584,7 @@ void Bl2DSceneBatchRender_RenderWithCallback(bl2DSceneBatchRender* batch, bl2DSc
         u32 visible = node->flags & 1;
         const blSprite* sprite = L_NodeSprite(scene, atlas, node);
         blMat2x3 transform = node->transform;
+        transform.tx = Bl2DScene_CalcParallaxPos(scene, transform.tx, node->unknown2C);
         if (visible != 0 && callback != nullptr) {
             u32 result = callback(userData, scene, batch->pRenderer, material, *node, *sprite, fade, 1.0f);
             visible = result & 1;

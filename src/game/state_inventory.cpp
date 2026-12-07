@@ -1400,7 +1400,7 @@ void InventoryState::FlipCard_First(blEvent* event)
     }
     blSingleton<blTweener>::Instance()
         ->AddTween(card, 100, static_cast<blTweener::ETweenProgress_Style>(0))
-        ->TweenScaleX(0.1f)
+        ->TweenScaleX(0.025f)
         ->WithCallback<InventoryState>(this, &InventoryState::FlipCard_Second, nullptr);
 }
 

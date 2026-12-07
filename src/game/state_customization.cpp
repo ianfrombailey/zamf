@@ -763,8 +763,18 @@ void CustomizationState::HandleAnimTransitions(blEvent* event)
     }
     if (m_targetAnimState < 16 && m_animState < 16) {
         int next = s_transitions[m_targetAnimState][m_animState];
-        if (next >= 0)
+        if (next >= 0) {
+            if (m_targetAnimState == 12 && m_animState == 1)
+                scene->SetAnimState(blSceneObject::kBl2DAnimState1, AnimStateHash[12], 1);
             scene->QueueAnimation(AnimStateHash[next], 0.0f, 1, blSceneObject::kBl2DAnimState0, (u32)-1);
+            // the last step into a colour page turns its carousel on.
+            if (m_targetAnimState == 9 && m_animState == 8)
+                m_pHairColours->EnableCarousel();
+            else if (m_targetAnimState == 3 && m_animState == 2)
+                m_pEyeColours->EnableCarousel();
+            else if (m_targetAnimState == 6 && m_animState == 5)
+                m_pSkinColours->EnableCarousel();
+        }
     }
     scene->AddEventCallback(0x12c, this, &CustomizationState::HandleAnimTransitions, nullptr);
     scene->AddEventCallback(0x12f, this, &CustomizationState::UpdateCurrentAnim, nullptr);
@@ -918,7 +928,7 @@ void CustomizationState::OnCardDestroyed(blEvent* event)
     }
 }
 
-// 002196bc: the first half of a card flip (squash to 0.1 wide); the card is the user data.
+// 002196bc: the first half of a card flip (squash to 0.025 wide); the card is the user data.
 void CustomizationState::FlipCard_First(blEvent* event)
 {
     blSceneObject* card = (blSceneObject*)event->m_pUserData;
@@ -933,7 +943,7 @@ void CustomizationState::FlipCard_First(blEvent* event)
     }
     blSingleton<blTweener>::Instance()
         ->AddTween(card, 100, (blTweener::ETweenProgress_Style)0)
-        ->TweenScaleX(0.1f)
+        ->TweenScaleX(0.025f)
         ->WithCallback(this, &CustomizationState::FlipCard_Second, card);
 }
 

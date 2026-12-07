@@ -20,3 +20,8 @@ bool PortConfig_Facebook()
 {
     return false;
 }
+
+bool PortConfig_MoreGames()
+{
+    return false;
+}

@@ -419,7 +419,7 @@ void TaskUIManager::OnCloseTask(blEvent* event)
     if (bar == nullptr || bar->GetBl2DInfo()->animation == 0)
         return;
     bar->RemoveEventCallback(kBlEventTouchDown, this, &TaskUIManager::OnProgressTask);
-    bar->RemoveEventCallback(kBlEventTouchDown, this, &TaskUIManager::OnProgressTask);
+    bar->RemoveEventCallback(kBlEventTouchDown, this, &TaskUIManager::OnOpenTask);
     bar->SetAnimState(blSceneObject::kBl2DAnimState1, BlHash("tab ambient"), 0);
     bar->QueueAnimation(BlHash("stretch reverse right"), 0.0f, 1, blSceneObject::kBl2DAnimState0, (u32)-1);
     bar->ShowBl2DSprite(BlHash("generic_btn"), 0);
