@@ -1,5 +1,5 @@
 # game files (never commit)
-game
+/game
 *.apk
 *.blpk
 
@@ -19,6 +19,7 @@ __pycache__/
 
 # build output
 build/
+build-*/
 
 # clangd index
 .cache/
