@@ -444,7 +444,8 @@ void Request(const char* host, int method, const char* resource, const std::stri
         reply = L_Reply(200, "OK", L_Summaries(body));
         return;
     }
-    std::fprintf(stderr, "server: no route for %s %s%s (%zu byte body)\n", methodName, host, resource, body.size());
+    std::fprintf(stderr, "server: no route for %s %s%s (%u byte body)\n", methodName, host, resource,
+        static_cast<unsigned>(body.size()));
     reply = L_Reply(404, "Not Found", "{}");
 }
 

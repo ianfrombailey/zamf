@@ -23,6 +23,8 @@ void Destroy();
 void TouchDown(float x, float y);
 void TouchMove(float x, float y);
 void TouchUp(float x, float y);
+// the game's layout (1280 or 768 units across the tighter side, y up) to surface pixels.
+void LayoutToSurface(float layoutX, float layoutY, float& x, float& y);
 // android key codes go to the game as AndroidEvent (4 is back).
 void Key(int androidKeyCode);
 

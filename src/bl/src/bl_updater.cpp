@@ -51,10 +51,10 @@ struct SUpdater {
     void* downloader; // 0x254
     BlUpdaterNeededFunc neededCallback; // 0x258
     void* neededContext; // 0x25c
+    int checking; // port: a check is queued or its reply is being read on the web thread
 };
 CHECK_OFFSET(SUpdater, json, 0x48);
 CHECK_OFFSET(SUpdater, downloader, 0x254);
-CHECK_SIZE(SUpdater, 0x260);
 
 // 00142ca0: the asset list is allocated for maxAssets but its limit is set to maxDelayed, as in the original.
 void* BlUpdater_Create(void* web, void* downloader, u32 maxAssets, u32 maxDelayed, const char* directory)
@@ -269,7 +269,7 @@ static bool L_IsOtherLanguage(char* name, const char* language)
 
 // 00143368: the check reply. lists the changed assets and the delayed packs; the json stays alive for their names.
 // 00143b1c is its shared epilogue.
-static void L_OnCheckDone(blHttpResponseInfo& info, blWebRequestUserData* userData)
+static void L_ReadCheck(blHttpResponseInfo& info, blWebRequestUserData* userData)
 {
     char path[0x204];
     char name[0x204];
@@ -394,12 +394,20 @@ static void L_OnCheckDone(blHttpResponseInfo& info, blWebRequestUserData* userDa
         updater->checkCallback(1, updater->assetCount, updater->checkContext, title, message, appData);
 }
 
-// 00143b50
+static void L_OnCheckDone(blHttpResponseInfo& info, blWebRequestUserData* userData)
+{
+    L_ReadCheck(info, userData);
+    __atomic_store_n(&static_cast<SUpdater*>(userData->values[8])->checking, 0, __ATOMIC_RELEASE);
+}
+
+// 00143b50: port: fails while a check runs (the caller tries again), which would free the json that check reads.
 int BlUpdater_Check(void* handle, const char* url, BlUpdaterCheckFunc callback, void* context, void* mutex)
 {
     SUpdater* updater = static_cast<SUpdater*>(handle);
     blWebRequestUserData userData;
     if (updater == nullptr)
+        return 0;
+    if (__atomic_load_n(&updater->checking, __ATOMIC_ACQUIRE) != 0)
         return 0;
     updater->totalBytes = 0;
     updater->doneBytes = 0;
@@ -412,8 +420,12 @@ int BlUpdater_Check(void* handle, const char* url, BlUpdaterCheckFunc callback, 
         json_delete(updater->json);
         updater->json = nullptr;
     }
-    return BlWebRESTRequest(updater->web, mutex, url, kBlWebRequestGet, nullptr, 0, L_OnCheckDone, userData, nullptr,
-                            nullptr, nullptr);
+    __atomic_store_n(&updater->checking, 1, __ATOMIC_RELEASE);
+    int queued = BlWebRESTRequest(updater->web, mutex, url, kBlWebRequestGet, nullptr, 0, L_OnCheckDone, userData,
+                                  nullptr, nullptr, nullptr);
+    if (queued == 0)
+        __atomic_store_n(&updater->checking, 0, __ATOMIC_RELEASE);
+    return queued;
 }
 
 // 00143c1c

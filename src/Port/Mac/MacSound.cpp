@@ -60,8 +60,9 @@ AudioStreamBasicDescription L_Format()
 
 }
 
-bool Decode(int fd, int64_t offset, int64_t length, std::vector<int16_t>& samples)
+bool Decode(int fd, int64_t offset, int64_t length, const std::shared_ptr<Sound>& sound)
 {
+    std::vector<int16_t>& samples = sound->samples;
     Source source = {fd, offset, length};
     AudioFileID file = nullptr;
     if (AudioFileOpenWithCallbacks(&source, L_Read, nullptr, L_Size, nullptr, 0, &file) != noErr)
@@ -92,6 +93,7 @@ bool Decode(int fd, int64_t offset, int64_t length, std::vector<int16_t>& sample
     }
     ExtAudioFileDispose(ext);
     AudioFileClose(file);
+    sound->ready = samples.size() / 2;
     return ok;
 }
 

@@ -11,8 +11,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
-#include <sys/stat.h>
-#include <tuple>
+#include <string>
 #include <unistd.h>
 #include <vector>
 
@@ -24,7 +23,7 @@ const SLInterfaceID SL_IID_VOLUME = &s_ids[3];
 
 namespace {
 
-using Samples = std::shared_ptr<const std::vector<int16_t>>;
+using Samples = std::shared_ptr<port::sound::Sound>;
 
 struct Player;
 
@@ -53,8 +52,8 @@ std::vector<Player*> s_players;
 std::vector<Player*> s_ended; // players that reached their end, for PumpSound
 bool s_outputStarted;
 
-// decoded files by (device, inode, size, offset); sounds are replayed often.
-std::map<std::tuple<int64_t, int64_t, int64_t, int64_t>, Samples> s_cache;
+// decoded files by asset and offset; sounds are replayed often.
+std::map<std::pair<std::string, int64_t>, Samples> s_cache;
 
 Object* L_Object(SLObjectItf self)
 {
@@ -81,7 +80,8 @@ void L_Mix(int16_t* out, int frames)
         for (Player* player : s_players) {
             if (player->state != SL_PLAYSTATE_PLAYING || player->atEnd || !player->samples)
                 continue;
-            const std::vector<int16_t>& data = *player->samples;
+            const std::vector<int16_t>& data = player->samples->samples;
+            size_t ready = player->samples->ready.load(std::memory_order_acquire);
             size_t total = data.size() / 2;
             if (total == 0) {
                 player->atEnd = true;
@@ -97,6 +97,8 @@ void L_Mix(int16_t* out, int frames)
                     }
                     player->frame = 0;
                 }
+                if (player->frame >= ready)
+                    break; // still being decoded
                 sum[static_cast<size_t>(i) * 2] += data[player->frame * 2];
                 sum[static_cast<size_t>(i) * 2 + 1] += data[player->frame * 2 + 1];
                 player->frame++;
@@ -208,7 +210,7 @@ SLresult L_GetPlayState(SLPlayItf self, SLuint32* state)
 SLresult L_GetDuration(SLPlayItf self, SLmillisecond* msec)
 {
     Player* player = L_Player(self);
-    *msec = player->samples ? static_cast<SLmillisecond>(player->samples->size() / 2 * 1000 / port::sound::kOutputRate)
+    *msec = player->samples ? static_cast<SLmillisecond>(player->samples->samples.size() / 2 * 1000 / port::sound::kOutputRate)
                             : SL_TIME_UNKNOWN;
     return SL_RESULT_SUCCESS;
 }
@@ -270,17 +272,15 @@ const SLSeekItf_ s_seekItf = {L_SetPosition, L_SetLoop, L_GetLoop};
 
 Samples L_Load(int fd, int64_t offset, int64_t length)
 {
-    struct stat info;
-    bool cacheable = fstat(fd, &info) == 0 && info.st_ino != 0;
-    auto key = std::make_tuple(static_cast<int64_t>(info.st_dev), static_cast<int64_t>(info.st_ino),
-        static_cast<int64_t>(info.st_size), offset);
+    auto key = std::make_pair(port::sound::DescriptorAsset(fd), offset);
+    bool cacheable = !key.first.empty();
     if (cacheable) {
         auto it = s_cache.find(key);
         if (it != s_cache.end())
             return it->second;
     }
-    auto samples = std::make_shared<std::vector<int16_t>>();
-    if (!port::sound::Decode(fd, offset, length, *samples))
+    auto samples = std::make_shared<port::sound::Sound>();
+    if (!port::sound::Decode(fd, offset, length, samples))
         return nullptr;
     if (cacheable)
         s_cache[key] = samples;

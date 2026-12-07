@@ -25,8 +25,12 @@ using f64 = double;
 // marks a platform call the host does not implement yet. the address is the function in the native library.
 #define NOT_PORTED(address) ::NotPorted(address, __func__)
 
-// checks a member's offset against the arm build. only on 32-bit hosts, where pointers have the arm size.
+// checks a member's offset and a class size against the arm build. only on android: the ports' callback wrapper is larger.
+#ifdef __ANDROID__
 #define CHECK_OFFSET(type, member, offset) \
-    static_assert(sizeof(void*) != 4 || offsetof(type, member) == (offset), #type "::" #member " offset")
-// checks a class size against the arm build, on 32-bit hosts only.
-#define CHECK_SIZE(type, size) static_assert(sizeof(void*) != 4 || sizeof(type) == (size), #type " size")
+    static_assert(offsetof(type, member) == (offset), #type "::" #member " offset")
+#define CHECK_SIZE(type, size) static_assert(sizeof(type) == (size), #type " size")
+#else
+#define CHECK_OFFSET(type, member, offset) static_assert(true)
+#define CHECK_SIZE(type, size) static_assert(true)
+#endif

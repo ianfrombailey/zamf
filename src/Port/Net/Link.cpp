@@ -8,9 +8,11 @@
 #include "PortSocial.h"
 
 #include <cstdio>
+#include <chrono>
 #include <cstdlib>
 #include <map>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace port::net {
@@ -104,8 +106,8 @@ void L_Exchange(int socket)
     }
     if (L_SendFrame(socket, L_Acks(received)) && L_ReceiveFrame(socket, text))
         social::Delivered(peer.account, L_ParseAcks(text));
-    std::fprintf(stderr, "link: exchanged with %s (%zu sent, %zu received)\n", peer.name.c_str(), outgoing.size(),
-        received.size());
+    std::fprintf(stderr, "link: exchanged with %s (%u sent, %u received)\n", peer.name.c_str(),
+        static_cast<unsigned>(outgoing.size()), static_cast<unsigned>(received.size()));
     Close(socket);
 }
 
@@ -132,10 +134,28 @@ void L_OnHello(const std::string& hello, const Address& from)
         L_Exchange(socket);
 }
 
+bool L_Open()
+{
+    s_udp = UdpOpen(kHelloPort);
+    s_listen = TcpListen(s_tcpPort);
+    return s_udp >= 0 && s_listen >= 0;
+}
+
 void L_Run()
 {
     uint64_t lastHello = 0;
+    bool open = L_Open();
+    if (!open)
+        std::fprintf(stderr, "link: no local network\n");
     for (;;) {
+        // the network was not there yet, or the sockets were lost to the vita's sleep
+        if (!open) {
+            Close(s_udp);
+            Close(s_listen);
+            std::this_thread::sleep_for(std::chrono::seconds(3));
+            open = L_Open();
+            continue;
+        }
         uint64_t now = NowMs();
         if (now - lastHello >= kHelloIntervalMs) {
             lastHello = now;
@@ -147,6 +167,7 @@ void L_Run()
         char buffer[256];
         Address from;
         int got = UdpReceive(s_udp, buffer, sizeof(buffer) - 1, from, 100);
+        open = got >= 0;
         if (got > 0)
             L_OnHello(std::string(buffer, static_cast<size_t>(got)), from);
         int socket = TcpAccept(s_listen, 100, from);
@@ -163,12 +184,6 @@ void Start()
     if (s_started || std::getenv("ZAMF_NO_LAN") != nullptr)
         return;
     s_started = true;
-    s_udp = UdpOpen(kHelloPort);
-    s_listen = TcpListen(s_tcpPort);
-    if (s_udp < 0 || s_listen < 0) {
-        std::fprintf(stderr, "link: no local network\n");
-        return;
-    }
     StartThread(L_Run);
 }
 

@@ -1,4 +1,5 @@
 #include "bl_rendermanager.h"
+#include "PortPad.h"
 
 #include "bl_batch2dloader.h"
 #include "bl_material.h"
@@ -580,6 +581,7 @@ static u32 L_RenderingBl2DCb(void* userData, const bl2DScene* scene, void* rende
     rect = blRect_CalcBoundingRect(rect, transform);
     if (replacement != nullptr)
         rect = BlRect_Move(rect, replacement->GetBoundsOffset());
+    PortPad_SpriteDrawn(object, sprite.id, rect); // port
 
     int check = 1;
     blSceneObject* downTarget = blEventManager::Instance()->GetActiveDownTarget();

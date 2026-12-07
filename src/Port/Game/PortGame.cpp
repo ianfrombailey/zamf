@@ -1,5 +1,6 @@
 #include "PortGame.h"
 #include "PortDev.h"
+#include "PortPad.h"
 #include "HostJni.h"
 #include "PortApp.h"
 #include "PortNet.h"
@@ -109,7 +110,7 @@ void L_ScriptedTaps()
     };
     static Gesture s_active;
     static bool s_busy;
-    float scale = std::min(s_width / 1280.0f, s_height / 768.0f);
+    float scale = std::max(s_width / 1280.0f, s_height / 768.0f);
     if (s_busy) {
         unsigned step = s_frame - s_active.start;
         float t = std::min(1.0f, static_cast<float>(step) / static_cast<float>(s_active.length));
@@ -251,6 +252,7 @@ void Frame()
         }
         }
     }
+    PortPad_Frame();
     LocalFrame frame;
     Java_com_glu_blammo_BlammoRenderer_AppUpdate(env, s_renderer);
     Java_com_glu_blammo_BlammoRenderer_AppRender(env, s_renderer);
@@ -298,6 +300,13 @@ void TouchUp(float x, float y)
     bool wasSwipe = std::fabs(s_initialX - x) > 15.0f || std::fabs(s_initialY - y) > 15.0f;
     bool wasTap = L_NowMs() - s_downTime <= kMaxMsForTouch && !wasSwipe;
     s_pending.push_back({TouchType::Up, x, y, wasTap ? 1 : 0});
+}
+
+void LayoutToSurface(float layoutX, float layoutY, float& x, float& y)
+{
+    float scale = std::max(s_width / 1280.0f, s_height / 768.0f);
+    x = layoutX * scale;
+    y = s_height - layoutY * scale;
 }
 
 void Key(int androidKeyCode)

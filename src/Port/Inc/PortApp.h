@@ -29,6 +29,10 @@ void KeyboardType(const std::string& text);
 void KeyboardBackspace();
 void KeyboardEnter();
 bool KeyboardActive();
+// for a platform keyboard that edits the whole text: the text so far, its longest length, and the edited text.
+std::string KeyboardText();
+int KeyboardMaxLength();
+void KeyboardReplace(const std::string& text);
 
 // runs the game's pending audio callbacks on the game thread.
 void PumpSound();

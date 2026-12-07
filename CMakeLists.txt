@@ -11,11 +11,23 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
     # arm's char is unsigned; the host must match
     add_compile_options(-funsigned-char)
 endif()
+if(VITA)
+    # the decomp puns between types, and gcc drops stores made before an object's lifetime starts
+    add_compile_options(-fno-strict-aliasing -fno-lifetime-dse -fno-delete-null-pointer-checks -fno-math-errno)
+    # enums are ints in the android abi; this compiler makes them as small as they fit
+    add_compile_options(-fno-short-enums)
+    add_link_options(-Wl,--no-enum-size-warning)
+    # newlib declares its bsd and posix functions only with this
+    add_compile_definitions(_GNU_SOURCE)
+endif()
 
 add_subdirectory(src/Common)
 add_subdirectory(src/Android)
 add_subdirectory(src/libjson)
-add_subdirectory(src/runtime)
+# the decompiled runtime library is not linked into the game
+if(NOT VITA)
+    add_subdirectory(src/runtime)
+endif()
 add_subdirectory(src/bl)
 add_subdirectory(src/game)
 add_subdirectory(src/Port)

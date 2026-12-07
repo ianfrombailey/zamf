@@ -1,4 +1,4 @@
-// the link's socket backend over posix sockets (mac).
+// the link's socket backend over posix sockets (mac, and the vita through newlib).
 #include "PortNet.h"
 
 #include <arpa/inet.h>
@@ -24,8 +24,10 @@ bool L_Wait(int handle, short events, int timeoutMs)
 
 void L_NoSigPipe(int handle)
 {
+#ifdef SO_NOSIGPIPE // the vita has no signals to stop
     int on = 1;
     setsockopt(handle, SOL_SOCKET, SO_NOSIGPIPE, &on, sizeof(on));
+#endif
 }
 
 }
@@ -62,7 +64,11 @@ bool UdpBroadcast(int handle, uint16_t port, const void* data, size_t size)
 
 int UdpReceive(int handle, void* buffer, size_t size, Address& from, int timeoutMs)
 {
-    if (!L_Wait(handle, POLLIN, timeoutMs))
+    pollfd fd = {handle, POLLIN, 0};
+    int ready = poll(&fd, 1, timeoutMs);
+    if (ready < 0 || (fd.revents & (POLLERR | POLLNVAL)) != 0)
+        return -1;
+    if (ready == 0 || (fd.revents & POLLIN) == 0)
         return 0;
     sockaddr_in address = {};
     socklen_t length = sizeof(address);

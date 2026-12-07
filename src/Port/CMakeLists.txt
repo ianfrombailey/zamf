@@ -10,6 +10,7 @@ add_library(Port STATIC
     Game/PortGame.cpp
     Game/PortConfig.cpp
     Game/PortDev.cpp
+    Game/PortPad.cpp
     Server/PortServer.cpp
     Social/Social.cpp
     Net/Link.cpp
@@ -17,7 +18,7 @@ add_library(Port STATIC
 target_include_directories(Port PUBLIC Inc)
 find_package(ZLIB REQUIRED)
 target_link_libraries(Port PUBLIC Common Android Libjson ZLIB::ZLIB)
-# PortDev.cpp reads game headers
+# PortDev.cpp and PortPad.cpp read game headers
 target_link_libraries(Port PRIVATE Game)
 
 if(APPLE)
@@ -31,4 +32,22 @@ if(APPLE)
     target_link_libraries(PortMac PUBLIC Port "-framework Cocoa" "-framework OpenGL" "-framework AudioToolbox")
     target_compile_definitions(PortMac PRIVATE GL_SILENCE_DEPRECATION ZAMF_DEV_ASSETS="${CMAKE_SOURCE_DIR}/game/assets")
     target_compile_options(PortMac PRIVATE $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>)
+endif()
+
+if(VITA)
+    add_library(PortVita STATIC
+        Vita/VitaApp.cpp
+        Vita/VitaFriends.cpp
+        Vita/VitaGles.cpp
+        Vita/VitaInput.cpp
+        Vita/VitaLog.cpp
+        Vita/VitaPointer.cpp
+        Vita/VitaSound.cpp
+        Audio/Mp3.cpp
+        Net/Posix.cpp
+    )
+    target_include_directories(PortVita PRIVATE Audio)
+    target_link_libraries(PortVita PUBLIC Port)
+    # the sdk's own structs are built with short enums
+    target_compile_options(PortVita PRIVATE -fshort-enums)
 endif()

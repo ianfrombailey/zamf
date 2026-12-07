@@ -127,6 +127,25 @@ bool KeyboardActive()
     return s_keyboard.showing;
 }
 
+std::string KeyboardText()
+{
+    return s_keyboard.text;
+}
+
+int KeyboardMaxLength()
+{
+    return s_keyboard.maxLen;
+}
+
+void KeyboardReplace(const std::string& text)
+{
+    s_keyboard.text.clear();
+    if (text.empty())
+        L_KeyboardChanged();
+    else
+        KeyboardType(text);
+}
+
 }
 
 PORT_JAVA_METHOD(kRenderer, "swapBuffer", "()V")

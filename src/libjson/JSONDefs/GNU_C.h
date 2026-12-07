@@ -21,7 +21,8 @@
 	   #define json_hot __attribute__ ((hot))
 	   #define json_cold __attribute__ ((cold))
 	   #define json_pure json_nothrow __attribute__ ((pure, hot))
-	   #define json_malloc_attr json_nothrow __attribute__ ((malloc, hot))
+	   // port: without malloc, which is also put on json_realloc and lets gcc drop what the old block held
+	   #define json_malloc_attr json_nothrow __attribute__ ((hot))
 
 	   /* Can do priorities */
 	   #if (JSON_WRITE_PRIORITY == HIGH)
