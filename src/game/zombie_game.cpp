@@ -1,4 +1,5 @@
 #include "zombie_game.h"
+#include "PortFrame.h"
 #include <cstdio>
 
 #include "PortConfig.h"
@@ -696,8 +697,11 @@ void ZombieGame::Update(const blVec3& a)
     // every frame counts as 33 ms.
     u32 elapsed = 33;
     m_a80 = BlGetTimeInMs(1);
-    REAL_UpdateTime = (f32)((f64)REAL_UpdateTime + (f64)elapsed * 0.001);
-    ZAMF_UpdateTime = (f32)((f64)ZAMF_UpdateTime + (f64)elapsed * 0.001 * (f64)ZAMF_UpdateTimeModifier);
+    const bool tick = PortFrame_Tick(); // port: what counts frames runs on ticks only
+    if (tick) {
+        REAL_UpdateTime = (f32)((f64)REAL_UpdateTime + (f64)elapsed * 0.001);
+        ZAMF_UpdateTime = (f32)((f64)ZAMF_UpdateTime + (f64)elapsed * 0.001 * (f64)ZAMF_UpdateTimeModifier);
+    }
     if ((f64)REAL_UpdateTime > 0.1)
         REAL_UpdateTime = 0.034f;
     if ((f64)ZAMF_UpdateTime > 0.1)
@@ -755,17 +759,19 @@ void ZombieGame::Update(const blVec3& a)
     blChartboost_HasMoreApps();
     blSingleton<blPopup>::Instance()->Update();
     blSingleton<blObjectManager>::Instance()->Update();
-    blSingleton<blStateManager>::Instance()->Update();
+    if (tick)
+        blSingleton<blStateManager>::Instance()->Update();
     blSingleton<blTweener>::Instance()->Update();
     blSingleton<EpisodeManager>::Instance()->Update();
-    blSingleton<blHudManager>::Instance()->Update();
+    if (tick)
+        blSingleton<blHudManager>::Instance()->Update();
     blCarousel::UpdateCarousels();
     blSingleton<LootManager>::Instance()->Update();
     blSingleton<AchievementManager>::Instance()->Update();
-    blSingleton<blEmitterManager>::Instance()->Update((f32)elapsed);
+    blSingleton<blEmitterManager>::Instance()->Update((f32)elapsed * PortFrame_Scale());
     blSingleton<blSoundManager>::Instance()->Update();
-    if (((ZombieGame*)GetApp())->HasEnteredGameplay() ||
-        blSingleton<EpisodeManager>::Instance()->GetIsFirstTimeLaunch(1)) {
+    if (tick && (((ZombieGame*)GetApp())->HasEnteredGameplay() ||
+        blSingleton<EpisodeManager>::Instance()->GetIsFirstTimeLaunch(1))) {
         DefaultHud* defaultHud = (DefaultHud*)blSingleton<blHudManager>::Instance()->GetHUD(kZAMF_DefaultHud);
         if (defaultHud != nullptr)
             defaultHud->UpdateEnergyTimer((f32)elapsed);
@@ -776,7 +782,8 @@ void ZombieGame::Update(const blVec3& a)
         if (promoHud != nullptr)
             promoHud->UpdatePromoTimer((f32)elapsed);
     }
-    BlCooldownManager_Update(m_pCooldownManager, (f32)elapsed);
+    if (tick)
+        BlCooldownManager_Update(m_pCooldownManager, (f32)elapsed);
     m_pKeyboardText->SetText(blSingleton<blKeyboardManager>::Instance()->GetCurrentKeyboardText(), 0x100, __FILE__,
         __LINE__);
     blSingleton<blNetworkManager>::Instance()->UnlockUpdateMutex();
@@ -787,9 +794,9 @@ void ZombieGame::Render()
 {
     blSingleton<blRenderManager>::Instance()->Render();
     // each frame uses up 33 ms of the clocks.
-    if ((f64)ZAMF_UpdateTime > 0.033)
+    if (PortFrame_Tick() && (f64)ZAMF_UpdateTime > 0.033)
         ZAMF_UpdateTime = (f32)((f64)ZAMF_UpdateTime - 0.033);
-    if ((f64)REAL_UpdateTime > 0.033)
+    if (PortFrame_Tick() && (f64)REAL_UpdateTime > 0.033)
         REAL_UpdateTime = (f32)((f64)REAL_UpdateTime - 0.033);
     if (InGameplayState())
         blSingleton<ZFTaskManager>::Instance()->Render();

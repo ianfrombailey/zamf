@@ -1,4 +1,5 @@
 #include "bl_sceneobject.h"
+#include "PortFrame.h"
 
 #include "bl_app.h"
 #include "bl_buffermanager.h"
@@ -1420,6 +1421,10 @@ extern f32 REAL_UpdateTime;
 void blSceneObject::UpdateAnimation(blMat2x3 transform)
 {
     SBl2DInfo* info = static_cast<SBl2DInfo*>(m_pInfo);
+    if (!PortFrame_Tick()) { // port: between ticks the frame only moves with its object
+        Bl2DScene_UpdateAnimation(info->pScene, info->animation, info->frame, &transform);
+        return;
+    }
     if (m_animationQueue.GetNumItems() != 0) {
         SAnimationQueueInfo queued = *m_animationQueue.Peek();
         u32 frames = Bl2DScene_GetAnimationFrameCountByIndex(info->pScene, info->animation);

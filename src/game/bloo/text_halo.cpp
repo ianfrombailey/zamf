@@ -1,4 +1,5 @@
 #include "text_halo.h"
+#include "PortFrame.h"
 
 #include "bl_colour.h"
 #include "bl_fontrenderer.h"
@@ -74,7 +75,7 @@ void TextHalo_Update(STextHalo* halo, const blVec2& origin)
 {
     halo->origin = origin;
     for (u32 i = 0; i < halo->count; i++)
-        halo->elems[i].time = halo->elems[i].time + 0.033333335f;
+        halo->elems[i].time = halo->elems[i].time + 0.033333335f * PortFrame_Scale();
     for (u32 i = halo->count; i != 0;) {
         i--;
         if (halo->elems[i].time >= 1.0f)

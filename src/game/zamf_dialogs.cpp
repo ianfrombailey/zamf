@@ -268,7 +268,7 @@ void ZamfDialogs::ShowNotEnoughDialog(u32 type, u32 amount)
         name = L_GetEnergyName();
         popupType = (blPopup::EPopUpType)0xd;
     }
-    // any other type (OnResetStats passes 4) leaves the name null and the rest unset, as in the original.
+    // any other type leaves the name null and the rest unset, as in the original.
     BlStrCat(title, name, sizeof(title));
     BlStrPrintf(__FILE__, __LINE__, message, sizeof(message), format, name, amount - have);
     GetApp();
@@ -532,7 +532,7 @@ void ZamfDialogs::OnResetStats(blEvent* event)
     DPlayer* player = blSingleton<EpisodeManager>::Instance()->GetPlayer();
     CharacterBase* character = player->As<CharacterBase>(nullptr);
     if (player->Spend(0, 1) == 4) {
-        blSingleton<ZamfDialogs>::Instance()->ShowNotEnoughDialog(4, 1);
+        blSingleton<ZamfDialogs>::Instance()->ShowNotEnoughDialog(0, 1); // port: gold; the original's 4 crashes
         return;
     }
     CommitStatPoints(event);

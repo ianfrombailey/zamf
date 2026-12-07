@@ -1,4 +1,5 @@
 #include "episode_manager.h"
+#include "PortFrame.h"
 #include "bl_func.h"
 #include "state_cutscene.h"
 #include "bl_resourcemgr.h"
@@ -95,6 +96,7 @@ EpisodeManager::EpisodeManager()
     m_movePointSwapCount = 0;
     m_playerSwapPet = 0;
     m_pCurrentScene = nullptr;
+    m_pCurrentLocationData = nullptr; // port: EnterLocation frees the last one
     m_unknown71714 = 0xffffffff;
     m_currentLocation = 0;
     m_inBetweenScenes = 1;
@@ -3624,10 +3626,10 @@ void EpisodeManager::Update()
     // the scene's scroll momentum
     if (m_pCurrentScene != nullptr && m_scrolling != 0 && m_touching == 0 && m_pLockOnObject == nullptr) {
         if (m_scrollVelocity > 0.0f)
-            m_scrollVelocity = BlMax(m_scrollVelocity - 5.0f, 0.0f);
+            m_scrollVelocity = BlMax(m_scrollVelocity - 5.0f * PortFrame_Scale(), 0.0f);
         else
-            m_scrollVelocity = BlMin(m_scrollVelocity + 5.0f, 0.0f);
-        f32 x = m_pCurrentScene->GetPosition().x + m_scrollVelocity;
+            m_scrollVelocity = BlMin(m_scrollVelocity + 5.0f * PortFrame_Scale(), 0.0f);
+        f32 x = m_pCurrentScene->GetPosition().x + m_scrollVelocity * PortFrame_Scale();
         if (m_maxScroll < x) {
             x = m_maxScroll;
             m_scrollVelocity = 0.0f;
@@ -3637,7 +3639,7 @@ void EpisodeManager::Update()
         }
         m_pCurrentScene->SetX(x);
         blVec2 offset = {0.0f, 0.0f};
-        offset.x = m_scrollVelocity;
+        offset.x = m_scrollVelocity * PortFrame_Scale();
         blSingleton<blEmitterManager>::Instance()->TranslationTest(offset);
         if (m_scrollVelocity == 0.0f)
             m_scrolling = 0;
@@ -3666,7 +3668,7 @@ void EpisodeManager::Update()
     }
 
     // the shake started by Shake: right, left, left, right, smaller each round
-    if (m_pCurrentScene != nullptr && m_shaking != 0) {
+    if (PortFrame_Tick() && m_pCurrentScene != nullptr && m_shaking != 0) {
         blVec2 position = m_pCurrentScene->blGameObject::GetPosition();
         if (m_shakeAmount <= s_shakeMin) {
             m_shaking = 0;
@@ -3693,7 +3695,8 @@ void EpisodeManager::Update()
             m_pCurrentScene->SetPosition(position);
         }
     }
-    m_pQuests->Update();
+    if (PortFrame_Tick())
+        m_pQuests->Update();
     if (m_refreshNPCsNextFrame != 0 && CanHandleMessage()) {
         RefreshNPCs();
         m_refreshNPCsNextFrame = 0;
@@ -4199,7 +4202,7 @@ void EpisodeManager::TouchScene(blEvent* event)
             blVec2 offset = {0.0f, 0.0f};
             offset.x = moved;
             blSingleton<blEmitterManager>::Instance()->TranslationTest(offset);
-            m_scrollVelocity = m_scrollVelocity * 0.72f + 0.42f * delta;
+            m_scrollVelocity = m_scrollVelocity * 0.72f + 0.42f * delta / PortFrame_Scale();
             if (m_scrollVelocity > static_cast<f32>(120))
                 m_scrollVelocity = static_cast<f32>(120);
             else if (m_scrollVelocity < static_cast<f32>(-120))

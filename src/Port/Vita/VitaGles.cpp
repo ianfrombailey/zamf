@@ -4,6 +4,8 @@
 
 #include <vitaGL.h>
 
+#include <psp2/kernel/processmgr.h>
+
 #include <cstdlib>
 #include <cstring>
 #include <vector>
@@ -42,6 +44,17 @@ extern "C" void __wrap_glTexSubImage2D(GLenum target, GLint level, GLint x, GLin
     for (size_t i = 0; i < static_cast<size_t>(height); i++)
         memcpy(&s_packed[i * row], static_cast<const unsigned char*>(pixels) + i * padded, row);
     __real_glTexSubImage2D(target, level, x, y, width, height, format, type, s_packed.data());
+}
+
+extern "C" void __real_glCompileShader(GLuint shader);
+extern "C" void __wrap_glCompileShader(GLuint shader)
+{
+    unsigned long long start = sceKernelGetProcessTimeWide();
+    __real_glCompileShader(shader);
+    GLint ok = 0;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);
+    port::vita::Log("shader %u: %s in %.0f ms", static_cast<unsigned>(shader), ok != 0 ? "ready" : "FAILED",
+        (sceKernelGetProcessTimeWide() - start) / 1000.0);
 }
 
 // dev aid: ZAMF_GLLOG=<frame> logs that frame's draws.

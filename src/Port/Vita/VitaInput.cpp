@@ -26,6 +26,8 @@ const float kPadStep = 6.0f;        // pixels for one d-pad press
 const float kDragSpeed = 900.0f;
 const float kDragStart = 20.0f;     // past the 15 pixels a tap may move
 const float kHideSeconds = 4.0f;
+const unsigned kLoggedButtons = SCE_CTRL_CROSS | SCE_CTRL_CIRCLE | SCE_CTRL_SQUARE | SCE_CTRL_TRIANGLE |
+    SCE_CTRL_LTRIGGER | SCE_CTRL_RTRIGGER | SCE_CTRL_SELECT | SCE_CTRL_START;
 
 // what holds the game's one touch
 enum class Holder {
@@ -53,6 +55,8 @@ void L_Down(Holder holder, float x, float y)
     s_holder = holder;
     s_touchX = x;
     s_touchY = y;
+    static const char* const s_names[] = {"none", "finger", "cross", "drag", "icon"};
+    Log("touch: %s at %.0f, %.0f", s_names[static_cast<int>(holder)], x, y);
     game::TouchDown(x, y);
 }
 
@@ -206,6 +210,9 @@ void ReadInput(bool active)
     L_ScriptedPad(data);
     unsigned pressed = data.buttons & ~s_buttons;
     s_buttons = data.buttons;
+
+    if ((pressed & kLoggedButtons) != 0)
+        Log("buttons: 0x%04x", pressed & kLoggedButtons);
 
     float x, y;
     bool finger = L_Finger(x, y);

@@ -5,6 +5,7 @@
 
 #include <cstring>
 #include <psp2/audioout.h>
+#include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/threadmgr.h>
 #include <thread>
 #include <unistd.h>
@@ -22,8 +23,15 @@ int L_OutputThread(SceSize, void*)
 {
     static int16_t s_buffers[2][kGrain * 2];
     int side = 0;
-    for (;;) {
+    unsigned late = 0;
+    for (unsigned count = 0;; count++) {
+        unsigned long long start = sceKernelGetProcessTimeWide();
         s_mix(s_buffers[side], kGrain);
+        // a mix slower than the sound it makes is heard as a gap
+        if (sceKernelGetProcessTimeWide() - start > kGrain * 1000000ull / kOutputRate && late++ < 20)
+            vita::Log("sound: a late mix, %.1f ms", (sceKernelGetProcessTimeWide() - start) / 1000.0);
+        if (count == 0)
+            vita::Log("sound: playing");
         // blocks until the port can take more, which paces the thread
         sceAudioOutOutput(s_port, s_buffers[side]);
         side ^= 1;
@@ -64,6 +72,14 @@ bool L_DecodeWav(const std::vector<uint8_t>& file, std::vector<int16_t>& samples
                 const uint8_t* p = data + frame * frameSize + (channels == 2 ? channel : 0) * bits / 8;
                 return bits == 8 ? (p[0] - 128) * 256 : static_cast<int16_t>(p[0] | p[1] << 8);
             };
+            // nearly every file: no resampling, so no divisions
+            if (rate == kOutputRate && channels == 1 && bits == 8) {
+                samples.resize(count * 2);
+                int16_t* to = samples.data();
+                for (size_t i = 0; i < count; i++, to += 2)
+                    to[0] = to[1] = static_cast<int16_t>((data[i] - 128) * 256);
+                return true;
+            }
             size_t out = static_cast<size_t>(static_cast<uint64_t>(count) * kOutputRate / rate);
             samples.resize(out * 2);
             for (size_t i = 0; i < out; i++) {
@@ -102,6 +118,7 @@ bool L_DecodeMp3(std::vector<uint8_t>&& contents, const std::shared_ptr<Sound>& 
         sceKernelChangeThreadPriority(sceKernelGetThreadId(), 0x10000100 + 20);
         sceKernelChangeThreadCpuAffinityMask(sceKernelGetThreadId(),
             SCE_KERNEL_CPU_MASK_USER_1 | SCE_KERNEL_CPU_MASK_USER_2);
+        unsigned long long start = sceKernelGetProcessTimeWide();
         std::vector<int16_t> chunk(1152 * 2);
         size_t at = 0;
         while (size_t count = job->decoder.Read(chunk.data())) {
@@ -109,13 +126,15 @@ bool L_DecodeMp3(std::vector<uint8_t>&& contents, const std::shared_ptr<Sound>& 
             at += count;
             job->sound->ready.store(at, std::memory_order_release);
         }
+        vita::Log("sound: a %.1f s song decoded in %.1f s", static_cast<double>(at) / kOutputRate,
+            (sceKernelGetProcessTimeWide() - start) / 1000000.0);
     }).detach();
     return true;
 }
 
 }
 
-bool Decode(int fd, int64_t offset, int64_t length, const std::shared_ptr<Sound>& sound)
+static bool L_Decode(int fd, int64_t offset, int64_t length, const std::shared_ptr<Sound>& sound)
 {
     std::vector<uint8_t> file(static_cast<size_t>(length));
     size_t got = 0;
@@ -134,6 +153,15 @@ bool Decode(int fd, int64_t offset, int64_t length, const std::shared_ptr<Sound>
         return ok;
     }
     return L_DecodeMp3(std::move(file), sound);
+}
+
+bool Decode(int fd, int64_t offset, int64_t length, const std::shared_ptr<Sound>& sound)
+{
+    unsigned long long start = sceKernelGetProcessTimeWide();
+    bool ok = L_Decode(fd, offset, length, sound);
+    vita::Log("sound: %s %s in %.0f ms", DescriptorAsset(fd).c_str(), ok ? "loaded" : "FAILED",
+        (sceKernelGetProcessTimeWide() - start) / 1000.0);
+    return ok;
 }
 
 bool StartOutput(MixFunction mix)

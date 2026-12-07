@@ -1,17 +1,23 @@
 // the vita's log file, ux0:data/zamf/log.txt. the previous boot's is kept as log_prev.txt.
 #include "PortVita.h"
 
+#include <condition_variable>
 #include <cstdarg>
+#include <chrono>
 #include <cstdio>
 #include <malloc.h>
 #include <mutex>
 #include <string>
+#include <thread>
 
 #include <psp2/io/fcntl.h>
 #include <psp2/io/stat.h>
 #include <psp2/kernel/clib.h>
 #include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/sysmem.h>
+#include <psp2/kernel/threadmgr.h>
+
+#include <vitaGL.h>
 
 #include <reent.h>
 
@@ -22,30 +28,80 @@ namespace {
 const char* const kLogPath = "ux0:data/zamf/log.txt";
 const char* const kPreviousPath = "ux0:data/zamf/log_prev.txt";
 
-std::mutex s_mutex;
-SceUID s_file = -1;
-bool s_opened;
-std::string s_partial; // text written without its newline yet
+const size_t kMostPending = 1024 * 1024;
 
-// under s_mutex. one whole line, without its newline.
-void L_Line(const char* text, size_t length)
+std::mutex s_mutex;
+std::condition_variable s_changed;
+std::string s_partial; // text written without its newline yet
+std::string s_pending; // whole lines for the writer
+std::string s_last;    // the last line, to fold repeats
+unsigned s_repeats;
+bool s_writing;
+
+// the card is slow, so a thread writes; each line is on it at once, and a crash loses at most the last few.
+void L_WriterThread()
 {
-    if (!s_opened) {
-        s_opened = true;
-        sceIoMkdir("ux0:data/zamf", 0777);
-        sceIoRemove(kPreviousPath);
-        sceIoRename(kLogPath, kPreviousPath);
-        s_file = sceIoOpen(kLogPath, SCE_O_WRONLY | SCE_O_CREAT | SCE_O_TRUNC, 0666);
+    sceKernelChangeThreadCpuAffinityMask(sceKernelGetThreadId(), SCE_KERNEL_CPU_MASK_USER_1 | SCE_KERNEL_CPU_MASK_USER_2);
+    sceIoMkdir("ux0:data/zamf", 0777);
+    sceIoRemove(kPreviousPath);
+    sceIoRename(kLogPath, kPreviousPath);
+    SceUID file = sceIoOpen(kLogPath, SCE_O_WRONLY | SCE_O_CREAT | SCE_O_TRUNC, 0666);
+    std::string lines;
+    for (;;) {
+        {
+            std::unique_lock<std::mutex> lock(s_mutex);
+            s_writing = false;
+            s_changed.notify_all();
+            s_changed.wait(lock, [] { return !s_pending.empty(); });
+            lines.swap(s_pending);
+            s_writing = true;
+        }
+        for (size_t at = 0; at < lines.size();) {
+            size_t end = lines.find('\n', at) + 1;
+            sceClibPrintf("%s", lines.substr(at, end - at).c_str());
+            at = end;
+        }
+        if (file < 0 || sceIoWrite(file, lines.data(), lines.size()) < 0) {
+            // an open file does not outlive the vita's sleep
+            if (file >= 0)
+                sceIoClose(file);
+            file = sceIoOpen(kLogPath, SCE_O_WRONLY | SCE_O_CREAT | SCE_O_APPEND, 0666);
+            if (file >= 0)
+                sceIoWrite(file, lines.data(), lines.size());
+        }
+        lines.clear();
     }
+}
+
+// under s_mutex.
+void L_Queue(const std::string& text)
+{
+    static bool s_started;
+    if (!s_started) {
+        s_started = true;
+        std::thread(L_WriterThread).detach();
+    }
+    if (s_pending.size() > kMostPending)
+        return;
     unsigned long long micro = sceKernelGetProcessTimeWide();
     char stamp[32];
     snprintf(stamp, sizeof(stamp), "[%5llu.%03llu] ", micro / 1000000, micro / 1000 % 1000);
-    std::string line = stamp;
-    line.append(text, length);
-    line += '\n';
-    sceClibPrintf("%s", line.c_str());
-    if (s_file >= 0)
-        sceIoWrite(s_file, line.data(), line.size());
+    s_pending += stamp + text + '\n';
+    s_changed.notify_all();
+}
+
+// under s_mutex. one whole line.
+void L_Line(const std::string& text)
+{
+    if (text == s_last) {
+        s_repeats++;
+        return;
+    }
+    if (s_repeats != 0)
+        L_Queue("(the last line " + std::to_string(s_repeats) + " more times)");
+    s_repeats = 0;
+    s_last = text;
+    L_Queue(text);
 }
 
 void L_Text(const char* text, size_t length)
@@ -56,7 +112,7 @@ void L_Text(const char* text, size_t length)
     while ((end = s_partial.find('\n')) != std::string::npos) {
         std::string line = s_partial.substr(0, end);
         s_partial.erase(0, end + 1);
-        L_Line(line.data(), line.size());
+        L_Line(line);
     }
 }
 
@@ -101,15 +157,25 @@ void Log(const char* format, ...)
     L_Text(line.data(), line.size());
 }
 
-void LogMemory(const char* when)
+void FlushLog()
+{
+    std::unique_lock<std::mutex> lock(s_mutex);
+    s_changed.wait_for(lock, std::chrono::seconds(2), [] { return s_pending.empty() && !s_writing; });
+}
+
+void LogMemory(const char* when, bool graphics)
 {
     SceKernelFreeMemorySizeInfo info = {};
     info.size = sizeof(info);
     sceKernelGetFreeMemorySize(&info);
     struct mallinfo heap = mallinfo();
-    Log("memory (%s): free main %d KB, cdram %d KB, phycont %d KB; heap %u KB used of %u KB", when,
-        info.size_user / 1024, info.size_cdram / 1024, info.size_phycont / 1024,
-        static_cast<unsigned>(heap.uordblks) / 1024, _newlib_heap_size_user / 1024);
+    Log("memory (%s): heap %u KB used, %u KB taken of %u KB; system free: main %d KB, cdram %d KB, phycont %d KB", when,
+        static_cast<unsigned>(heap.uordblks) / 1024, static_cast<unsigned>(heap.arena) / 1024,
+        _newlib_heap_size_user / 1024, info.size_user / 1024, info.size_cdram / 1024, info.size_phycont / 1024);
+    if (graphics)
+        Log("memory (%s): vitaGL free: cdram %u KB, main %u KB, phycont %u KB", when,
+            static_cast<unsigned>(vglMemFree(VGL_MEM_VRAM) / 1024), static_cast<unsigned>(vglMemFree(VGL_MEM_RAM) / 1024),
+            static_cast<unsigned>(vglMemFree(VGL_MEM_PHYCONT) / 1024));
 }
 
 }

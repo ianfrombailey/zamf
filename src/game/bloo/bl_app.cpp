@@ -1,4 +1,5 @@
 #include "bl_app.h"
+#include "PortFrame.h"
 #include "GLES2/gl2.h"
 
 #include "bl_filemgr.h"
@@ -751,8 +752,9 @@ extern "C" JNIEXPORT void JNICALL Java_com_glu_blammo_BlammoRenderer_AppUpdate(J
     u32 now = BlGetTimeInMs(1);
     if (s_lastFrameTime == 0)
         s_lastFrameTime = now;
-    while (static_cast<f32>(now - s_lastFrameTime) < 33.333332f)
+    while (static_cast<f32>(now - s_lastFrameTime) < PortFrame_MinMs()) // port: 33.333332f in the original
         now = BlGetTimeInMs(1);
+    PortFrame_Begin(now - s_lastFrameTime);
 
     if (s_fpsStartTime + 1000 < now) {
         s_lastFPS = static_cast<f32>(s_fpsFrames) / (static_cast<f32>(now - s_fpsStartTime) * 0.001f);

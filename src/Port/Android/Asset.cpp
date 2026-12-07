@@ -61,6 +61,7 @@ AAsset* AAssetManager_open(AAssetManager* mgr, const char* filename, int mode)
 static bool L_Reopen(AAsset* asset)
 {
     FILE* file = std::fopen(asset->path.c_str(), "rb");
+    std::fprintf(stderr, "asset: %s %s\n", asset->path.c_str(), file != nullptr ? "opened again" : "could not be opened again");
     if (file == nullptr)
         return false;
     std::setvbuf(file, nullptr, _IOFBF, kReadBuffer);

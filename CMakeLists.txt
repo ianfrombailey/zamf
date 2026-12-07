@@ -19,6 +19,8 @@ if(VITA)
     add_link_options(-Wl,--no-enum-size-warning)
     # newlib declares its bsd and posix functions only with this
     add_compile_definitions(_GNU_SOURCE)
+    # line numbers for crash dumps (they stay in the elf), and source paths from the repo's root
+    add_compile_options(-g1 -ffile-prefix-map=${CMAKE_SOURCE_DIR}/=)
 endif()
 
 add_subdirectory(src/Common)

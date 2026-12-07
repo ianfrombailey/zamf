@@ -3,6 +3,7 @@
 
 #include <arpa/inet.h>
 #include <cerrno>
+#include <cstdio>
 #include <chrono>
 #include <cstring>
 #include <fcntl.h>
@@ -11,6 +12,10 @@
 #include <sys/socket.h>
 #include <thread>
 #include <unistd.h>
+
+#ifdef __vita__
+#include <psp2/net/netctl.h>
+#endif
 
 namespace port::net {
 
@@ -54,20 +59,55 @@ int UdpOpen(uint16_t port)
 
 bool UdpBroadcast(int handle, uint16_t port, const void* data, size_t size)
 {
+    uint32_t target = INADDR_BROADCAST;
+#ifdef __vita__
+    // the vita sends to its network's own broadcast address only, and a send without a network breaks the socket
+    SceNetCtlInfo ip, mask;
+    int state = 0;
+    int result = sceNetCtlInetGetState(&state);
+    bool connected = result >= 0 && state == SCE_NETCTL_STATE_CONNECTED &&
+        sceNetCtlInetGetInfo(SCE_NETCTL_INFO_GET_IP_ADDRESS, &ip) >= 0 &&
+        sceNetCtlInetGetInfo(SCE_NETCTL_INFO_GET_NETMASK, &mask) >= 0;
+    static int s_logged = -1;
+    if (s_logged != (connected ? 1 : 0)) {
+        s_logged = connected ? 1 : 0;
+        std::fprintf(stderr, "link: wi-fi %s (0x%08x, state %d)\n", connected ? "connected" : "not connected",
+            static_cast<unsigned>(result), state);
+    }
+    if (!connected)
+        return false;
+    target = ntohl(inet_addr(ip.ip_address)) | ~ntohl(inet_addr(mask.netmask));
+#endif
     sockaddr_in address = {};
     address.sin_family = AF_INET;
     address.sin_port = htons(port);
-    address.sin_addr.s_addr = htonl(INADDR_BROADCAST);
-    return sendto(handle, data, size, 0, reinterpret_cast<sockaddr*>(&address), sizeof(address)) ==
-        static_cast<ssize_t>(size);
+    address.sin_addr.s_addr = htonl(target);
+    ssize_t sent = sendto(handle, data, size, 0, reinterpret_cast<sockaddr*>(&address), sizeof(address));
+    if (sent < 0) {
+        static int s_error;
+        if (s_error != errno)
+            std::fprintf(stderr, "link: hello not sent, error %d\n", errno);
+        s_error = errno;
+    }
+    return sent == static_cast<ssize_t>(size);
 }
 
 int UdpReceive(int handle, void* buffer, size_t size, Address& from, int timeoutMs)
 {
     pollfd fd = {handle, POLLIN, 0};
     int ready = poll(&fd, 1, timeoutMs);
-    if (ready < 0 || (fd.revents & (POLLERR | POLLNVAL)) != 0)
-        return -1;
+    if (ready < 0 || (fd.revents & (POLLERR | POLLNVAL)) != 0) {
+        // an error left by a send goes once it is read; a lost socket cannot even say
+        int error = 0;
+        socklen_t length = sizeof(error);
+        bool alive = (fd.revents & POLLNVAL) == 0 && getsockopt(handle, SOL_SOCKET, SO_ERROR, &error, &length) == 0;
+        static int s_error = -1;
+        if (s_error != error)
+            std::fprintf(stderr, "link: poll %d, events 0x%x, error %d\n", ready, static_cast<unsigned>(fd.revents), error);
+        s_error = error;
+        std::this_thread::sleep_for(std::chrono::milliseconds(timeoutMs));
+        return alive ? 0 : -1;
+    }
     if (ready == 0 || (fd.revents & POLLIN) == 0)
         return 0;
     sockaddr_in address = {};

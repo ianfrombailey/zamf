@@ -1,4 +1,5 @@
 #include "bl_scrollarea.h"
+#include "PortFrame.h"
 
 #include <cstdio>
 
@@ -228,6 +229,7 @@ blVec2 BlScrollArea_GetPlateDims(blScrollArea* area, u32 plate)
 // 00132938: moves by the velocity, slows it, and springs back past the ends.
 void BlScrollArea_Update(blScrollArea* area)
 {
+    const f32 scale = PortFrame_Scale(); // port
     f32 total = 0.0f;
     bool scrolls; // computed and never read, as in the original
     if (area->variablePlates == 1) {
@@ -252,29 +254,29 @@ void BlScrollArea_Update(blScrollArea* area)
             return;
         }
         if (area->touching == 0) {
-            area->scroll = area->scroll + area->velocity;
+            area->scroll = area->scroll + area->velocity * scale;
             L_BlScrollArea_ScrollChanged(area, 0);
             if (!(area->velocity > 0.0f))
-                area->velocity = BlMin(area->velocity + 2.0f, 0.0f);
+                area->velocity = BlMin(area->velocity + 2.0f * scale, 0.0f);
             else
-                area->velocity = BlMax(area->velocity - 2.0f, 0.0f);
+                area->velocity = BlMax(area->velocity - 2.0f * scale, 0.0f);
         }
         f32 end = area->plateWidth * static_cast<f32>(area->numPlates);
         if (area->scroll > end) {
-            area->velocity = area->velocity - (area->scroll - end) * 0.02f;
+            area->velocity = area->velocity - (area->scroll - end) * 0.02f * scale;
             if (area->velocity > -9.0f)
                 area->velocity = -9.0f;
-            if (area->scroll + area->velocity <= end) {
+            if (area->scroll + area->velocity * scale <= end) {
                 area->scroll = end;
                 area->velocity = 0.0f;
             }
         }
         if (!(area->scroll < 0.0f))
             return;
-        area->velocity = area->velocity - (area->scroll - 0.0f) * 0.02f;
+        area->velocity = area->velocity - (area->scroll - 0.0f) * 0.02f * scale;
         if (area->velocity < 9.0f)
             area->velocity = 9.0f;
-        if (!(area->scroll + area->velocity >= 0.0f))
+        if (!(area->scroll + area->velocity * scale >= 0.0f))
             return;
         area->scroll = 0.0f;
         area->velocity = 0.0f;
@@ -303,7 +305,7 @@ void BlScrollArea_Update(blScrollArea* area)
     } else {
         selectedEnd = L_FloatToU32(static_cast<f32>(area->selected + 1) * area->plateHeight);
     }
-    area->scroll = area->scroll + area->velocity;
+    area->scroll = area->scroll + area->velocity * scale;
     if (area->firstVisible <= area->selected && static_cast<f32>(selectedEnd) < -area->scroll
         && static_cast<f32>(selectedEnd) + area->expandedYOffset > -area->scroll) {
         L_BlScrollArea_ScrollChanged(area, 1);
@@ -314,15 +316,15 @@ void BlScrollArea_Update(blScrollArea* area)
     }
 
     if (area->velocity > 0.0f)
-        area->velocity = BlMax(area->velocity - 2.0f, 0.0f);
+        area->velocity = BlMax(area->velocity - 2.0f * scale, 0.0f);
     else if (area->velocity < 0.0f)
-        area->velocity = BlMin(area->velocity + 2.0f, 0.0f);
+        area->velocity = BlMin(area->velocity + 2.0f * scale, 0.0f);
 
     if (area->scroll > 0.0f) {
-        area->velocity = area->velocity - area->scroll * 0.02f;
+        area->velocity = area->velocity - area->scroll * 0.02f * scale;
         if (area->velocity > -9.0f)
             area->velocity = -9.0f;
-        if (area->scroll + area->velocity <= 0.0f) {
+        if (area->scroll + area->velocity * scale <= 0.0f) {
             area->scroll = 0.0f;
             area->velocity = 0.0f;
         }
@@ -336,7 +338,7 @@ void BlScrollArea_Update(blScrollArea* area)
     if (area->selected != 0xffffffffu && area->firstVisible < area->selected)
         bottom = bottom - area->expandedYOffset;
     if (area->scroll < bottom) {
-        area->velocity = area->velocity - (area->scroll - bottom) * 0.02f;
+        area->velocity = area->velocity - (area->scroll - bottom) * 0.02f * scale;
         if (area->velocity < 9.0f)
             area->velocity = 9.0f;
     }
@@ -369,7 +371,7 @@ void BlScrollArea_TouchMove(blScrollArea* area, const blVec2& point)
     L_BlScrollArea_ScrollChanged(area, 1);
     if (area->selected < area->firstVisible)
         area->scroll = area->scroll + area->expandedYOffset;
-    area->velocity = area->velocity * 0.5f + (area->scroll - old) * 0.5f;
+    area->velocity = area->velocity * 0.5f + (area->scroll - old) * 0.5f / PortFrame_Scale();
 }
 
 // 00133238: the plate under a point, or ~0.

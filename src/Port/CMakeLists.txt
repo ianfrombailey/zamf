@@ -10,7 +10,10 @@ add_library(Port STATIC
     Game/PortGame.cpp
     Game/PortConfig.cpp
     Game/PortDev.cpp
+    Game/PortFrame.cpp
     Game/PortPad.cpp
+    Game/PortStatus.cpp
+    Game/PortAchievements.cpp
     Server/PortServer.cpp
     Social/Social.cpp
     Net/Link.cpp
@@ -18,7 +21,7 @@ add_library(Port STATIC
 target_include_directories(Port PUBLIC Inc)
 find_package(ZLIB REQUIRED)
 target_link_libraries(Port PUBLIC Common Android Libjson ZLIB::ZLIB)
-# PortDev.cpp and PortPad.cpp read game headers
+# some of these read game headers
 target_link_libraries(Port PRIVATE Game)
 
 if(APPLE)
@@ -39,10 +42,13 @@ if(VITA)
         Vita/VitaApp.cpp
         Vita/VitaFriends.cpp
         Vita/VitaGles.cpp
+        Vita/VitaHeap.cpp
         Vita/VitaInput.cpp
+        Vita/VitaInstall.cpp
         Vita/VitaLog.cpp
         Vita/VitaPointer.cpp
         Vita/VitaSound.cpp
+        Vita/VitaTrophies.cpp
         Audio/Mp3.cpp
         Net/Posix.cpp
     )

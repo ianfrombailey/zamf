@@ -154,6 +154,8 @@ void L_Run()
             Close(s_listen);
             std::this_thread::sleep_for(std::chrono::seconds(3));
             open = L_Open();
+            if (open)
+                std::fprintf(stderr, "link: open again\n");
             continue;
         }
         uint64_t now = NowMs();
@@ -168,6 +170,8 @@ void L_Run()
         Address from;
         int got = UdpReceive(s_udp, buffer, sizeof(buffer) - 1, from, 100);
         open = got >= 0;
+        if (!open)
+            std::fprintf(stderr, "link: the sockets are gone\n");
         if (got > 0)
             L_OnHello(std::string(buffer, static_cast<size_t>(got)), from);
         int socket = TcpAccept(s_listen, 100, from);
