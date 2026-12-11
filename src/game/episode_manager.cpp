@@ -1,5 +1,6 @@
 #include "episode_manager.h"
 #include "PortFrame.h"
+#include "PortSave.h"
 #include "bl_func.h"
 #include "state_cutscene.h"
 #include "bl_resourcemgr.h"
@@ -2343,6 +2344,7 @@ void EpisodeManager::OnPlayerWounded(blEvent* event)
 void EpisodeManager::AutoReportIssue(const char* category, const char* description, const char* email, void* data)
 {
     s_autoSubmit = 1;
+    PortSave_Wait();
     char path[0x204];
     BlFileMgr_GetDocumentsPath(path, 0x204, "serialization_data.sav");
     blWebRequestUserData userData;
@@ -2361,6 +2363,7 @@ static const char* s_reportIssueKeys[10] = {"char_uuid", "player_level", "xp", "
 void EpisodeManager::ReportIssue(const char* category, const char* description, const char* email, void* data)
 {
     s_autoSubmit = 0;
+    PortSave_Wait();
     char path[0x204];
     BlFileMgr_GetDocumentsPath(path, 0x204, "serialization_data.sav");
     blWebRequestUserData userData;

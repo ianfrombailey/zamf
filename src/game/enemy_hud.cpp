@@ -1218,7 +1218,7 @@ static blSceneObject* L_CreateAmmoIcon(u32 type)
         return nullptr;
     }
     blSceneObject* sprite =
-        blSceneObject::CreateAsSprite(BlHash(icon), kZAMF_DefaultMaterial, GetAtlasForDevice(kZAMF_UIAtlasName));
+        blSceneObject::CreateAsSprite(BlHash(icon), kZAMF_DefaultMaterial, GetAtlasForDevice(kZAMF_ItemsAtlasName));
     sprite->SetUniqueID(BlHash(ammo));
     return sprite;
 }

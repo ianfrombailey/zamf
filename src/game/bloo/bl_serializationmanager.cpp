@@ -5,6 +5,7 @@
 #include "bl_filemgr.h"
 #include "bl_func.h"
 #include "bl_permdata.h"
+#include "PortSave.h"
 
 // 003fe100
 static const char* s_saveFile = "serialization_data.sav";
@@ -217,20 +218,23 @@ void blSerializationManager::SerializeOut(int force)
     u32 lastBackup = BlPermData_GetUInt(BlHash("zamf_bkp_time"));
     if (BlSecondsSinceReferenceDate(0) - (f64)lastBackup > 300.0 && error == kBlErrorSuccess) {
         BlPermData_SetUInt(BlHash("zamf_bkp_time"), (u32)BlSecondsSinceReferenceDate(0));
-        char documents[0x204];
-        char from[0x204];
-        char to[0x204];
-        BlFileMgr_GetDocumentsPath(documents, sizeof(documents), nullptr);
-        for (u32 i = 5; i != 0; i--) {
-            BlStrPrintf(__FILE__, 0xcf, from, sizeof(from), "%s/bak%d.sav", documents, i - 1);
-            BlStrPrintf(__FILE__, 0xd0, to, sizeof(to), "%s/bak%d.sav", documents, i);
+        PortSave_Queue([] { // port: after the save it copies
+            char documents[0x204];
+            char from[0x204];
+            char to[0x204];
+            BlFileMgr_GetDocumentsPath(documents, sizeof(documents), nullptr);
+            for (u32 i = 5; i != 0; i--) {
+                BlStrPrintf(__FILE__, 0xcf, from, sizeof(from), "%s/bak%d.sav", documents, i - 1);
+                BlStrPrintf(__FILE__, 0xd0, to, sizeof(to), "%s/bak%d.sav", documents, i);
+                if (BlFileMgr_FileExists(from, 1))
+                    BlFileMgr_CopyFile(from, to);
+            }
+            BlStrPrintf(__FILE__, 0xd4, from, sizeof(from), "%s/%s", documents, s_compressedSaveFile);
+            BlStrPrintf(__FILE__, 0xd5, to, sizeof(to), "%s/bak0.sav", documents);
             if (BlFileMgr_FileExists(from, 1))
                 BlFileMgr_CopyFile(from, to);
-        }
-        BlStrPrintf(__FILE__, 0xd4, from, sizeof(from), "%s/%s", documents, s_compressedSaveFile);
-        BlStrPrintf(__FILE__, 0xd5, to, sizeof(to), "%s/bak0.sav", documents);
-        if (BlFileMgr_FileExists(from, 1))
-            BlFileMgr_CopyFile(from, to);
+            return true;
+        }, true);
     }
     if (BlCloud_GetAvailability() != 2 || s_status != 0 || m_pCloudFile == nullptr)
         return;

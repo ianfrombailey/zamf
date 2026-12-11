@@ -6,6 +6,10 @@
 #include "bl_mutablebuffer.h"
 #include "bl_permdata.h"
 #include "bl_resourcemgr.h"
+#include "PortSave.h"
+
+#include <string>
+#include <vector>
 
 // "BLSZ" read as a little endian word.
 static const u32 kSaveMagic = 0x5a534c42;
@@ -40,7 +44,8 @@ void BlSerializeWriter_AddSection(blSerializeWriter* writer, blSerializeSection*
     writer->sectionCount++;
 }
 
-// 001338fc: shifts name_bakN up by one and copies the save to name_bak0.
+// 001338fc: shifts name_bakN up by one and copies the save to name_bak0. port: the caller stores the time, as perm data
+// is the game thread's.
 void L_BlSerializeWriter_SaveBackup(const char* name)
 {
     char from[0x204];
@@ -59,7 +64,6 @@ void L_BlSerializeWriter_SaveBackup(const char* name)
     BlStrPrintf(__FILE__, __LINE__, to, sizeof(to), "%s/%s_bak0", documents, name);
     if (BlFileMgr_FileExists(from, 1))
         BlFileMgr_CopyFile(from, to);
-    BlPermData_SetUInt(BlHash("__bl_serializer_lastbackup"), BlSecondsSince1970(1));
 }
 
 // 00133abc
@@ -67,6 +71,7 @@ void BlSerializeWriter_DeleteAllBackups(const char* name)
 {
     char path[0x204];
     char documents[0x204];
+    PortSave_Wait();
     if (BlGetCurrentMarketType() == 1)
         s_maxBackups = 3;
     BlFileMgr_GetDocumentsPath(documents, sizeof(documents), nullptr);
@@ -77,7 +82,8 @@ void BlSerializeWriter_DeleteAllBackups(const char* name)
     }
 }
 
-// 00133ba0: the copy is saved compressed. a backup is taken at most every 15 minutes.
+// 00133ba0: the copy is saved compressed. a backup is taken at most every 15 minutes. port: the files are written by
+// PortSave's thread from a copy of the data, so success here only means queued.
 blErrorCode BlSerializeWriter_FinishSave(blSerializeWriter* writer, blStaticBuffer* staticBuffer, const char* name,
                                          const char* copyName)
 {
@@ -96,33 +102,32 @@ blErrorCode BlSerializeWriter_FinishSave(blSerializeWriter* writer, blStaticBuff
         return BlDebug_PushError(error, __FILE__, __LINE__, false);
     }
     BlFileMgr_GetDocumentsPath(documents, sizeof(documents), nullptr);
-    if (name != nullptr)
-        BlStrPrintf(__FILE__, __LINE__, path, sizeof(path), "%s/%s", documents, name);
+    BlStrPrintf(__FILE__, __LINE__, path, sizeof(path), "%s/%s", documents, name);
     if (copyName != nullptr)
         BlStrPrintf(__FILE__, __LINE__, copyPath, sizeof(copyPath), "%s/%s", documents, copyName);
     const u8* data = BlMutableBuffer_GetData(writer->buffer);
-    u32 size = BlMutableBuffer_GetSize(writer->buffer);
-    if (name != nullptr) {
-        error = BlFileMgr_SaveBlFile(path, kSaveMagic, kSaveVersion, data, size, 0, 0, staticBuffer);
-        if (error != kBlErrorSuccess) {
-            BlStringTable_Free(&writer->strings);
-            BlMutableBuffer_Destroy(writer->buffer);
-            return error;
-        }
-    }
-    if (copyName != nullptr) {
-        error = BlFileMgr_SaveBlFile(copyPath, kSaveMagic, kSaveVersion, data, size, 1, 0, staticBuffer);
-        if (error != kBlErrorSuccess) {
-            BlStringTable_Free(&writer->strings);
-            BlMutableBuffer_Destroy(writer->buffer);
-            return error;
-        }
-    }
+    std::vector<u8> contents(data, data + BlMutableBuffer_GetSize(writer->buffer));
     BlStringTable_Free(&writer->strings);
     BlMutableBuffer_Destroy(writer->buffer);
     u32 now = BlSecondsSince1970(1);
-    if (BlPermData_GetUInt(BlHash("__bl_serializer_lastbackup")) + 900 < now)
-        L_BlSerializeWriter_SaveBackup(name);
+    bool backup = BlPermData_GetUInt(BlHash("__bl_serializer_lastbackup")) + 900 < now;
+    std::string savePath = path;
+    std::string saveCopyPath = copyName != nullptr ? copyPath : "";
+    std::string saveName = name;
+    PortSave_Queue([contents = std::move(contents), savePath, saveCopyPath, saveName, backup] {
+        u32 size = static_cast<u32>(contents.size());
+        if (BlFileMgr_SaveBlFile(savePath.c_str(), kSaveMagic, kSaveVersion, contents.data(), size, 0, 0, nullptr) !=
+            kBlErrorSuccess)
+            return false;
+        if (!saveCopyPath.empty() && BlFileMgr_SaveBlFile(saveCopyPath.c_str(), kSaveMagic, kSaveVersion,
+                contents.data(), size, 1, 0, nullptr) != kBlErrorSuccess)
+            return false;
+        if (backup)
+            L_BlSerializeWriter_SaveBackup(saveName.c_str());
+        return true;
+    }, false);
+    if (backup)
+        BlPermData_SetUInt(BlHash("__bl_serializer_lastbackup"), now);
     return kBlErrorSuccess;
 }
 
@@ -167,6 +172,7 @@ blErrorCode BlSerializeReader_Load(blSerializeReader* reader, const char* name, 
 {
     char key[0x80];
     char path[0x204];
+    PortSave_Wait();
     if (BlGetCurrentMarketType() == 1)
         s_maxBackups = 3;
     L_BlSerializeReader_GetLoadName(key, sizeof(key), name);

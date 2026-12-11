@@ -1,6 +1,7 @@
 #include "PortGame.h"
 #include "PortDev.h"
 #include "PortPad.h"
+#include "PortSave.h"
 #include "HostJni.h"
 #include "PortApp.h"
 #include "PortNet.h"
@@ -264,6 +265,7 @@ void Pause()
         return;
     Java_com_glu_blammo_BlammoRenderer_AndroidEvent(Env(), s_renderer, 100);
     Java_com_glu_blammo_BlammoRenderer_AppPause(Env(), s_renderer);
+    PortSave_Wait();
 }
 
 void Resume()
@@ -278,6 +280,7 @@ void Destroy()
     if (!s_created)
         return;
     Java_com_glu_blammo_BlammoRenderer_AppDestroy(Env(), s_renderer);
+    PortSave_Wait();
     s_created = false;
 }
 

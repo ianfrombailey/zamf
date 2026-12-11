@@ -3,8 +3,10 @@
 #include "bl_debug.h"
 #include "bl_pool.h"
 #include "bl_staticbuffer.h"
+#include "PortSave.h"
 
 #include <cstdlib>
+#include <mutex>
 
 struct SMutableBuffer {
     blStaticBuffer* pStaticBuffer; // 0x00
@@ -16,10 +18,13 @@ CHECK_SIZE(SMutableBuffer, 0x10);
 
 // 00403e10: made on the first create
 static blPool<SMutableBuffer, 512>* s_pMutableBufferPool;
+// port: the save thread makes buffers too
+static std::mutex s_poolMutex;
 
 // 0011f5e4
 void BlMutableBuffer_ReleasePool()
 {
+    PortSave_Wait();
     if (s_pMutableBufferPool != nullptr) {
         s_pMutableBufferPool->ReleaseAll();
         delete s_pMutableBufferPool;
@@ -30,6 +35,7 @@ void BlMutableBuffer_ReleasePool()
 // 0011f62c: null when the pool is full (the reserve does not check) or the memory is not there.
 void* BlMutableBuffer_CreateInt(u32 capacity, const char* file, u32 line, blStaticBuffer* staticBuffer)
 {
+    std::lock_guard<std::mutex> lock(s_poolMutex);
     if (s_pMutableBufferPool == nullptr)
         s_pMutableBufferPool = new blPool<SMutableBuffer, 512>();
     SMutableBuffer* buffer = s_pMutableBufferPool->Reserve();
@@ -64,6 +70,7 @@ void BlMutableBuffer_Destroy(void* handle)
             BlStaticBuffer_Release(buffer->pStaticBuffer, buffer->pData);
         }
     }
+    std::lock_guard<std::mutex> lock(s_poolMutex);
     s_pMutableBufferPool->Release(buffer);
 }
 

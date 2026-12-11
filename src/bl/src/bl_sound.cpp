@@ -60,6 +60,11 @@ static SLObjectItf s_outputMix;
 // 00405d90: set while all sounds are paused; new sounds then start paused.
 static int s_paused;
 
+// port: the follow sound of music that has no slot yet, set when it is next played.
+static u32 s_pendingMusic;
+static u32 s_pendingFollow;
+static int s_pendingLoop;
+
 // 00135378
 void OS_InitSoundEngine()
 {
@@ -105,9 +110,11 @@ void OS_SoundPlayCallback(SLPlayItf caller, void* context, SLuint32 event)
         (*sound->play)->SetPlayState(sound->play, SL_PLAYSTATE_STOPPED);
     else if (s_paused != 0)
         (*sound->play)->SetPlayState(sound->play, SL_PLAYSTATE_PAUSED);
-    if (sound->followSound != 0)
-        BlNewSoundManager_PlaySound(sound->manager, sound->followSound, sound->followLoop, 0);
+    // port: cleared first, as playing can free this sound and give its memory to the next one
+    u32 follow = sound->followSound;
     sound->followSound = 0;
+    if (follow != 0)
+        BlNewSoundManager_PlaySound(sound->manager, follow, sound->followLoop, 0);
 }
 
 // 001355bc: the player is made on the first play. the follow fields are left as malloc gave them.
@@ -484,6 +491,10 @@ blErrorCode BlNewSoundManager_PlaySound(void* handle, u32 name, int loop, int ne
     if (error != kBlErrorSuccess)
         return error;
     OS_PlaySound(profile.sound, manager, loop);
+    if (s_pendingMusic == name) {
+        s_pendingMusic = 0;
+        OS_SetFollowSound(profile.sound, s_pendingFollow, s_pendingLoop);
+    }
     return kBlErrorSuccess;
 }
 
@@ -593,7 +604,8 @@ blErrorCode BlNewSoundManager_RemoveFollowSound(void* manager, u32 name)
     return BlNewSoundManager_PlaySoundOnSoundFinish(manager, name, 0, 0);
 }
 
-// 001368b0
+// 001368b0: the original drops the follow sound when the first one has no slot, which ends the outdoor music after two
+// songs. port: kept for music until it plays.
 blErrorCode BlNewSoundManager_PlaySoundOnSoundFinish(void* handle, u32 name, u32 nextName, int nextLoop)
 {
     SNewSoundManager* manager = static_cast<SNewSoundManager*>(handle);
@@ -603,8 +615,16 @@ blErrorCode BlNewSoundManager_PlaySoundOnSoundFinish(void* handle, u32 name, u32
     if (sound == nullptr)
         return BlDebug_PushError(kBlErrorItemNotFound, __FILE__, __LINE__, false);
     SSoundProfile* slot = L_BlNewSoundManager_GetSlotContainingSound(manager, sound, 0);
-    if (slot == nullptr || slot->sound == nullptr)
+    if (slot == nullptr || slot->sound == nullptr) {
+        if (sound->type == kBlSoundTypeMusic) {
+            s_pendingMusic = name;
+            s_pendingFollow = nextName;
+            s_pendingLoop = nextLoop;
+        }
         return kBlErrorBadHandle;
+    }
+    if (s_pendingMusic == name)
+        s_pendingMusic = 0;
     OS_SetFollowSound(slot->sound, nextName, nextLoop);
     return kBlErrorSuccess;
 }
