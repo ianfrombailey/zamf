@@ -546,7 +546,7 @@ void LootManager::OnCollectAllComplete(blEvent* event)
 }
 
 // 001f03dc: a touched reward is collected, or bounces away again while chat or the loot lock is on, or when it
-// does not fit in the inventory (then it goes to the summary loot).
+// does not fit in the inventory (in the summary scene it goes to the summary loot).
 void LootManager::OnTouchReward(blEvent* event)
 {
     blSingleton<blTimer>::Instance()->RemoveDelay<LootManager>(this, &LootManager::OnTouchReward, event->m_pUserData);
@@ -613,6 +613,7 @@ void LootManager::OnTouchReward(blEvent* event)
                     ->SetProgressStyle(static_cast<blTweener::ETweenProgress_Style>(3))
                     ->WithCallback<LootManager>(this, &LootManager::OnReadyToBounce, nullptr);
                 OnBounce(reward->pObject);
+                return;
             }
             // the summary has no bound check (faithful)
             u32 i;

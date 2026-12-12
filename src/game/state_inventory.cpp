@@ -487,6 +487,7 @@ void InventoryState::UnlockInventorySlotPrompt(blEvent* event)
     blPopup::EPopUpType type;
     if (cost.values[1] == 0 && cost.values[0] != 0) {
         type = static_cast<blPopup::EPopUpType>(2);
+        info.cost1 = cost.values[0];
         info.currency1 = BlHash("cash");
         BlStrCpy(info.option1Text, strings->GetString(BlHash("inventory_button")), 0x80);
         BlStrCpy(info.option2Text, strings->GetString(BlHash("inventory_button_cancel")), 0x80);
@@ -494,13 +495,16 @@ void InventoryState::UnlockInventorySlotPrompt(blEvent* event)
             reinterpret_cast<void*>(1));
     } else if (cost.values[0] == 0 && cost.values[1] != 0) {
         type = static_cast<blPopup::EPopUpType>(2);
+        info.cost1 = cost.values[1];
         info.currency1 = BlHash("gold");
         BlStrCpy(info.option1Text, strings->GetString(BlHash("inventory_button_cancel")), 0x80);
         BlStrCpy(info.option2Text, strings->GetString(BlHash("inventory_button")), 0x80);
         popup->SetOption2Callback<InventoryState>(&info, this, &InventoryState::ConfirmSlotPurchase, nullptr);
     } else {
         type = static_cast<blPopup::EPopUpType>(3);
+        info.cost1 = cost.values[0];
         info.currency1 = BlHash("cash");
+        info.cost2 = cost.values[1];
         info.currency2 = BlHash("gold");
         BlStrCpy(info.option1Text, strings->GetString(BlHash("inventory_button")), 0x80);
         BlStrCpy(info.option2Text, strings->GetString(BlHash("inventory_button")), 0x80);
