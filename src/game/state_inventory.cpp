@@ -950,11 +950,12 @@ void InventoryState::Stats(blEvent* event)
 // 0024a5f4
 void InventoryState::IdentifyScaleEffect(blEvent* event)
 {
+    blSceneObject* card = static_cast<blSceneObject*>(event->m_pUserData);
     blSingleton<blTweener>::Instance()
-        ->AddTween(static_cast<blSceneObject*>(event->m_pUserData), 100, static_cast<blTweener::ETweenProgress_Style>(0))
+        ->AddTween(card, 100, static_cast<blTweener::ETweenProgress_Style>(0))
         ->TweenScaleX(1.0f)
         ->TweenScaleY(1.0f)
-        ->WithCallback<InventoryState>(this, &InventoryState::IdentifyScaleFinished, nullptr);
+        ->WithCallback<InventoryState>(this, &InventoryState::IdentifyScaleFinished, card);
     m_pIdentifyItem = nullptr;
 }
 
@@ -1401,7 +1402,7 @@ void InventoryState::FlipCard_First(blEvent* event)
     blSingleton<blTweener>::Instance()
         ->AddTween(card, 100, static_cast<blTweener::ETweenProgress_Style>(0))
         ->TweenScaleX(0.025f)
-        ->WithCallback<InventoryState>(this, &InventoryState::FlipCard_Second, nullptr);
+        ->WithCallback<InventoryState>(this, &InventoryState::FlipCard_Second, card);
 }
 
 // 00247f0c
@@ -1942,7 +1943,7 @@ void InventoryState::FlipCard_Second(blEvent* event)
     blSingleton<blTweener>::Instance()
         ->AddTween(card, 100, static_cast<blTweener::ETweenProgress_Style>(0))
         ->TweenScaleX(1.0f)
-        ->WithCallback<InventoryState>(this, &InventoryState::FlipCard_Final, nullptr);
+        ->WithCallback<InventoryState>(this, &InventoryState::FlipCard_Final, card);
 }
 
 // 00242300: shows the time to the merchant's next restock (every GetRestockTime hours since the first launch) and
