@@ -1235,7 +1235,6 @@ static void L_PlaceBeltIcon(blSceneObject* icon, bool flipY, f32 height)
 }
 
 // 001a2dfc: rebuilds the belt icons and counts: health and energy items, the ammo of the two weapons, repair.
-// with one ammo weapon the original assumes it is the second.
 void EnemyHud::PopulateBeltInfo()
 {
     char text[0x100];
@@ -1380,6 +1379,32 @@ void EnemyHud::PopulateBeltInfo()
                 }
             }
         }
+    } else if (ammoWeapons == 1 && ammoIcon0 != nullptr) {
+        m_clones[2] = ammoIcon0;
+        m_beltWeapons[0] = weapon0;
+        m_clones[2]->SetAutoScale(1);
+        f32 x = m_clones[2]->GetWidth() / 2.0f;
+        m_clones[2]->SetPosition(x, m_clones[2]->GetHeight() / 2.0f);
+        blVec2 dims = {90.0f, 50.0f};
+        m_clones[2]->SetAutoScaleDims(dims);
+        for (u32 i = 0; i < items->GetNumItems(); i++) {
+            if ((*items)[i].type != component0->m_ammoType)
+                continue;
+            if ((*items)[i].count != 0 || player->GetInventory()->GetItemData(weapon0)->ammo != 0) {
+                BlStrPrintf(__FILE__, __LINE__, text, 0x20, "%u/%u",
+                    player->GetInventory()->GetItemData(weapon0)->ammo, (*items)[i].count);
+                m_beltTexts[2]->SetText(blSingleton<blStringManager>::Instance()->GetLocalizedString(text, 0x20), 0x20,
+                    __FILE__, __LINE__);
+            } else {
+                BlStrPrintf(__FILE__, __LINE__, text, 0x20,
+                    blSingleton<blStringManager>::Instance()->GetLocalizedString("GET", 0x81));
+                ammoMarker = BlHash("get_ammo_marker");
+                m_pOptions->ShowBl2DSprite(BlHash("get_ammo_glow"), 0);
+                m_pOptions->ShowBl2DSprite(BlHash("get_ammo_frame_highlight"), 0);
+                m_beltTexts[2]->SetText(text, 0x20, __FILE__, __LINE__);
+            }
+            break;
+        }
     } else if (ammoWeapons == 1) {
         m_clones[2] = ammoIcon1;
         m_beltWeapons[0] = weapon1;
@@ -1402,6 +1427,7 @@ void EnemyHud::PopulateBeltInfo()
                 m_pOptions->ShowBl2DSprite(BlHash("get_ammo_frame_highlight"), 0);
                 m_beltTexts[2]->SetText(text, 0x20, __FILE__, __LINE__);
             }
+            break;
         }
     } else {
         m_beltSize = 0;
