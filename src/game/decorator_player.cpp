@@ -1029,14 +1029,21 @@ int DPlayer::PrepareAttack(ICharacter* target, zamf::SAttackType attack, EPlayer
         info.cost2 = 0;
         blPopup::SetCloseCallback(&info, blSingleton<zfCombatController>::Instance(),
             &zfCombatController::OnFailedPopup, nullptr);
-        blPopup::SetOption1Callback(&info, this, &DPlayer::UnEquipCallback, nullptr);
+        blPopup::SetOption1Callback(&info, this, &DPlayer::UnEquipCallback,
+            reinterpret_cast<void*>((uintptr_t)equip));
         blPopup::SetOption2Callback(&info, this, &DPlayer::TryRepairPurchase, nullptr);
         popup->ShowPopup((blPopup::EPopUpType)3, &info);
         blSingleton<zfCombatController>::Instance()->Broken();
+        return 1;
     }
-    if (attack.id == s_actionReload && ReloadWeapon(equip) != 0)
-        GetSceneObject()->AddEventCallback(0x12c, blSingleton<zfCombatController>::Instance(),
-            &zfCombatController::OnPlayerAttackEnd, nullptr);
+    // a reload takes the turn without attacking.
+    if (attack.id == s_actionReload) {
+        int reloaded = ReloadWeapon(equip);
+        if (reloaded != 0)
+            GetSceneObject()->AddEventCallback(0x12c, blSingleton<zfCombatController>::Instance(),
+                &zfCombatController::OnPlayerAttackEnd, nullptr);
+        return reloaded;
+    }
     m_unknown1E4 = 1;
     m_currentAttack = attack;
     m_unknown1A4 = 0;

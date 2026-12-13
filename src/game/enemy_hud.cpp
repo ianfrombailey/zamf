@@ -1085,7 +1085,7 @@ void EnemyHud::EndQuickTime(blEvent* event)
 {
     CHudElement* element = GetElement(BlHash("enemy_hud_quicktime"));
     element->Hide();
-    element->GetScene()->RemoveEventCallback(300, this, &EnemyHud::QuickTimeRunTicks);
+    element->GetScene()->RemoveEventCallback(300, this, &EnemyHud::EndQuickTime);
     element->GetScene()->AddEventCallback(303, this, &EnemyHud::Megaman, nullptr);
 }
 
